@@ -1,0 +1,986 @@
+{
+  "ext_name": {
+    "message": "SupperProxy"
+  },
+  "ext_desc": {
+    "message": "Basculez entre les modes Direct, Système, Proxy et Règles dans Chrome / Edge. Prend en charge plusieurs profils de proxy, HTTP / HTTPS / SOCKS5, l'authentification proxy et les ensembles de règles de domaine."
+  },
+  "app_tagline": {
+    "message": "Configuration du proxy · Chrome / Edge"
+  },
+  "page_options_title": {
+    "message": "SupperProxy · Configuration du proxy"
+  },
+  "page_rule_set_title": {
+    "message": "Ensemble de règles · SupperProxy"
+  },
+  "page_popup_title": {
+    "message": "SupperProxy"
+  },
+  "footer_local_only": {
+    "message": "Les paramètres de proxy sont stockés uniquement dans ce navigateur"
+  },
+  "footer_rule_set_page": {
+    "message": "Page des ensembles de règles"
+  },
+  "common_cancel": {
+    "message": "Annuler"
+  },
+  "common_save": {
+    "message": "Enregistrer"
+  },
+  "common_delete": {
+    "message": "Supprimer"
+  },
+  "common_edit": {
+    "message": "Modifier"
+  },
+  "common_close": {
+    "message": "Fermer"
+  },
+  "common_import": {
+    "message": "Importer"
+  },
+  "common_export": {
+    "message": "Exporter"
+  },
+  "common_add": {
+    "message": "Ajouter"
+  },
+  "common_back": {
+    "message": "Retour aux paramètres"
+  },
+  "common_loading": {
+    "message": "Chargement…"
+  },
+  "common_unknown": {
+    "message": "Inconnu"
+  },
+  "common_optional": {
+    "message": "facultatif"
+  },
+  "common_direct": {
+    "message": "Direct"
+  },
+  "common_system": {
+    "message": "Proxy système"
+  },
+  "common_system_unsupported": {
+    "message": "Proxy système (non pris en charge par PAC)"
+  },
+  "common_yes": {
+    "message": "Oui"
+  },
+  "common_no": {
+    "message": "Non"
+  },
+  "language_title": {
+    "message": "Langue"
+  },
+  "language_desc": {
+    "message": "Suivez la langue du navigateur ou choisissez une langue pour cette extension."
+  },
+  "language_auto": {
+    "message": "Suivre la langue du navigateur"
+  },
+  "language_en": {
+    "message": "English"
+  },
+  "language_de": {
+    "message": "Deutsch"
+  },
+  "language_fr": {
+    "message": "Français"
+  },
+  "language_ja": {
+    "message": "日本語"
+  },
+  "language_ko": {
+    "message": "한국어"
+  },
+  "language_zh_cn": {
+    "message": "简体中文"
+  },
+  "language_zh_tw": {
+    "message": "繁體中文"
+  },
+  "language_ru": {
+    "message": "Русский"
+  },
+  "language_saved": {
+    "message": "Langue mise à jour"
+  },
+  "modes_title": {
+    "message": "Mode de fonctionnement"
+  },
+  "modes_desc": {
+    "message": "Choisissez comment le trafic du navigateur est routé. Les modifications prennent effet immédiatement."
+  },
+  "mode_direct": {
+    "message": "Direct"
+  },
+  "mode_direct_desc": {
+    "message": "Tout le trafic contourne les proxies"
+  },
+  "mode_system": {
+    "message": "Proxy système"
+  },
+  "mode_system_desc": {
+    "message": "Utiliser les paramètres de proxy du système d'exploitation"
+  },
+  "mode_manual": {
+    "message": "Mode proxy"
+  },
+  "mode_manual_desc": {
+    "message": "Utiliser le profil de proxy sélectionné"
+  },
+  "mode_rules": {
+    "message": "Mode Règles"
+  },
+  "mode_rules_desc": {
+    "message": "Router le trafic selon les ensembles de règles de domaine"
+  },
+  "mode_note_direct": {
+    "message": "En mode Direct, le navigateur n'utilise aucun proxy."
+  },
+  "mode_note_system": {
+    "message": "En mode Proxy système, le navigateur utilise les paramètres de proxy du système d'exploitation."
+  },
+  "mode_note_manual_missing": {
+    "message": "Le mode Proxy n'a aucun profil disponible. Créez-en un d'abord."
+  },
+  "mode_note_manual_using": {
+    "message": "Utilisation : {name} ({protocol} {endpoint})"
+  },
+  "mode_note_rules_missing_target": {
+    "message": "Le profil associé à la cible des règles non correspondantes n'existe plus. Choisissez une autre cible."
+  },
+  "mode_note_rules_no_enabled": {
+    "message": "Aucun ensemble de règles n'est activé en mode Règles. Tout le trafic utilise {fallback}."
+  },
+  "mode_note_rules_using": {
+    "message": "Mode Règles : {count} ensemble(s) ; le trafic non correspondant utilise {fallback}."
+  },
+  "mode_switched": {
+    "message": "Passé en {mode}"
+  },
+  "mode_rules_switched_no_sets": {
+    "message": "Passé en mode Règles (aucun ensemble de règles activé)"
+  },
+  "profiles_title": {
+    "message": "Profils de proxy"
+  },
+  "profiles_desc": {
+    "message": "Enregistrez plusieurs proxies en amont. Cliquez sur un profil pour l'utiliser ou définissez-le comme cible des règles non correspondantes."
+  },
+  "profiles_import": {
+    "message": "Importer"
+  },
+  "profiles_export": {
+    "message": "Exporter"
+  },
+  "profiles_new": {
+    "message": "+ Nouveau profil"
+  },
+  "profiles_empty": {
+    "message": "Aucun profil de proxy pour l'instant"
+  },
+  "profiles_empty_action": {
+    "message": "Créer le premier profil"
+  },
+  "profiles_note_cache": {
+    "message": "Astuce : Chrome met en cache les identifiants de proxy. Si un ancien identifiant est encore utilisé après un changement de compte, redémarrez le navigateur."
+  },
+  "profiles_note_import_export": {
+    "message": "L'import / l'export utilise des fichiers JSON. Les fichiers exportés contiennent les noms d'utilisateur et mots de passe proxy en clair. Conservez-les en lieu sûr."
+  },
+  "profile_new_title": {
+    "message": "Nouveau profil"
+  },
+  "profile_edit_title": {
+    "message": "Modifier le profil"
+  },
+  "profile_dialog_desc": {
+    "message": "Saisissez les détails du serveur proxy en amont"
+  },
+  "profile_name": {
+    "message": "Nom du profil"
+  },
+  "profile_name_placeholder": {
+    "message": "ex. Proxy du bureau"
+  },
+  "profile_protocol": {
+    "message": "Protocole en amont"
+  },
+  "profile_protocol_http": {
+    "message": "HTTP"
+  },
+  "profile_protocol_https": {
+    "message": "HTTPS (TLS vers le proxy)"
+  },
+  "profile_protocol_socks5": {
+    "message": "SOCKS5"
+  },
+  "profile_protocol_hint": {
+    "message": "Pour un proxy HTTP normal, choisissez <code>HTTP</code>. Ne choisissez <code>HTTPS</code> que si le proxy lui-même utilise TLS. Un mauvais choix provoque <code>ERR_PROXY_CERTIFICATE_INVALID</code> ou des échecs de connexion."
+  },
+  "profile_host": {
+    "message": "Adresse du serveur"
+  },
+  "profile_host_placeholder": {
+    "message": "proxy.example.com ou 10.0.0.1"
+  },
+  "profile_port": {
+    "message": "Port"
+  },
+  "profile_username": {
+    "message": "Nom d'utilisateur"
+  },
+  "profile_password": {
+    "message": "Mot de passe"
+  },
+  "profile_username_placeholder": {
+    "message": "Laissez vide si aucune authentification"
+  },
+  "profile_password_placeholder": {
+    "message": "Laissez vide si aucune authentification"
+  },
+  "profile_show": {
+    "message": "Afficher"
+  },
+  "profile_hide": {
+    "message": "Masquer"
+  },
+  "profile_bypass": {
+    "message": "Adresses No Proxy"
+  },
+  "profile_bypass_hint": {
+    "message": "Une par ligne, ou séparez-les par des virgules / points-virgules. Prend en charge <code>&lt;local&gt;</code>, les jokers comme <code>*.example.com</code> et les CIDR comme <code>192.168.0.0/16</code>."
+  },
+  "profile_tls_legend": {
+    "message": "TLS en amont (nécessite un assistant proxy local)"
+  },
+  "profile_tls_min": {
+    "message": "Version TLS minimale"
+  },
+  "profile_tls_default": {
+    "message": "Valeur par défaut du navigateur"
+  },
+  "profile_tls_hint": {
+    "message": "Enregistré avec le profil. Ne prend effet qu'avec un assistant proxy local ; l'extension seule ne modifie pas le comportement du navigateur."
+  },
+  "profile_tls_warn": {
+    "message": "Chrome / Edge valide toujours le certificat du proxy HTTPS en amont. Un certificat auto-signé provoque <code>ERR_PROXY_CERTIFICATE_INVALID</code> ; utilisez HTTP ou faites confiance au certificat dans le magasin système."
+  },
+  "profile_save": {
+    "message": "Enregistrer le profil"
+  },
+  "profile_badge_auth": {
+    "message": "Auth"
+  },
+  "profile_badge_tls": {
+    "message": "TLS {version}"
+  },
+  "profile_badge_default": {
+    "message": "Par défaut"
+  },
+  "profile_badge_default_title": {
+    "message": "Utilisé lorsqu'aucune règle ne correspond"
+  },
+  "profile_meta_bypass": {
+    "message": "{count} règle(s) de contournement"
+  },
+  "profile_meta_no_bypass": {
+    "message": "Aucune règle de contournement"
+  },
+  "profile_meta_auth": {
+    "message": "Authentification proxy"
+  },
+  "profile_meta_no_auth": {
+    "message": "Aucune authentification"
+  },
+  "profile_created": {
+    "message": "Profil créé"
+  },
+  "profile_updated": {
+    "message": "Profil mis à jour"
+  },
+  "profile_enabled_toast": {
+    "message": "« {name} » activé"
+  },
+  "profile_default_toast": {
+    "message": "« {name} » défini comme cible des règles non correspondantes"
+  },
+  "profile_confirm_delete": {
+    "message": "Supprimer le profil « {name} » ? Cette action est irréversible."
+  },
+  "profile_confirm_delete_with_notes": {
+    "message": "Supprimer le profil « {name} » ?\n\n{notes}"
+  },
+  "profile_delete_note_sets": {
+    "message": "{count} ensemble(s) de règles utilisent ce profil et passeront en Direct."
+  },
+  "profile_delete_note_fallback": {
+    "message": "La cible des règles non correspondantes utilise ce profil et sera modifiée automatiquement."
+  },
+  "profile_deleted": {
+    "message": "« {name} » supprimé"
+  },
+  "profile_deleted_with_extras": {
+    "message": "« {name} » supprimé — {extras}"
+  },
+  "profile_delete_extra_sets": {
+    "message": "{count} ensemble(s) de règles passés en Direct"
+  },
+  "profile_delete_extra_fallback": {
+    "message": "Cible des règles non correspondantes mise à jour"
+  },
+  "profile_export_confirm_credentials": {
+    "message": "L'export contiendra les noms d'utilisateur et mots de passe proxy en clair. Conservez-le en lieu sûr.\n\nContinuer ?"
+  },
+  "profile_export_empty": {
+    "message": "Aucun profil à exporter"
+  },
+  "profile_exported": {
+    "message": "{count} profil(s) exporté(s)"
+  },
+  "profile_import_too_large": {
+    "message": "Fichier trop volumineux. Taille maximale : 2 Mo."
+  },
+  "profile_import_bad_json": {
+    "message": "Impossible d'analyser le JSON. Vérifiez le contenu du fichier."
+  },
+  "profile_import_bad_format": {
+    "message": "Format de fichier non valide : tableau profiles manquant"
+  },
+  "profile_import_too_many": {
+    "message": "Au maximum {count} profils peuvent être importés à la fois"
+  },
+  "profile_import_none": {
+    "message": "Aucun profil n'a pu être importé ({count} ignoré(s))"
+  },
+  "profile_import_empty": {
+    "message": "Le fichier ne contient aucun profil"
+  },
+  "profile_import_found": {
+    "message": "{count} profil(s) importable(s) trouvé(s)."
+  },
+  "profile_import_skipped": {
+    "message": "{count} élément(s) non valide(s) ou en double ignoré(s)."
+  },
+  "profile_import_confirm": {
+    "message": "{summary}\n\nLes profils importés sont ajoutés à la liste existante. Continuer ?"
+  },
+  "profile_imported": {
+    "message": "{count} profil(s) importé(s)"
+  },
+  "profile_name_required": {
+    "message": "Saisissez un nom de profil"
+  },
+  "profile_host_required": {
+    "message": "Saisissez l'adresse du serveur proxy"
+  },
+  "profile_host_format": {
+    "message": "Saisissez uniquement un nom d'hôte ou une IP ; n'incluez pas le protocole, le port ni le chemin"
+  },
+  "profile_host_ascii": {
+    "message": "L'adresse du serveur accepte uniquement les noms d'hôte ASCII, IPv4 ou IPv6 (utilisez Punycode pour les domaines IDN)"
+  },
+  "profile_port_range": {
+    "message": "Le port doit être un entier de 1 à 65535"
+  },
+  "profile_password_needs_username": {
+    "message": "Un nom d'utilisateur est requis lorsqu'un mot de passe est défini"
+  },
+  "rules_title": {
+    "message": "Règles de domaine"
+  },
+  "rules_desc": {
+    "message": "Routez le trafic par ensemble de règles en mode Règles. Chaque ensemble peut être activé, désactivé et géré indépendamment."
+  },
+  "rules_import_sets": {
+    "message": "Importer des ensembles"
+  },
+  "rules_export_sets": {
+    "message": "Exporter des ensembles"
+  },
+  "rules_new_set": {
+    "message": "+ Nouvel ensemble"
+  },
+  "rules_empty": {
+    "message": "Aucun ensemble de règles pour l'instant."
+  },
+  "rules_empty_action": {
+    "message": "Créer le premier ensemble"
+  },
+  "rules_default_label": {
+    "message": "Lorsqu'aucune règle ne correspond"
+  },
+  "rules_default_hint_direct": {
+    "message": "Les domaines qui ne correspondent à aucun ensemble se connectent directement."
+  },
+  "rules_default_hint_using": {
+    "message": "Les domaines qui ne correspondent à aucun ensemble utilisent « {name} »."
+  },
+  "rules_default_hint_missing": {
+    "message": "Le profil de la cible des règles non correspondantes n'existe plus. Choisissez une autre cible."
+  },
+  "rules_default_updated": {
+    "message": "Cible des règles non correspondantes mise à jour"
+  },
+  "rules_domains_count": {
+    "message": "{count} domaine(s)"
+  },
+  "rules_target_missing": {
+    "message": "⚠ Profil supprimé"
+  },
+  "rules_enabled": {
+    "message": "Activé"
+  },
+  "rules_disabled": {
+    "message": "Désactivé"
+  },
+  "rules_meta_enabled": {
+    "message": "Participe au mode Règles"
+  },
+  "rules_meta_disabled": {
+    "message": "Actuellement exclu du mode Règles"
+  },
+  "rules_toggle": {
+    "message": "Activer"
+  },
+  "rules_manage": {
+    "message": "Gérer les domaines"
+  },
+  "rules_rename": {
+    "message": "Renommer"
+  },
+  "rules_toggle_on": {
+    "message": "Ensemble de règles activé"
+  },
+  "rules_toggle_off": {
+    "message": "Ensemble de règles désactivé"
+  },
+  "rules_confirm_delete": {
+    "message": "Supprimer l'ensemble de règles « {name} » et ses {count} domaine(s) ? Cette action est irréversible."
+  },
+  "rules_deleted": {
+    "message": "Ensemble « {name} » supprimé"
+  },
+  "rules_dialog_new": {
+    "message": "Nouvel ensemble de règles"
+  },
+  "rules_dialog_rename": {
+    "message": "Renommer l'ensemble de règles"
+  },
+  "rules_dialog_desc": {
+    "message": "Le nom de l'ensemble identifie ce groupe de domaines"
+  },
+  "rules_name": {
+    "message": "Nom de l'ensemble"
+  },
+  "rules_name_placeholder": {
+    "message": "ex. Services Google"
+  },
+  "rules_name_hint": {
+    "message": "Après avoir créé l'ensemble, choisissez sa cible et ajoutez des domaines sur sa page dédiée."
+  },
+  "rules_created": {
+    "message": "Ensemble de règles créé"
+  },
+  "rules_renamed": {
+    "message": "Ensemble de règles renommé"
+  },
+  "rules_name_required": {
+    "message": "Saisissez un nom d'ensemble"
+  },
+  "rules_name_too_long": {
+    "message": "Le nom doit comporter au maximum 40 caractères"
+  },
+  "rules_name_duplicate": {
+    "message": "Un ensemble de règles portant ce nom existe déjà"
+  },
+  "rules_note_manage": {
+    "message": "Cliquez sur « Gérer les domaines » pour ouvrir la page dédiée de l'ensemble et ajouter, modifier, rechercher ou importer / exporter des domaines. « Importer des ensembles / Exporter des ensembles » sauvegarde tous les ensembles à la fois."
+  },
+  "rules_note_matching": {
+    "message": "Les règles sont comparées par spécificité, par ex. <code>mail.google.com</code> avant <code>*.google.com</code> ; <code>domain.com</code> correspond à lui-même et à ses sous-domaines, <code>*.google.*</code> correspond à <code>www.google.co.uk</code>. Les domaines non correspondants utilisent la cible sélectionnée ci-dessus."
+  },
+  "rules_note_system": {
+    "message": "Le PAC de Chrome / Edge ne peut pas basculer vers le proxy système par domaine, donc les ensembles et la cible non correspondante ne peuvent utiliser que Direct ou un profil de proxy. Pour utiliser le proxy système, passez le mode de fonctionnement à Proxy système."
+  },
+  "rules_export_empty": {
+    "message": "Aucun ensemble de règles à exporter"
+  },
+  "rules_exported": {
+    "message": "{count} ensemble(s) de règles exporté(s)"
+  },
+  "rules_import_bad_format": {
+    "message": "Format de fichier non valide : tableau ruleSets manquant"
+  },
+  "rules_import_domains_array": {
+    "message": "Importez des tableaux de domaines sur la page dédiée d'un ensemble"
+  },
+  "rules_import_too_many": {
+    "message": "Au maximum {count} ensembles de règles peuvent être importés à la fois"
+  },
+  "rules_import_none": {
+    "message": "Le fichier ne contient aucun ensemble de règles importable"
+  },
+  "rules_import_too_many_domains": {
+    "message": "Au maximum {count} domaines peuvent être importés à la fois"
+  },
+  "rules_import_confirm": {
+    "message": "{summary}\n\nLes ensembles portant le même nom verront leurs domaines, cible et état d'activation remplacés. Continuer ?"
+  },
+  "rules_imported": {
+    "message": "{count} ensemble(s) de règles importé(s)"
+  },
+  "rules_target_fallback": {
+    "message": "Le profil « {wanted} » est introuvable ; associé à « {profile} »"
+  },
+  "rules_target_no_profile": {
+    "message": "Aucun profil de proxy disponible ; passé en Direct"
+  },
+  "rules_target_system_unsupported": {
+    "message": "PAC ne peut pas basculer vers le proxy système par domaine ; passé en Direct"
+  },
+  "rule_empty": {
+    "message": "Saisissez un domaine, par ex. *.google.com"
+  },
+  "rule_too_long": {
+    "message": "Le domaine est trop long (253 caractères maximum)"
+  },
+  "rule_wildcard_all": {
+    "message": "Un * seul correspondrait à tous les domaines. Utilisez une règle plus spécifique."
+  },
+  "rule_leading_wildcard": {
+    "message": "Un joker en début doit être écrit sous la forme *.example.com"
+  },
+  "rule_chars": {
+    "message": "Seuls les lettres, chiffres, points, traits d'union, traits de soulignement et * sont autorisés"
+  },
+  "rule_dots": {
+    "message": "Domaine non valide : vérifiez la position des points"
+  },
+  "rule_labels": {
+    "message": "Domaine non valide : supprimez les étiquettes vides"
+  },
+  "rule_set_not_found_title": {
+    "message": "Ensemble de règles introuvable"
+  },
+  "rule_set_not_found_desc": {
+    "message": "Cet ensemble de règles a peut-être été supprimé. Revenez aux paramètres pour vérifier."
+  },
+  "rule_set_sub": {
+    "message": "{count} domaine(s) · {state}"
+  },
+  "rule_set_state_enabled": {
+    "message": "Activé"
+  },
+  "rule_set_state_disabled": {
+    "message": "Désactivé"
+  },
+  "rule_set_domains_title": {
+    "message": "Domaines"
+  },
+  "rule_set_domains_desc": {
+    "message": "Ajoutez, modifiez ou recherchez des domaines dans cet ensemble. Les modifications sont enregistrées immédiatement."
+  },
+  "rule_set_target_label": {
+    "message": "Cible"
+  },
+  "rule_set_target_direct_hint": {
+    "message": "Les domaines correspondants se connectent directement, sans proxy."
+  },
+  "rule_set_target_using_hint": {
+    "message": "Les domaines correspondants utilisent « {name} » ; la liste No Proxy de ce profil s'applique toujours."
+  },
+  "rule_set_target_missing_hint": {
+    "message": "Le profil de proxy associé n'existe plus. Cet ensemble reste inactif jusqu'à ce que vous choisissiez une autre cible."
+  },
+  "rule_set_disabled_note": {
+    "message": "Cet ensemble est désactivé. Les domaines et paramètres sont enregistrés normalement mais sont exclus du mode Règles."
+  },
+  "rule_set_add_placeholder": {
+    "message": "*.google.com"
+  },
+  "rule_set_add_button": {
+    "message": "Ajouter le domaine"
+  },
+  "rule_set_filter_placeholder": {
+    "message": "Rechercher des domaines…"
+  },
+  "rule_set_count": {
+    "message": "{count} domaine(s)"
+  },
+  "rule_set_count_filtered": {
+    "message": "{visible} / {total} domaine(s)"
+  },
+  "rule_set_empty": {
+    "message": "Cet ensemble n'a encore aucun domaine. Saisissez un domaine ci-dessus et cliquez sur « Ajouter le domaine »."
+  },
+  "rule_set_empty_filtered": {
+    "message": "Aucun domaine correspondant."
+  },
+  "rule_set_note_matching": {
+    "message": "Un domaine ne peut appartenir qu'à un seul ensemble. Les règles sont comparées par spécificité, par ex. <code>mail.google.com</code> avant <code>*.google.com</code> ; <code>domain.com</code> correspond à lui-même et à ses sous-domaines, <code>*.google.*</code> correspond à <code>www.google.co.uk</code>."
+  },
+  "rule_set_note_import_export": {
+    "message": "L'export crée un fichier JSON pour cet ensemble. L'import d'un fichier d'ensemble remplace ses domaines, sa cible et son état d'activation ; l'import d'un tableau de chaînes ajoute des domaines."
+  },
+  "rule_set_import_export_hint": {
+    "message": "Les fichiers d'ensemble fusionnent par nom et restaurent la cible ; les tableaux ajoutent des domaines à l'ensemble actuel."
+  },
+  "rule_set_exported": {
+    "message": "« {name} » exporté"
+  },
+  "rule_set_import_confirm_append": {
+    "message": "{count} domaine(s) importable(s) trouvé(s). Les ajouter à « {name} » ?"
+  },
+  "rule_set_import_confirm_replace": {
+    "message": "Remplacer les {total} domaine(s) de « {name} » par {count} domaine(s) importé(s) ?"
+  },
+  "rule_set_import_skipped_invalid": {
+    "message": "{count} élément(s) non valide(s) ignoré(s)."
+  },
+  "rule_set_import_skipped_duplicate": {
+    "message": "{count} doublon(s) ignoré(s)."
+  },
+  "rule_set_import_target_update": {
+    "message": "La cible de l'ensemble sera également mise à jour."
+  },
+  "rule_set_import_enabled_update": {
+    "message": "L'état d'activation de l'ensemble sera également mis à jour."
+  },
+  "rule_set_import_confirm_suffix": {
+    "message": "Continuer ?"
+  },
+  "rule_set_imported_append": {
+    "message": "{count} domaine(s) importé(s) dans « {name} »"
+  },
+  "rule_set_imported_replace": {
+    "message": "« {name} » remplacé par {count} domaine(s)"
+  },
+  "rule_set_import_too_large": {
+    "message": "Fichier trop volumineux. Taille maximale : 2 Mo."
+  },
+  "rule_set_import_bad_json": {
+    "message": "Impossible d'analyser le JSON. Vérifiez le contenu du fichier."
+  },
+  "rule_set_import_no_domains_array": {
+    "message": "Format de fichier non valide : tableau domains manquant"
+  },
+  "rule_set_import_no_match": {
+    "message": "Aucun ensemble de règles portant ce nom n'a été trouvé dans le fichier"
+  },
+  "rule_set_import_none": {
+    "message": "Aucun domaine importable (non valides : {invalid}, doublons : {duplicate})"
+  },
+  "rule_set_import_empty_file": {
+    "message": "Le fichier ne contient aucun domaine"
+  },
+  "rule_set_domain_added": {
+    "message": "Domaine {domain} ajouté"
+  },
+  "rule_set_domain_updated": {
+    "message": "Domaine mis à jour"
+  },
+  "rule_set_domain_deleted": {
+    "message": "Domaine {domain} supprimé"
+  },
+  "rule_set_target_updated": {
+    "message": "Cible mise à jour"
+  },
+  "rule_set_domain_current": {
+    "message": "Ce domaine est déjà dans l'ensemble actuel"
+  },
+  "rule_set_domain_other": {
+    "message": "Ce domaine est déjà dans « {name} »"
+  },
+  "rule_set_domain_conflict": {
+    "message": "Ce domaine existe déjà dans une autre règle"
+  },
+  "rule_set_doc_title": {
+    "message": "{name} · SupperProxy"
+  },
+  "popup_manage": {
+    "message": "Gérer"
+  },
+  "popup_open_options": {
+    "message": "Gérer les paramètres"
+  },
+  "popup_section_title": {
+    "message": "Profils de proxy"
+  },
+  "popup_count": {
+    "message": "{count}"
+  },
+  "popup_empty": {
+    "message": "Aucun profil de proxy pour l'instant"
+  },
+  "popup_empty_action": {
+    "message": "Nouveau profil"
+  },
+  "popup_brand_manual": {
+    "message": "Mode proxy · {name}"
+  },
+  "popup_brand_rules": {
+    "message": "Mode Règles · {count} ensemble(s)"
+  },
+  "popup_brand_rules_none": {
+    "message": "Mode Règles · aucun ensemble activé"
+  },
+  "popup_auth": {
+    "message": "Auth configurée"
+  },
+  "popup_tls": {
+    "message": "TLS {version}"
+  },
+  "popup_default_badge": {
+    "message": "Par défaut"
+  },
+  "popup_default_badge_title": {
+    "message": "Utilisé lorsqu'aucune règle ne correspond"
+  },
+  "popup_foot_manual": {
+    "message": "Actif · {name}"
+  },
+  "popup_foot_system": {
+    "message": "Actif · suivre les paramètres système"
+  },
+  "popup_foot_direct": {
+    "message": "Actif · direct"
+  },
+  "popup_foot_rules": {
+    "message": "Actif · mode Règles ({count} ensemble(s))"
+  },
+  "popup_foot_rules_none": {
+    "message": "Actif · mode Règles"
+  },
+  "popup_failed": {
+    "message": "Échec de l'application des paramètres de proxy"
+  },
+  "popup_warning_other": {
+    "message": "Les paramètres de proxy sont contrôlés par une autre extension. Le changement risque de ne pas prendre effet."
+  },
+  "popup_warning_locked": {
+    "message": "Les paramètres de proxy sont verrouillés par une stratégie. Cette extension ne peut pas les modifier."
+  },
+  "popup_no_profiles": {
+    "message": "Créez d'abord un profil de proxy"
+  },
+  "popup_rules_no_sets": {
+    "message": "Passé en mode Règles (aucun ensemble de règles activé)"
+  },
+  "popup_default_set": {
+    "message": "« {name} » défini comme cible des règles non correspondantes"
+  },
+  "popup_switched": {
+    "message": "Passé à « {name} »"
+  },
+  "backup_title": {
+    "message": "Sauvegarde et restauration"
+  },
+  "backup_desc": {
+    "message": "Exportez ou importez tous les paramètres : profils de proxy, mode de fonctionnement, ensembles de règles et cible des règles non correspondantes."
+  },
+  "backup_import_all": {
+    "message": "Importer tous les paramètres"
+  },
+  "backup_export_all": {
+    "message": "Exporter tous les paramètres"
+  },
+  "backup_warning": {
+    "message": "Une sauvegarde complète contient les noms d'utilisateur et mots de passe proxy en clair. Stockez-la et transférez-la uniquement sur des appareils de confiance."
+  },
+  "backup_export_confirm": {
+    "message": "L'export contiendra les noms d'utilisateur et mots de passe proxy en clair. Conservez-le en lieu sûr.\n\nExporter tous les paramètres ?"
+  },
+  "backup_exported": {
+    "message": "Tous les paramètres ont été exportés"
+  },
+  "backup_import_confirm": {
+    "message": "L'import écrasera tous les paramètres actuels, y compris les profils de proxy, le mode de fonctionnement, les ensembles de règles et la cible des règles non correspondantes.\n\nContinuer ?"
+  },
+  "backup_imported": {
+    "message": "Tous les paramètres ont été importés"
+  },
+  "backup_error_too_large": {
+    "message": "Fichier trop volumineux. Taille maximale : 5 Mo."
+  },
+  "backup_error_bad_json": {
+    "message": "Impossible d'analyser le JSON. Vérifiez le contenu du fichier."
+  },
+  "backup_error_format": {
+    "message": "Fichier de sauvegarde non valide. Choisissez un fichier créé par « Exporter tous les paramètres »."
+  },
+  "status_reading": {
+    "message": "Chargement…"
+  },
+  "status_section_title": {
+    "message": "État d'exécution"
+  },
+  "status_section_desc": {
+    "message": "État actuel du contrôle du proxy et dernier résultat appliqué."
+  },
+  "status_current_mode": {
+    "message": "Mode actuel"
+  },
+  "status_control": {
+    "message": "État du contrôle"
+  },
+  "status_last_apply": {
+    "message": "Dernier résultat"
+  },
+  "status_time": {
+    "message": "Heure"
+  },
+  "status_controlled_by_this": {
+    "message": "Contrôlé par cette extension"
+  },
+  "status_controllable": {
+    "message": "Non contrôlé"
+  },
+  "status_controlled_by_other": {
+    "message": "Contrôlé par une autre extension"
+  },
+  "status_not_controllable": {
+    "message": "Verrouillé par une stratégie"
+  },
+  "status_warning_other": {
+    "message": "Les paramètres de proxy sont contrôlés par une autre extension. Le changement risque de ne pas prendre effet."
+  },
+  "status_warning_locked": {
+    "message": "Les paramètres de proxy sont verrouillés par une stratégie. Cette extension ne peut pas les modifier."
+  },
+  "status_apply_failed": {
+    "message": "Échec de l'application des paramètres de proxy"
+  },
+  "status_mode_manual": {
+    "message": "Mode proxy · {name}"
+  },
+  "status_mode_rules": {
+    "message": "Mode Règles · {count} ensemble(s)"
+  },
+  "status_mode_rules_none": {
+    "message": "Mode Règles"
+  },
+  "state_direct": {
+    "message": "Direct · tout le trafic contourne les proxies"
+  },
+  "state_system": {
+    "message": "Proxy système · suivre les paramètres du système d'exploitation"
+  },
+  "state_manual": {
+    "message": "Mode proxy · {name} ({protocol} {endpoint})"
+  },
+  "state_manual_no_profile": {
+    "message": "Mode proxy · aucun profil sélectionné"
+  },
+  "state_rules": {
+    "message": "Mode Règles · {count} ensemble(s) (non correspondants : {fallback})"
+  },
+  "state_rules_none": {
+    "message": "Mode Règles · aucun ensemble activé ({fallback})"
+  },
+  "state_target_deleted": {
+    "message": "Direct (profil associé supprimé)"
+  },
+  "state_target_direct": {
+    "message": "Direct"
+  },
+  "bg_no_profile": {
+    "message": "Aucun profil de proxy disponible"
+  },
+  "bg_missing_host": {
+    "message": "Le profil actuel n'a pas d'adresse de serveur proxy"
+  },
+  "bg_invalid_port": {
+    "message": "Le profil actuel a un port non valide"
+  },
+  "bg_invalid_endpoint": {
+    "message": "Le profil actuel n'a pas d'adresse ou de port valide"
+  },
+  "bg_rules_fallback_deleted": {
+    "message": "Le profil associé à la cible des règles non correspondantes a été supprimé. Choisissez une autre cible."
+  },
+  "bg_rules_fallback_invalid": {
+    "message": "Le profil associé à la cible des règles non correspondantes n'a pas d'adresse ou de port valide"
+  },
+  "bg_controlled_by_other": {
+    "message": "Les paramètres de proxy sont contrôlés par une autre extension. Désactivez d'abord les autres extensions de proxy."
+  },
+  "bg_not_controllable": {
+    "message": "Les paramètres de proxy sont verrouillés par une stratégie système et ne peuvent pas être modifiés"
+  },
+  "bg_proxy_error_generic": {
+    "message": "Erreur de connexion au proxy : {error}"
+  },
+  "bg_proxy_error_cert": {
+    "message": "Le certificat du proxy HTTPS en amont n'est pas approuvé (ERR_PROXY_CERTIFICATE_INVALID). Utilisez HTTP à la place ou faites confiance au certificat du proxy dans le système. Les extensions ne peuvent pas désactiver la validation des certificats de proxy."
+  },
+  "bg_proxy_error_connection": {
+    "message": "Impossible de se connecter au serveur proxy (ERR_PROXY_CONNECTION_FAILED). Vérifiez l'adresse, le port et le protocole."
+  },
+  "bg_proxy_error_tunnel": {
+    "message": "Échec de l'établissement du tunnel proxy (ERR_TUNNEL_CONNECTION_FAILED). Assurez-vous que le proxy autorise CONNECT et que les identifiants sont corrects."
+  },
+  "bg_proxy_error_auth": {
+    "message": "Le proxy exige une authentification. Vérifiez le nom d'utilisateur et le mot de passe."
+  },
+  "bg_apply_failed_badge": {
+    "message": "SupperProxy · échec de l'application des paramètres de proxy"
+  },
+  "proxy_number": {
+    "message": "Proxy {number}"
+  },
+  "imported_profile_name": {
+    "message": "Profil importé {number}"
+  },
+  "imported_set_name": {
+    "message": "Ensemble importé {number}"
+  },
+  "rules_import_found": {
+    "message": "{total} ensemble(s) trouvé(s) (nouveaux : {added}, mis à jour : {updated})."
+  },
+  "rules_import_domains": {
+    "message": "{count} domaine(s) peuvent être importés."
+  },
+  "rules_import_skipped_invalid": {
+    "message": "{count} domaine(s) non valide(s) ignoré(s)."
+  },
+  "rules_import_skipped_duplicate": {
+    "message": "{count} domaine(s) en double dans le fichier ignoré(s)."
+  },
+  "rules_import_skipped_other": {
+    "message": "{count} domaine(s) déjà utilisé(s) par d'autres ensembles ignoré(s)."
+  },
+  "popup_not_controlled": {
+    "message": "Proxy non entièrement contrôlé"
+  },
+  "popup_load_failed": {
+    "message": "Échec du chargement"
+  },
+  "rule_set_generic_title": {
+    "message": "Ensemble de règles"
+  },
+  "rule_set_page_sub": {
+    "message": "Gérer les domaines et la cible de cet ensemble"
+  },
+  "rule_set_default_name": {
+    "message": "Ensemble {number}"
+  },
+  "rule_set_migrated_name": {
+    "message": "Règles {name}"
+  },
+  "profile_endpoint_unknown": {
+    "message": "Adresse non définie"
+  },
+  "bg_pac_default_invalid": {
+    "message": "Le profil cible pour les règles non correspondantes est invalide"
+  },
+  "popup_mode_system": {
+    "message": "Système"
+  }
+}

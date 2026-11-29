@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "SupperProxy",
-  "version": "1.6.0",
-  "description": "在 Chrome / Edge 中切换直连、系统代理、代理模式与规则模式，支持多配置、HTTP / HTTPS / SOCKS5、代理认证与按集合管理的域名规则分流。",
+  "default_locale": "en",
+  "name": "__MSG_ext_name__",
+  "version": "1.7.0",
+  "description": "__MSG_ext_desc__",
   "minimum_chrome_version": "108",
   "permissions": [
     "proxy",
@@ -18,7 +19,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "SupperProxy",
+    "default_title": "__MSG_ext_name__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

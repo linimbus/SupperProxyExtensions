@@ -1,0 +1,986 @@
+{
+  "ext_name": {
+    "message": "SupperProxy"
+  },
+  "ext_desc": {
+    "message": "Chrome / Edge で 直接接続、システム、プロキシ、ルールの各モードを切り替えます。複数のプロキシプロファイル、HTTP / HTTPS / SOCKS5、プロキシ認証、ドメインルールセットに対応しています。"
+  },
+  "app_tagline": {
+    "message": "プロキシ設定 · Chrome / Edge"
+  },
+  "page_options_title": {
+    "message": "SupperProxy · プロキシ設定"
+  },
+  "page_rule_set_title": {
+    "message": "ルールセット · SupperProxy"
+  },
+  "page_popup_title": {
+    "message": "SupperProxy"
+  },
+  "footer_local_only": {
+    "message": "プロキシ設定はこのブラウザにのみ保存されます"
+  },
+  "footer_rule_set_page": {
+    "message": "ルールセットページ"
+  },
+  "common_cancel": {
+    "message": "キャンセル"
+  },
+  "common_save": {
+    "message": "保存"
+  },
+  "common_delete": {
+    "message": "削除"
+  },
+  "common_edit": {
+    "message": "編集"
+  },
+  "common_close": {
+    "message": "閉じる"
+  },
+  "common_import": {
+    "message": "インポート"
+  },
+  "common_export": {
+    "message": "エクスポート"
+  },
+  "common_add": {
+    "message": "追加"
+  },
+  "common_back": {
+    "message": "設定に戻る"
+  },
+  "common_loading": {
+    "message": "読み込み中…"
+  },
+  "common_unknown": {
+    "message": "不明"
+  },
+  "common_optional": {
+    "message": "任意"
+  },
+  "common_direct": {
+    "message": "直接接続"
+  },
+  "common_system": {
+    "message": "システムプロキシ"
+  },
+  "common_system_unsupported": {
+    "message": "システムプロキシ（PAC 非対応）"
+  },
+  "common_yes": {
+    "message": "はい"
+  },
+  "common_no": {
+    "message": "いいえ"
+  },
+  "language_title": {
+    "message": "言語"
+  },
+  "language_desc": {
+    "message": "ブラウザの言語に従うか、この拡張機能で使用する言語を選択します。"
+  },
+  "language_auto": {
+    "message": "ブラウザの言語に従う"
+  },
+  "language_en": {
+    "message": "English"
+  },
+  "language_de": {
+    "message": "Deutsch"
+  },
+  "language_fr": {
+    "message": "Français"
+  },
+  "language_ja": {
+    "message": "日本語"
+  },
+  "language_ko": {
+    "message": "한국어"
+  },
+  "language_zh_cn": {
+    "message": "简体中文"
+  },
+  "language_zh_tw": {
+    "message": "繁體中文"
+  },
+  "language_ru": {
+    "message": "Русский"
+  },
+  "language_saved": {
+    "message": "言語を更新しました"
+  },
+  "modes_title": {
+    "message": "動作モード"
+  },
+  "modes_desc": {
+    "message": "ブラウザのトラフィックのルーティング方法を選択します。変更はすぐに反映されます。"
+  },
+  "mode_direct": {
+    "message": "直接接続"
+  },
+  "mode_direct_desc": {
+    "message": "すべてのトラフィックがプロキシを経由しません"
+  },
+  "mode_system": {
+    "message": "システムプロキシ"
+  },
+  "mode_system_desc": {
+    "message": "オペレーティングシステムのプロキシ設定を使用します"
+  },
+  "mode_manual": {
+    "message": "プロキシモード"
+  },
+  "mode_manual_desc": {
+    "message": "選択したプロキシプロファイルを使用します"
+  },
+  "mode_rules": {
+    "message": "ルールモード"
+  },
+  "mode_rules_desc": {
+    "message": "ドメインルールセットに従ってトラフィックをルーティングします"
+  },
+  "mode_note_direct": {
+    "message": "直接接続モードでは、ブラウザはプロキシを使用しません。"
+  },
+  "mode_note_system": {
+    "message": "システムプロキシモードでは、ブラウザはオペレーティングシステムのプロキシ設定を使用します。"
+  },
+  "mode_note_manual_missing": {
+    "message": "プロキシモードで使用できるプロファイルがありません。先に作成してください。"
+  },
+  "mode_note_manual_using": {
+    "message": "使用中: {name}（{protocol} {endpoint}）"
+  },
+  "mode_note_rules_missing_target": {
+    "message": "一致しないルールのターゲットに紐付けられたプロファイルが存在しません。別のターゲットを選択してください。"
+  },
+  "mode_note_rules_no_enabled": {
+    "message": "ルールモードで有効なルールセットがありません。すべてのトラフィックで {fallback} を使用します。"
+  },
+  "mode_note_rules_using": {
+    "message": "ルールモード: {count} セット。一致しないトラフィックは {fallback} を使用します。"
+  },
+  "mode_switched": {
+    "message": "{mode} に切り替えました"
+  },
+  "mode_rules_switched_no_sets": {
+    "message": "ルールモードに切り替えました（有効なルールセットなし）"
+  },
+  "profiles_title": {
+    "message": "プロキシプロファイル"
+  },
+  "profiles_desc": {
+    "message": "複数の上流プロキシを保存できます。プロファイルをクリックして使用するか、一致しないルールのターゲットに設定します。"
+  },
+  "profiles_import": {
+    "message": "インポート"
+  },
+  "profiles_export": {
+    "message": "エクスポート"
+  },
+  "profiles_new": {
+    "message": "+ 新規プロファイル"
+  },
+  "profiles_empty": {
+    "message": "プロキシプロファイルがまだありません"
+  },
+  "profiles_empty_action": {
+    "message": "最初のプロファイルを作成"
+  },
+  "profiles_note_cache": {
+    "message": "ヒント: Chrome はプロキシの認証情報をキャッシュします。アカウント切り替え後に古い認証情報が使われる場合は、ブラウザを再起動してください。"
+  },
+  "profiles_note_import_export": {
+    "message": "インポート / エクスポートは JSON ファイルを使用します。エクスポートしたファイルにはプロキシのユーザー名とパスワードが平文で含まれます。安全に保管してください。"
+  },
+  "profile_new_title": {
+    "message": "新規プロファイル"
+  },
+  "profile_edit_title": {
+    "message": "プロファイルを編集"
+  },
+  "profile_dialog_desc": {
+    "message": "上流プロキシサーバーの詳細を入力してください"
+  },
+  "profile_name": {
+    "message": "プロファイル名"
+  },
+  "profile_name_placeholder": {
+    "message": "例: 社内プロキシ"
+  },
+  "profile_protocol": {
+    "message": "上流プロトコル"
+  },
+  "profile_protocol_http": {
+    "message": "HTTP"
+  },
+  "profile_protocol_https": {
+    "message": "HTTPS（プロキシへの TLS）"
+  },
+  "profile_protocol_socks5": {
+    "message": "SOCKS5"
+  },
+  "profile_protocol_hint": {
+    "message": "通常の HTTP プロキシの場合は <code>HTTP</code> を選択します。プロキシ自体が TLS を使用する場合のみ <code>HTTPS</code> を選択してください。誤って選択すると <code>ERR_PROXY_CERTIFICATE_INVALID</code> や接続エラーの原因になります。"
+  },
+  "profile_host": {
+    "message": "サーバーアドレス"
+  },
+  "profile_host_placeholder": {
+    "message": "proxy.example.com または 10.0.0.1"
+  },
+  "profile_port": {
+    "message": "ポート"
+  },
+  "profile_username": {
+    "message": "ユーザー名"
+  },
+  "profile_password": {
+    "message": "パスワード"
+  },
+  "profile_username_placeholder": {
+    "message": "認証なしの場合は空欄"
+  },
+  "profile_password_placeholder": {
+    "message": "認証なしの場合は空欄"
+  },
+  "profile_show": {
+    "message": "表示"
+  },
+  "profile_hide": {
+    "message": "非表示"
+  },
+  "profile_bypass": {
+    "message": "No Proxy アドレス"
+  },
+  "profile_bypass_hint": {
+    "message": "1 行に 1 件、またはカンマ / セミコロンで区切ります。<code>&lt;local&gt;</code>、<code>*.example.com</code> などのワイルドカード、<code>192.168.0.0/16</code> などの CIDR に対応しています。"
+  },
+  "profile_tls_legend": {
+    "message": "上流 TLS（ローカルプロキシヘルパーが必要）"
+  },
+  "profile_tls_min": {
+    "message": "最小 TLS バージョン"
+  },
+  "profile_tls_default": {
+    "message": "ブラウザのデフォルト"
+  },
+  "profile_tls_hint": {
+    "message": "プロファイルと一緒に保存されます。ローカルプロキシヘルパーがある場合のみ有効になり、拡張機能だけではブラウザの動作は変わりません。"
+  },
+  "profile_tls_warn": {
+    "message": "Chrome / Edge は上流 HTTPS プロキシの証明書を常に検証します。自己署名証明書は <code>ERR_PROXY_CERTIFICATE_INVALID</code> の原因になります。HTTP を使用するか、システムの証明書ストアに証明書を信頼させてください。"
+  },
+  "profile_save": {
+    "message": "プロファイルを保存"
+  },
+  "profile_badge_auth": {
+    "message": "認証"
+  },
+  "profile_badge_tls": {
+    "message": "TLS {version}"
+  },
+  "profile_badge_default": {
+    "message": "デフォルト"
+  },
+  "profile_badge_default_title": {
+    "message": "ルールが一致しない場合に使用"
+  },
+  "profile_meta_bypass": {
+    "message": "バイパスルール {count} 件"
+  },
+  "profile_meta_no_bypass": {
+    "message": "バイパスルールなし"
+  },
+  "profile_meta_auth": {
+    "message": "プロキシ認証"
+  },
+  "profile_meta_no_auth": {
+    "message": "認証なし"
+  },
+  "profile_created": {
+    "message": "プロファイルを作成しました"
+  },
+  "profile_updated": {
+    "message": "プロファイルを更新しました"
+  },
+  "profile_enabled_toast": {
+    "message": "「{name}」を有効にしました"
+  },
+  "profile_default_toast": {
+    "message": "「{name}」を一致しないルールのターゲットに設定しました"
+  },
+  "profile_confirm_delete": {
+    "message": "プロファイル「{name}」を削除しますか？この操作は元に戻せません。"
+  },
+  "profile_confirm_delete_with_notes": {
+    "message": "プロファイル「{name}」を削除しますか？\n\n{notes}"
+  },
+  "profile_delete_note_sets": {
+    "message": "{count} 個のルールセットがこのプロファイルを使用しており、直接接続に変更されます。"
+  },
+  "profile_delete_note_fallback": {
+    "message": "一致しないルールのターゲットがこのプロファイルを使用しており、自動的に変更されます。"
+  },
+  "profile_deleted": {
+    "message": "「{name}」を削除しました"
+  },
+  "profile_deleted_with_extras": {
+    "message": "「{name}」を削除しました — {extras}"
+  },
+  "profile_delete_extra_sets": {
+    "message": "{count} 個のルールセットを直接接続に変更しました"
+  },
+  "profile_delete_extra_fallback": {
+    "message": "一致しないルールのターゲットを更新しました"
+  },
+  "profile_export_confirm_credentials": {
+    "message": "エクスポートにはプロキシのユーザー名とパスワードが平文で含まれます。安全に保管してください。\n\n続行しますか？"
+  },
+  "profile_export_empty": {
+    "message": "エクスポートするプロファイルがありません"
+  },
+  "profile_exported": {
+    "message": "{count} 件のプロファイルをエクスポートしました"
+  },
+  "profile_import_too_large": {
+    "message": "ファイルが大きすぎます。最大サイズは 2 MB です。"
+  },
+  "profile_import_bad_json": {
+    "message": "JSON を解析できませんでした。ファイルの内容を確認してください。"
+  },
+  "profile_import_bad_format": {
+    "message": "ファイル形式が無効です: profiles 配列がありません"
+  },
+  "profile_import_too_many": {
+    "message": "一度にインポートできるプロファイルは最大 {count} 件です"
+  },
+  "profile_import_none": {
+    "message": "インポートできるプロファイルがありません（{count} 件をスキップ）"
+  },
+  "profile_import_empty": {
+    "message": "ファイルにプロファイルが含まれていません"
+  },
+  "profile_import_found": {
+    "message": "インポート可能なプロファイルが {count} 件見つかりました。"
+  },
+  "profile_import_skipped": {
+    "message": "無効または重複する {count} 件をスキップしました。"
+  },
+  "profile_import_confirm": {
+    "message": "{summary}\n\nインポートしたプロファイルは既存のリストに追加されます。続行しますか？"
+  },
+  "profile_imported": {
+    "message": "{count} 件のプロファイルをインポートしました"
+  },
+  "profile_name_required": {
+    "message": "プロファイル名を入力してください"
+  },
+  "profile_host_required": {
+    "message": "プロキシサーバーのアドレスを入力してください"
+  },
+  "profile_host_format": {
+    "message": "ホスト名または IP のみを入力してください。プロトコル、ポート、パスは含めないでください"
+  },
+  "profile_host_ascii": {
+    "message": "サーバーアドレスは ASCII ホスト名、IPv4、IPv6 のみ対応しています（IDN ドメインは Punycode を使用してください）"
+  },
+  "profile_port_range": {
+    "message": "ポートは 1 から 65535 までの整数で入力してください"
+  },
+  "profile_password_needs_username": {
+    "message": "パスワードを設定する場合はユーザー名が必要です"
+  },
+  "rules_title": {
+    "message": "ドメインルール"
+  },
+  "rules_desc": {
+    "message": "ルールモードではルールセットに従ってトラフィックをルーティングします。各セットは個別に有効化、無効化、管理できます。"
+  },
+  "rules_import_sets": {
+    "message": "セットをインポート"
+  },
+  "rules_export_sets": {
+    "message": "セットをエクスポート"
+  },
+  "rules_new_set": {
+    "message": "+ 新規セット"
+  },
+  "rules_empty": {
+    "message": "ルールセットがまだありません。"
+  },
+  "rules_empty_action": {
+    "message": "最初のセットを作成"
+  },
+  "rules_default_label": {
+    "message": "ルールが一致しない場合"
+  },
+  "rules_default_hint_direct": {
+    "message": "どのセットにも一致しないドメインは直接接続します。"
+  },
+  "rules_default_hint_using": {
+    "message": "どのセットにも一致しないドメインは「{name}」を使用します。"
+  },
+  "rules_default_hint_missing": {
+    "message": "一致しないルールのターゲットのプロファイルが存在しません。別のターゲットを選択してください。"
+  },
+  "rules_default_updated": {
+    "message": "一致しないルールのターゲットを更新しました"
+  },
+  "rules_domains_count": {
+    "message": "{count} ドメイン"
+  },
+  "rules_target_missing": {
+    "message": "⚠ プロファイルが削除されました"
+  },
+  "rules_enabled": {
+    "message": "有効"
+  },
+  "rules_disabled": {
+    "message": "無効"
+  },
+  "rules_meta_enabled": {
+    "message": "ルールモードに参加しています"
+  },
+  "rules_meta_disabled": {
+    "message": "現在ルールモードから除外されています"
+  },
+  "rules_toggle": {
+    "message": "有効化"
+  },
+  "rules_manage": {
+    "message": "ドメインを管理"
+  },
+  "rules_rename": {
+    "message": "名前を変更"
+  },
+  "rules_toggle_on": {
+    "message": "ルールセットを有効にしました"
+  },
+  "rules_toggle_off": {
+    "message": "ルールセットを無効にしました"
+  },
+  "rules_confirm_delete": {
+    "message": "ルールセット「{name}」とその {count} ドメインを削除しますか？この操作は元に戻せません。"
+  },
+  "rules_deleted": {
+    "message": "セット「{name}」を削除しました"
+  },
+  "rules_dialog_new": {
+    "message": "新規ルールセット"
+  },
+  "rules_dialog_rename": {
+    "message": "ルールセットの名前を変更"
+  },
+  "rules_dialog_desc": {
+    "message": "セット名はこのドメイングループを識別するものです"
+  },
+  "rules_name": {
+    "message": "セット名"
+  },
+  "rules_name_placeholder": {
+    "message": "例: Google サービス"
+  },
+  "rules_name_hint": {
+    "message": "セットを作成したら、専用ページでターゲットを選択しドメインを追加してください。"
+  },
+  "rules_created": {
+    "message": "ルールセットを作成しました"
+  },
+  "rules_renamed": {
+    "message": "ルールセットの名前を変更しました"
+  },
+  "rules_name_required": {
+    "message": "セット名を入力してください"
+  },
+  "rules_name_too_long": {
+    "message": "名前は 40 文字以内で入力してください"
+  },
+  "rules_name_duplicate": {
+    "message": "同じ名前のルールセットがすでに存在します"
+  },
+  "rules_note_manage": {
+    "message": "「ドメインを管理」をクリックすると、セットの専用ページが開き、ドメインの追加、編集、検索、インポート / エクスポートができます。「セットをインポート / セットをエクスポート」で全セットを一括でバックアップできます。"
+  },
+  "rules_note_matching": {
+    "message": "ルールは具体性の高い順に照合されます。たとえば <code>mail.google.com</code> は <code>*.google.com</code> より先に照合されます。<code>domain.com</code> は自身とサブドメインに一致し、<code>*.google.*</code> は <code>www.google.co.uk</code> に一致します。一致しないドメインには上で選択したターゲットが使用されます。"
+  },
+  "rules_note_system": {
+    "message": "Chrome / Edge の PAC はドメイン単位でシステムプロキシに切り替えられないため、セットと一致しない場合のターゲットには直接接続またはプロキシプロファイルのみ指定できます。システムプロキシを使用するには、動作モードをシステムプロキシに切り替えてください。"
+  },
+  "rules_export_empty": {
+    "message": "エクスポートするルールセットがありません"
+  },
+  "rules_exported": {
+    "message": "{count} 件のルールセットをエクスポートしました"
+  },
+  "rules_import_bad_format": {
+    "message": "ファイル形式が無効です: ruleSets 配列がありません"
+  },
+  "rules_import_domains_array": {
+    "message": "ドメイン配列はセットの専用ページでインポートしてください"
+  },
+  "rules_import_too_many": {
+    "message": "一度にインポートできるルールセットは最大 {count} 件です"
+  },
+  "rules_import_none": {
+    "message": "ファイルにインポート可能なルールセットが含まれていません"
+  },
+  "rules_import_too_many_domains": {
+    "message": "一度にインポートできるドメインは最大 {count} 件です"
+  },
+  "rules_import_confirm": {
+    "message": "{summary}\n\n同じ名前のセットはドメイン、ターゲット、有効状態が置き換えられます。続行しますか？"
+  },
+  "rules_imported": {
+    "message": "{count} 件のルールセットをインポートしました"
+  },
+  "rules_target_fallback": {
+    "message": "プロファイル「{wanted}」が見つからないため、「{profile}」に紐付けました"
+  },
+  "rules_target_no_profile": {
+    "message": "利用可能なプロキシプロファイルがないため直接接続に変更しました"
+  },
+  "rules_target_system_unsupported": {
+    "message": "PAC はドメイン単位でシステムプロキシに切り替えられないため直接接続に変更しました"
+  },
+  "rule_empty": {
+    "message": "ドメインを入力してください（例: *.google.com）"
+  },
+  "rule_too_long": {
+    "message": "ドメインが長すぎます（最大 253 文字）"
+  },
+  "rule_wildcard_all": {
+    "message": "単独の * はすべてのドメインに一致します。より具体的なルールを使用してください。"
+  },
+  "rule_leading_wildcard": {
+    "message": "先頭のワイルドカードは *.example.com の形式で入力してください"
+  },
+  "rule_chars": {
+    "message": "使用できるのは英字、数字、ドット、ハイフン、アンダースコア、* のみです"
+  },
+  "rule_dots": {
+    "message": "無効なドメインです: ドットの位置を確認してください"
+  },
+  "rule_labels": {
+    "message": "無効なドメインです: 空のラベルを削除してください"
+  },
+  "rule_set_not_found_title": {
+    "message": "ルールセットが見つかりません"
+  },
+  "rule_set_not_found_desc": {
+    "message": "このルールセットは削除された可能性があります。設定に戻って確認してください。"
+  },
+  "rule_set_sub": {
+    "message": "{count} ドメイン · {state}"
+  },
+  "rule_set_state_enabled": {
+    "message": "有効"
+  },
+  "rule_set_state_disabled": {
+    "message": "無効"
+  },
+  "rule_set_domains_title": {
+    "message": "ドメイン"
+  },
+  "rule_set_domains_desc": {
+    "message": "このセットのドメインを追加、編集、検索できます。変更はすぐに保存されます。"
+  },
+  "rule_set_target_label": {
+    "message": "ターゲット"
+  },
+  "rule_set_target_direct_hint": {
+    "message": "一致するドメインはプロキシを経由せず直接接続します。"
+  },
+  "rule_set_target_using_hint": {
+    "message": "一致するドメインは「{name}」を使用します。そのプロファイルの No Proxy リストも適用されます。"
+  },
+  "rule_set_target_missing_hint": {
+    "message": "紐付けられたプロキシプロファイルが存在しません。別のターゲットを選択するまでこのセットは無効です。"
+  },
+  "rule_set_disabled_note": {
+    "message": "このセットは無効です。ドメインと設定は通常どおり保存されますが、ルールモードからは除外されます。"
+  },
+  "rule_set_add_placeholder": {
+    "message": "*.google.com"
+  },
+  "rule_set_add_button": {
+    "message": "ドメインを追加"
+  },
+  "rule_set_filter_placeholder": {
+    "message": "ドメインを検索…"
+  },
+  "rule_set_count": {
+    "message": "{count} ドメイン"
+  },
+  "rule_set_count_filtered": {
+    "message": "{visible} / {total} ドメイン"
+  },
+  "rule_set_empty": {
+    "message": "このセットにはまだドメインがありません。上にドメインを入力し「ドメインを追加」をクリックしてください。"
+  },
+  "rule_set_empty_filtered": {
+    "message": "一致するドメインがありません。"
+  },
+  "rule_set_note_matching": {
+    "message": "1 つのドメインは 1 つのセットにのみ属することができます。ルールは具体性の高い順に照合されます。たとえば <code>mail.google.com</code> は <code>*.google.com</code> より先に照合されます。<code>domain.com</code> は自身とサブドメインに一致し、<code>*.google.*</code> は <code>www.google.co.uk</code> に一致します。"
+  },
+  "rule_set_note_import_export": {
+    "message": "エクスポートするとこのセットの JSON ファイルが作成されます。セットファイルをインポートするとドメイン、ターゲット、有効状態が置き換えられ、文字列配列をインポートするとドメインが追加されます。"
+  },
+  "rule_set_import_export_hint": {
+    "message": "セットファイルは名前でマージされターゲットが復元されます。配列は現在のセットにドメインを追加します。"
+  },
+  "rule_set_exported": {
+    "message": "「{name}」をエクスポートしました"
+  },
+  "rule_set_import_confirm_append": {
+    "message": "インポート可能なドメインが {count} 件見つかりました。「{name}」に追加しますか？"
+  },
+  "rule_set_import_confirm_replace": {
+    "message": "「{name}」の {total} ドメインを、インポートした {count} ドメインで置き換えますか？"
+  },
+  "rule_set_import_skipped_invalid": {
+    "message": "無効な {count} 件をスキップしました。"
+  },
+  "rule_set_import_skipped_duplicate": {
+    "message": "重複する {count} 件をスキップしました。"
+  },
+  "rule_set_import_target_update": {
+    "message": "セットのターゲットも更新されます。"
+  },
+  "rule_set_import_enabled_update": {
+    "message": "セットの有効状態も更新されます。"
+  },
+  "rule_set_import_confirm_suffix": {
+    "message": "続行しますか？"
+  },
+  "rule_set_imported_append": {
+    "message": "「{name}」に {count} 件のドメインをインポートしました"
+  },
+  "rule_set_imported_replace": {
+    "message": "「{name}」を {count} 件のドメインで置き換えました"
+  },
+  "rule_set_import_too_large": {
+    "message": "ファイルが大きすぎます。最大サイズは 2 MB です。"
+  },
+  "rule_set_import_bad_json": {
+    "message": "JSON を解析できませんでした。ファイルの内容を確認してください。"
+  },
+  "rule_set_import_no_domains_array": {
+    "message": "ファイル形式が無効です: domains 配列がありません"
+  },
+  "rule_set_import_no_match": {
+    "message": "この名前のルールセットがファイル内に見つかりませんでした"
+  },
+  "rule_set_import_none": {
+    "message": "インポート可能なドメインがありません（無効 {invalid}、重複 {duplicate}）"
+  },
+  "rule_set_import_empty_file": {
+    "message": "ファイルにドメインが含まれていません"
+  },
+  "rule_set_domain_added": {
+    "message": "ドメイン {domain} を追加しました"
+  },
+  "rule_set_domain_updated": {
+    "message": "ドメインを更新しました"
+  },
+  "rule_set_domain_deleted": {
+    "message": "ドメイン {domain} を削除しました"
+  },
+  "rule_set_target_updated": {
+    "message": "ターゲットを更新しました"
+  },
+  "rule_set_domain_current": {
+    "message": "このドメインはすでに現在のセットにあります"
+  },
+  "rule_set_domain_other": {
+    "message": "このドメインはすでに「{name}」にあります"
+  },
+  "rule_set_domain_conflict": {
+    "message": "このドメインはすでに別のルールに存在します"
+  },
+  "rule_set_doc_title": {
+    "message": "{name} · SupperProxy"
+  },
+  "popup_manage": {
+    "message": "管理"
+  },
+  "popup_open_options": {
+    "message": "設定を管理"
+  },
+  "popup_section_title": {
+    "message": "プロキシプロファイル"
+  },
+  "popup_count": {
+    "message": "{count}"
+  },
+  "popup_empty": {
+    "message": "プロキシプロファイルがまだありません"
+  },
+  "popup_empty_action": {
+    "message": "新規プロファイル"
+  },
+  "popup_brand_manual": {
+    "message": "プロキシモード · {name}"
+  },
+  "popup_brand_rules": {
+    "message": "ルールモード · {count} セット"
+  },
+  "popup_brand_rules_none": {
+    "message": "ルールモード · 有効なセットなし"
+  },
+  "popup_auth": {
+    "message": "認証設定済み"
+  },
+  "popup_tls": {
+    "message": "TLS {version}"
+  },
+  "popup_default_badge": {
+    "message": "デフォルト"
+  },
+  "popup_default_badge_title": {
+    "message": "ルールが一致しない場合に使用"
+  },
+  "popup_foot_manual": {
+    "message": "有効 · {name}"
+  },
+  "popup_foot_system": {
+    "message": "有効 · システム設定に従う"
+  },
+  "popup_foot_direct": {
+    "message": "有効 · 直接接続"
+  },
+  "popup_foot_rules": {
+    "message": "有効 · ルールモード（{count} セット）"
+  },
+  "popup_foot_rules_none": {
+    "message": "有効 · ルールモード"
+  },
+  "popup_failed": {
+    "message": "プロキシ設定の適用に失敗しました"
+  },
+  "popup_warning_other": {
+    "message": "プロキシ設定は別の拡張機能によって制御されています。切り替えが反映されない場合があります。"
+  },
+  "popup_warning_locked": {
+    "message": "プロキシ設定はポリシーによってロックされています。この拡張機能では変更できません。"
+  },
+  "popup_no_profiles": {
+    "message": "先にプロキシプロファイルを作成してください"
+  },
+  "popup_rules_no_sets": {
+    "message": "ルールモードに切り替えました（有効なルールセットなし）"
+  },
+  "popup_default_set": {
+    "message": "「{name}」を一致しないルールのターゲットに設定しました"
+  },
+  "popup_switched": {
+    "message": "「{name}」に切り替えました"
+  },
+  "backup_title": {
+    "message": "バックアップと復元"
+  },
+  "backup_desc": {
+    "message": "プロキシプロファイル、動作モード、ルールセット、一致しないルールのターゲットなど、すべての設定をエクスポートまたはインポートします。"
+  },
+  "backup_import_all": {
+    "message": "すべての設定をインポート"
+  },
+  "backup_export_all": {
+    "message": "すべての設定をエクスポート"
+  },
+  "backup_warning": {
+    "message": "完全バックアップにはプロキシのユーザー名とパスワードが平文で含まれます。信頼できるデバイスでのみ保存・転送してください。"
+  },
+  "backup_export_confirm": {
+    "message": "エクスポートにはプロキシのユーザー名とパスワードが平文で含まれます。安全に保管してください。\n\nすべての設定をエクスポートしますか？"
+  },
+  "backup_exported": {
+    "message": "すべての設定をエクスポートしました"
+  },
+  "backup_import_confirm": {
+    "message": "インポートすると、プロキシプロファイル、動作モード、ルールセット、一致しないルールのターゲットなど、現在のすべての設定が上書きされます。\n\n続行しますか？"
+  },
+  "backup_imported": {
+    "message": "すべての設定をインポートしました"
+  },
+  "backup_error_too_large": {
+    "message": "ファイルが大きすぎます。最大サイズは 5 MB です。"
+  },
+  "backup_error_bad_json": {
+    "message": "JSON を解析できませんでした。ファイルの内容を確認してください。"
+  },
+  "backup_error_format": {
+    "message": "無効なバックアップファイルです。「すべての設定をエクスポート」で作成したファイルを選択してください。"
+  },
+  "status_reading": {
+    "message": "読み込み中…"
+  },
+  "status_section_title": {
+    "message": "実行状態"
+  },
+  "status_section_desc": {
+    "message": "現在のプロキシ制御状態と最新の適用結果です。"
+  },
+  "status_current_mode": {
+    "message": "現在のモード"
+  },
+  "status_control": {
+    "message": "制御状態"
+  },
+  "status_last_apply": {
+    "message": "最新の結果"
+  },
+  "status_time": {
+    "message": "時刻"
+  },
+  "status_controlled_by_this": {
+    "message": "この拡張機能が制御"
+  },
+  "status_controllable": {
+    "message": "制御されていません"
+  },
+  "status_controlled_by_other": {
+    "message": "別の拡張機能が制御"
+  },
+  "status_not_controllable": {
+    "message": "ポリシーによりロック"
+  },
+  "status_warning_other": {
+    "message": "プロキシ設定は別の拡張機能によって制御されています。切り替えが反映されない場合があります。"
+  },
+  "status_warning_locked": {
+    "message": "プロキシ設定はポリシーによってロックされています。この拡張機能では変更できません。"
+  },
+  "status_apply_failed": {
+    "message": "プロキシ設定の適用に失敗しました"
+  },
+  "status_mode_manual": {
+    "message": "プロキシモード · {name}"
+  },
+  "status_mode_rules": {
+    "message": "ルールモード · {count} セット"
+  },
+  "status_mode_rules_none": {
+    "message": "ルールモード"
+  },
+  "state_direct": {
+    "message": "直接接続 · すべてのトラフィックがプロキシを経由しません"
+  },
+  "state_system": {
+    "message": "システムプロキシ · オペレーティングシステムの設定に従う"
+  },
+  "state_manual": {
+    "message": "プロキシモード · {name}（{protocol} {endpoint}）"
+  },
+  "state_manual_no_profile": {
+    "message": "プロキシモード · プロファイル未選択"
+  },
+  "state_rules": {
+    "message": "ルールモード · {count} セット（一致しない場合: {fallback}）"
+  },
+  "state_rules_none": {
+    "message": "ルールモード · 有効なセットなし（{fallback}）"
+  },
+  "state_target_deleted": {
+    "message": "直接接続（紐付けられたプロファイルは削除済み）"
+  },
+  "state_target_direct": {
+    "message": "直接接続"
+  },
+  "bg_no_profile": {
+    "message": "利用可能なプロキシプロファイルがありません"
+  },
+  "bg_missing_host": {
+    "message": "現在のプロファイルにプロキシサーバーのアドレスがありません"
+  },
+  "bg_invalid_port": {
+    "message": "現在のプロファイルのポートが無効です"
+  },
+  "bg_invalid_endpoint": {
+    "message": "現在のプロファイルに有効なアドレスまたはポートがありません"
+  },
+  "bg_rules_fallback_deleted": {
+    "message": "一致しないルールのターゲットに紐付けられたプロファイルが削除されました。別のターゲットを選択してください。"
+  },
+  "bg_rules_fallback_invalid": {
+    "message": "一致しないルールのターゲットに紐付けられたプロファイルに有効なアドレスまたはポートがありません"
+  },
+  "bg_controlled_by_other": {
+    "message": "プロキシ設定は別の拡張機能によって制御されています。先に他のプロキシ拡張機能を無効にしてください。"
+  },
+  "bg_not_controllable": {
+    "message": "プロキシ設定はシステムポリシーによってロックされており、変更できません"
+  },
+  "bg_proxy_error_generic": {
+    "message": "プロキシ接続エラー: {error}"
+  },
+  "bg_proxy_error_cert": {
+    "message": "上流 HTTPS プロキシの証明書が信頼されていません（ERR_PROXY_CERTIFICATE_INVALID）。代わりに HTTP を使用するか、プロキシの証明書をシステムで信頼させてください。拡張機能ではプロキシの証明書検証を無効にできません。"
+  },
+  "bg_proxy_error_connection": {
+    "message": "プロキシサーバーに接続できません（ERR_PROXY_CONNECTION_FAILED）。アドレス、ポート、プロトコルを確認してください。"
+  },
+  "bg_proxy_error_tunnel": {
+    "message": "プロキシトンネルの確立に失敗しました（ERR_TUNNEL_CONNECTION_FAILED）。プロキシが CONNECT を許可していることと、認証情報が正しいことを確認してください。"
+  },
+  "bg_proxy_error_auth": {
+    "message": "プロキシで認証が必要です。ユーザー名とパスワードを確認してください。"
+  },
+  "bg_apply_failed_badge": {
+    "message": "SupperProxy · プロキシ設定の適用に失敗しました"
+  },
+  "proxy_number": {
+    "message": "プロキシ {number}"
+  },
+  "imported_profile_name": {
+    "message": "インポートしたプロファイル {number}"
+  },
+  "imported_set_name": {
+    "message": "インポートしたセット {number}"
+  },
+  "rules_import_found": {
+    "message": "{total} 個のセットが見つかりました（新規: {added}、更新: {updated}）。"
+  },
+  "rules_import_domains": {
+    "message": "{count} 個のドメインをインポートできます。"
+  },
+  "rules_import_skipped_invalid": {
+    "message": "無効なドメインを {count} 個スキップしました。"
+  },
+  "rules_import_skipped_duplicate": {
+    "message": "ファイル内の重複ドメインを {count} 個スキップしました。"
+  },
+  "rules_import_skipped_other": {
+    "message": "他のセットで使用済みのドメインを {count} 個スキップしました。"
+  },
+  "popup_not_controlled": {
+    "message": "プロキシを完全に制御できません"
+  },
+  "popup_load_failed": {
+    "message": "読み込みに失敗しました"
+  },
+  "rule_set_generic_title": {
+    "message": "ルールセット"
+  },
+  "rule_set_page_sub": {
+    "message": "このセットのドメインとターゲットを管理"
+  },
+  "rule_set_default_name": {
+    "message": "ルールセット {number}"
+  },
+  "rule_set_migrated_name": {
+    "message": "{name} のルール"
+  },
+  "profile_endpoint_unknown": {
+    "message": "アドレス未設定"
+  },
+  "bg_pac_default_invalid": {
+    "message": "一致しないルールのターゲットプロファイルが無効です"
+  },
+  "popup_mode_system": {
+    "message": "システム"
+  }
+}

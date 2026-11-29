@@ -1,7 +1,7 @@
 import {
   STORAGE_KEY,
   STATUS_KEY,
-  MODE_LABELS,
+  modeLabel,
   PROTOCOL_LABELS,
   DEFAULT_BYPASS,
   getState,
@@ -21,6 +21,16 @@ import {
   profileEndpoint,
   describeState,
 } from './lib/store.js';
+import {
+  initI18n,
+  applyTranslations,
+  t,
+  setLanguagePreference,
+  getLanguagePreference,
+  LANGUAGE_OPTIONS,
+  LANGUAGE_KEY,
+  formatDateTime,
+} from './lib/i18n.js';
 
 const form = document.getElementById('profileForm');
 const dialog = document.getElementById('profileDialog');
@@ -29,6 +39,7 @@ const profileList = document.getElementById('profileList');
 const emptyProfiles = document.getElementById('emptyProfiles');
 const modeCards = Array.from(document.querySelectorAll('.mode-card'));
 const modeNote = document.getElementById('modeNote');
+const languageSelect = document.getElementById('languageSelect');
 
 const fields = {
   name: document.getElementById('profileName'),
@@ -71,11 +82,11 @@ const statusMessage = document.getElementById('statusMessage');
 const statusTime = document.getElementById('statusTime');
 const statusHint = document.getElementById('statusHint');
 
-const CONTROL_LABELS = {
-  controlled_by_this_extension: '本扩展已接管',
-  controllable_by_this_extension: '未被接管',
-  controlled_by_other_extensions: '被其他扩展接管',
-  not_controllable: '被系统策略锁定',
+const CONTROL_KEYS = {
+  controlled_by_this_extension: 'status_controlled_by_this',
+  controllable_by_this_extension: 'status_controllable',
+  controlled_by_other_extensions: 'status_controlled_by_other',
+  not_controllable: 'status_not_controllable',
 };
 
 let state = null;
@@ -107,15 +118,6 @@ function showToast(message, isError = false) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
 }
 
-function formatTime(timestamp) {
-  if (!timestamp) return '—';
-  try {
-    return new Date(timestamp).toLocaleString('zh-CN', { hour12: false });
-  } catch {
-    return '—';
-  }
-}
-
 function makeBadge(text, className, title) {
   const span = document.createElement('span');
   span.className = 'badge ' + className;
@@ -128,6 +130,17 @@ function makeBadge(text, className, title) {
 /* 渲染                                                                */
 /* ------------------------------------------------------------------ */
 
+function renderLanguageSelect() {
+  languageSelect.textContent = '';
+  LANGUAGE_OPTIONS.forEach((item) => {
+    const option = document.createElement('option');
+    option.value = item.code;
+    option.textContent = t(item.labelKey);
+    languageSelect.appendChild(option);
+  });
+  languageSelect.value = getLanguagePreference();
+}
+
 function render() {
   if (!state) return;
   const active = activeProfile(state);
@@ -139,9 +152,13 @@ function render() {
   });
 
   if (state.mode === 'manual' && !active) {
-    modeNote.textContent = '代理模式还没有可用配置，请先新建一个。';
+    modeNote.textContent = t('mode_note_manual_missing');
   } else if (state.mode === 'manual') {
-    modeNote.textContent = `当前使用：${active.name || '未命名配置'}（${PROTOCOL_LABELS[active.protocol]} ${profileEndpoint(active)}）`;
+    modeNote.textContent = t('mode_note_manual_using', {
+      name: active.name || t('common_unknown'),
+      protocol: PROTOCOL_LABELS[active.protocol],
+      endpoint: profileEndpoint(active),
+    });
   } else if (state.mode === 'rules') {
     const activeSets = state.ruleSets.filter(
       (set) => set.enabled && set.domains.length > 0
@@ -154,16 +171,19 @@ function render() {
       );
 
     if (missingTarget) {
-      modeNote.textContent = '规则未匹配去向绑定的代理配置已删除，请重新选择。';
+      modeNote.textContent = t('mode_note_rules_missing_target');
     } else if (!activeSets) {
-      modeNote.textContent = `规则模式下还没有启用的集合，所有流量使用${fallback}。`;
+      modeNote.textContent = t('mode_note_rules_no_enabled', { fallback });
     } else {
-      modeNote.textContent = `规则模式：按 ${activeSets} 个集合分流，未匹配时使用${fallback}。`;
+      modeNote.textContent = t('mode_note_rules_using', {
+        count: activeSets,
+        fallback,
+      });
     }
   } else if (state.mode === 'direct') {
-    modeNote.textContent = '直连模式下，浏览器不会使用任何代理。';
+    modeNote.textContent = t('mode_note_direct');
   } else {
-    modeNote.textContent = '系统代理模式下，浏览器使用操作系统配置的代理。';
+    modeNote.textContent = t('mode_note_system');
   }
 
   renderProfiles();
@@ -196,13 +216,13 @@ function renderProfiles() {
     title.className = 'profile-title';
     const name = document.createElement('span');
     name.className = 'profile-name';
-    name.textContent = profile.name || '未命名配置';
+    name.textContent = profile.name || t('common_unknown');
     title.appendChild(name);
     title.appendChild(makeBadge(PROTOCOL_LABELS[profile.protocol], 'protocol-' + profile.protocol));
-    if (profile.username) title.appendChild(makeBadge('认证', 'muted'));
+    if (profile.username) title.appendChild(makeBadge(t('profile_badge_auth'), 'muted'));
     if (profile.protocol === 'https' && profile.tlsMin) {
       title.appendChild(
-        makeBadge(`TLS ${profile.tlsMin}`, 'muted', '该选项需配合本地代理助手生效')
+        makeBadge(t('profile_badge_tls', { version: profile.tlsMin }), 'muted', t('profile_tls_hint'))
       );
     }
     if (
@@ -210,7 +230,13 @@ function renderProfiles() {
       state.rulesDefaultTarget.mode === 'manual' &&
       state.rulesDefaultTarget.profileId === profile.id
     ) {
-      title.appendChild(makeBadge('默认', 'muted', '规则未匹配时使用此配置'));
+      title.appendChild(
+        makeBadge(
+          t('profile_badge_default'),
+          'muted',
+          t('profile_badge_default_title')
+        )
+      );
     }
 
 
@@ -222,8 +248,10 @@ function renderProfiles() {
       .filter(Boolean).length;
     const parts = [
       profileEndpoint(profile),
-      bypassCount ? `${bypassCount} 条绕过规则` : '无绕过规则',
-      profile.username ? '代理认证' : '无认证',
+      bypassCount
+        ? t('profile_meta_bypass', { count: bypassCount })
+        : t('profile_meta_no_bypass'),
+      profile.username ? t('profile_meta_auth') : t('profile_meta_no_auth'),
     ];
     meta.textContent = parts.join(' · ');
 
@@ -236,7 +264,7 @@ function renderProfiles() {
     const editBtn = document.createElement('button');
     editBtn.type = 'button';
     editBtn.className = 'btn small ghost';
-    editBtn.textContent = '编辑';
+    editBtn.textContent = t('common_edit');
     editBtn.addEventListener('click', (event) => {
       event.stopPropagation();
       openEditor(profile);
@@ -245,7 +273,7 @@ function renderProfiles() {
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
     deleteBtn.className = 'btn small danger';
-    deleteBtn.textContent = '删除';
+    deleteBtn.textContent = t('common_delete');
     deleteBtn.addEventListener('click', (event) => {
       event.stopPropagation();
       deleteProfile(profile.id);
@@ -293,31 +321,33 @@ function defaultRuleSetTarget() {
 }
 
 function manualTargetLabel(profile, index) {
-  return `代理 ${index + 1} · ${profile.name || profileEndpoint(profile) || '未命名配置'}`;
+  return `${t('proxy_number', { number: index + 1 })} · ${profile.name || profileEndpoint(profile) || t('common_unknown')}`;
 }
 
 function ruleSetTargetText(set) {
-  if (!set.target || set.target.mode !== 'manual') return '直连';
+  if (!set.target || set.target.mode !== 'manual') return t('common_direct');
   const index = state.profiles.findIndex(
     (profile) => profile.id === set.target.profileId
   );
-  if (index < 0) return '⚠ 配置已删除';
+  if (index < 0) return t('rules_target_missing');
   return manualTargetLabel(state.profiles[index], index);
 }
 
 function rulesFallbackName() {
-  if (!state) return '直连';
+  if (!state) return t('common_direct');
   const target = state.rulesDefaultTarget;
-  if (!target || target.mode !== 'manual') return '直连';
+  if (!target || target.mode !== 'manual') return t('common_direct');
   const profile = state.profiles.find((item) => item.id === target.profileId);
-  return profile ? profile.name || '未命名配置' : '直连（原配置已删除）';
+  return profile
+    ? profile.name || t('common_unknown')
+    : t('state_target_deleted');
 }
 
 function rulesFallbackText() {
   const name = rulesFallbackName();
-  return name === '直连' || name.startsWith('直连（')
+  return name === t('common_direct') || name === t('state_target_deleted')
     ? name
-    : `「${name}」`;
+    : `“${name}”`;
 }
 
 function renderRulesDefaultTarget() {
@@ -332,8 +362,8 @@ function renderRulesDefaultTarget() {
     rulesDefaultTargetSelect.appendChild(option);
   };
 
-  addOption('direct', '直连');
-  addOption('system', '系统代理（PAC 不支持按域名切换）', true);
+  addOption('direct', t('common_direct'));
+  addOption('system', t('common_system_unsupported'), true);
 
   const target = state.rulesDefaultTarget;
   const currentProfile =
@@ -344,7 +374,7 @@ function renderRulesDefaultTarget() {
   if (target.mode === 'manual' && !currentProfile) {
     addOption(
       `manual:${target.profileId}`,
-      '⚠ 原绑定的配置已删除，请重新选择'
+      t('rules_default_hint_missing')
     );
   }
 
@@ -356,13 +386,14 @@ function renderRulesDefaultTarget() {
   rulesDefaultTargetSelect.value = targetValue(target);
 
   if (target.mode === 'manual' && !currentProfile) {
-    rulesDefaultHint.textContent =
-      '未匹配去向绑定的代理配置已不存在，请重新选择。';
+    rulesDefaultHint.textContent = t('rules_default_hint_missing');
     rulesDefaultHint.classList.add('warn');
   } else if (currentProfile) {
-    rulesDefaultHint.textContent = `未命中任何集合的域名使用「${currentProfile.name || '未命名配置'}」。`;
+    rulesDefaultHint.textContent = t('rules_default_hint_using', {
+      name: currentProfile.name || t('common_unknown'),
+    });
   } else {
-    rulesDefaultHint.textContent = '未命中任何集合的域名直接连接。';
+    rulesDefaultHint.textContent = t('rules_default_hint_direct');
   }
 }
 
@@ -381,7 +412,7 @@ async function changeRulesDefaultTarget(value) {
 
   state = await setState({ ...state, rulesDefaultTarget: target });
   render();
-  showToast('已更新未匹配时的去向');
+  showToast(t('rules_default_updated'));
 }
 
 function openRuleSetPage(id) {
@@ -406,20 +437,20 @@ function createRuleSetCard(set) {
   name.textContent = set.name;
   title.appendChild(name);
   title.appendChild(
-    makeBadge(`${set.domains.length} 个域名`, 'muted')
+    makeBadge(t('rules_domains_count', { count: set.domains.length }), 'muted')
   );
   const targetBadge = makeBadge(
     ruleSetTargetText(set),
     ruleSetTargetText(set).startsWith('⚠') ? 'warn' : 'muted'
   );
   title.appendChild(targetBadge);
-  if (!set.enabled) title.appendChild(makeBadge('已停用', 'warn'));
+  if (!set.enabled) title.appendChild(makeBadge(t('rules_disabled'), 'warn'));
 
   const meta = document.createElement('div');
   meta.className = 'ruleset-meta';
   meta.textContent = set.enabled
-    ? '参与规则模式分流'
-    : '当前不参与规则模式分流';
+    ? t('rules_meta_enabled')
+    : t('rules_meta_disabled');
 
   main.appendChild(title);
   main.appendChild(meta);
@@ -429,16 +460,21 @@ function createRuleSetCard(set) {
 
   const toggleLabel = document.createElement('label');
   toggleLabel.className = 'switch switch-sm';
-  toggleLabel.title = set.enabled ? '停用该集合' : '启用该集合';
+  toggleLabel.title = set.enabled
+    ? t('rules_toggle_off')
+    : t('rules_toggle_on');
   const toggle = document.createElement('input');
   toggle.type = 'checkbox';
   toggle.checked = set.enabled;
-  toggle.setAttribute('aria-label', `${set.name} 启用状态`);
+  toggle.setAttribute(
+    'aria-label',
+    `${set.name} · ${t('rules_toggle')}`
+  );
   toggle.addEventListener('change', () => {
     toggleRuleSet(set.id, toggle.checked);
   });
   const toggleText = document.createElement('span');
-  toggleText.textContent = '启用';
+  toggleText.textContent = t('rules_toggle');
   toggleLabel.appendChild(toggle);
   toggleLabel.appendChild(toggleText);
   actions.appendChild(toggleLabel);
@@ -446,21 +482,21 @@ function createRuleSetCard(set) {
   const manage = document.createElement('button');
   manage.type = 'button';
   manage.className = 'btn small ghost';
-  manage.textContent = '管理域名';
+  manage.textContent = t('rules_manage');
   manage.addEventListener('click', () => openRuleSetPage(set.id));
   actions.appendChild(manage);
 
   const rename = document.createElement('button');
   rename.type = 'button';
   rename.className = 'btn small ghost';
-  rename.textContent = '重命名';
+  rename.textContent = t('rules_rename');
   rename.addEventListener('click', () => openRuleSetDialog(set));
   actions.appendChild(rename);
 
   const remove = document.createElement('button');
   remove.type = 'button';
   remove.className = 'btn small danger';
-  remove.textContent = '删除';
+  remove.textContent = t('common_delete');
   remove.addEventListener('click', () => deleteRuleSet(set.id));
   actions.appendChild(remove);
 
@@ -490,9 +526,9 @@ function renderStatus() {
   const isError = status && status.ok === false;
   const levelWarning =
     levelOfControl === 'controlled_by_other_extensions'
-      ? '代理设置被其他扩展接管，本扩展的切换可能不会生效。'
+      ? t('status_warning_other')
       : levelOfControl === 'not_controllable'
-        ? '代理设置被系统策略锁定，本扩展无法修改。'
+        ? t('status_warning_locked')
         : '';
 
   headDot.classList.remove('ok', 'warn', 'error');
@@ -501,30 +537,32 @@ function renderStatus() {
   else headDot.classList.add('ok');
 
   headStatus.textContent = isError
-    ? status.message || '代理应用失败'
+    ? status.message || t('status_apply_failed')
     : status && status.message
       ? status.message
       : describeState(state, active);
 
   if (state.mode === 'manual' && active) {
-    statusMode.textContent = `代理模式 · ${active.name || '未命名配置'}`;
+    statusMode.textContent = t('status_mode_manual', {
+      name: active.name || t('common_unknown'),
+    });
   } else if (state.mode === 'rules') {
     const enabledSets = state.ruleSets.filter(
       (set) => set.enabled && set.domains.length > 0
     ).length;
     statusMode.textContent = enabledSets
-      ? `规则模式 · ${enabledSets} 个集合`
-      : '规则模式';
+      ? t('status_mode_rules', { count: enabledSets })
+      : t('status_mode_rules_none');
   } else {
-    statusMode.textContent = MODE_LABELS[state.mode];
+    statusMode.textContent = modeLabel(state.mode);
   }
 
   statusControl.textContent = levelOfControl
-    ? CONTROL_LABELS[levelOfControl] || levelOfControl
-    : '未知';
+    ? t(CONTROL_KEYS[levelOfControl] || 'common_unknown')
+    : t('common_unknown');
 
   statusMessage.textContent = status && status.message ? status.message : '—';
-  statusTime.textContent = status && status.at ? formatTime(status.at) : '—';
+  statusTime.textContent = status && status.at ? formatDateTime(status.at) : '—';
 
   const hint = isError ? status.message : levelWarning;
   statusHint.hidden = !hint;
@@ -540,15 +578,15 @@ async function changeMode(mode) {
   if (mode === 'manual' && state.profiles.length === 0) {
     pendingMode = mode;
     openEditor(null);
-    showToast('请先创建一个代理配置');
+    showToast(t('popup_no_profiles'));
     return;
   }
   state = await setState({ ...state, mode });
   render();
   if (mode === 'rules' && !state.ruleSets.length) {
-    showToast('已切换到规则模式（暂无规则集合）');
+    showToast(t('mode_rules_switched_no_sets'));
   } else {
-    showToast(`已切换到${MODE_LABELS[mode]}`);
+    showToast(t('mode_switched', { mode: modeLabel(mode) }));
   }
 }
 
@@ -578,11 +616,11 @@ async function activateProfile(id) {
   });
   render();
   const profile = activeProfile(state);
-  const label = profile ? profile.name || '未命名配置' : '';
+  const label = profile ? profile.name || t('common_unknown') : '';
   showToast(
     keepRules
-      ? `已将「${label}」设为未匹配时的去向`
-      : `已启用「${label}」`
+      ? t('profile_default_toast', { name: label })
+      : t('profile_enabled_toast', { name: label })
   );
 }
 
@@ -607,7 +645,7 @@ function profileKey(profile) {
 function exportProfiles() {
   if (!state) return;
   if (!state.profiles.length) {
-    showToast('没有可导出的配置', true);
+    showToast(t('profile_export_empty'), true);
     return;
   }
 
@@ -615,7 +653,7 @@ function exportProfiles() {
   if (
     hasCredentials &&
     !window.confirm(
-      '导出文件将包含代理用户名和密码（明文），请妥善保管。\n\n确定继续导出吗？'
+      t('profile_export_confirm_credentials')
     )
   ) {
     return;
@@ -654,14 +692,14 @@ function exportProfiles() {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 
-  showToast(`已导出 ${state.profiles.length} 个配置`);
+  showToast(t('profile_exported', { count: state.profiles.length }));
 }
 
 async function importProfilesFromFile(file) {
   if (!state || !file) return;
 
   if (file.size > MAX_IMPORT_BYTES) {
-    showToast('文件过大，最大支持 2 MB', true);
+    showToast(t('profile_import_too_large'), true);
     return;
   }
 
@@ -669,7 +707,7 @@ async function importProfilesFromFile(file) {
   try {
     data = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
   } catch {
-    showToast('JSON 解析失败，请检查文件内容', true);
+    showToast(t('profile_import_bad_json'), true);
     return;
   }
 
@@ -680,11 +718,11 @@ async function importProfilesFromFile(file) {
       : null;
 
   if (!list) {
-    showToast('文件格式不正确：缺少 profiles 数组', true);
+    showToast(t('profile_import_bad_format'), true);
     return;
   }
   if (list.length > MAX_IMPORT_PROFILES) {
-    showToast(`单次最多导入 ${MAX_IMPORT_PROFILES} 个配置`, true);
+    showToast(t('profile_import_too_many', { count: MAX_IMPORT_PROFILES }), true);
     return;
   }
 
@@ -713,7 +751,11 @@ async function importProfilesFromFile(file) {
     // 导入时始终生成新 id，避免与现有配置冲突。
     profile.id = newId();
     profile.updatedAt = Date.now();
-    if (!profile.name) profile.name = `导入配置 ${imported.length + 1}`;
+    if (!profile.name) {
+      profile.name = t('imported_profile_name', {
+        number: imported.length + 1,
+      });
+    }
 
     if (Object.keys(validateProfile(profile)).length) {
       skipped += 1;
@@ -731,36 +773,36 @@ async function importProfilesFromFile(file) {
 
   if (!imported.length) {
     showToast(
-      skipped ? `没有可导入的配置（跳过 ${skipped} 项）` : '文件中没有配置',
+      skipped
+        ? t('profile_import_none', { count: skipped })
+        : t('profile_import_empty'),
       true
     );
     return;
   }
 
-  const message = [
-    `找到 ${imported.length} 个可导入配置。`,
-    skipped ? `已跳过 ${skipped} 个无效或重复项。` : '',
-    '',
-    '导入后会追加到现有配置列表，确定继续吗？',
+  const summary = [
+    t('profile_import_found', { count: imported.length }),
+    skipped ? t('profile_import_skipped', { count: skipped }) : '',
   ]
     .filter(Boolean)
     .join('\n');
 
-  if (!window.confirm(message)) return;
+  if (!window.confirm(t('profile_import_confirm', { summary }))) return;
 
   const next = { ...state, profiles: [...state.profiles, ...imported] };
   if (!next.activeProfileId) next.activeProfileId = imported[0].id;
 
   state = await setState(next);
   render();
-  showToast(`已导入 ${imported.length} 个配置`);
+  showToast(t('profile_imported', { count: imported.length }));
 }
 
 async function deleteProfile(id) {
   if (!state) return;
   const profile = state.profiles.find((p) => p.id === id);
   if (!profile) return;
-  const label = profile.name || '未命名配置';
+  const label = profile.name || t('common_unknown');
   const boundSets = state.ruleSets.filter(
     (set) => set.target.mode === 'manual' && set.target.profileId === id
   ).length;
@@ -770,15 +812,18 @@ async function deleteProfile(id) {
 
   const notes = [];
   if (boundSets) {
-    notes.push(`有 ${boundSets} 个规则集合绑定该配置，删除后这些集合将改为「直连」。`);
+    notes.push(t('profile_delete_note_sets', { count: boundSets }));
   }
   if (fallbackBound) {
-    notes.push('规则未匹配时的去向也使用该配置，删除后会自动改为其他配置或直连。');
+    notes.push(t('profile_delete_note_fallback'));
   }
 
   const message = notes.length
-    ? `确定删除配置「${label}」吗？\n\n${notes.join('\n')}`
-    : `确定删除配置「${label}」吗？此操作不可撤销。`;
+    ? t('profile_confirm_delete_with_notes', {
+        name: label,
+        notes: notes.join('\n'),
+      })
+    : t('profile_confirm_delete', { name: label });
   if (!window.confirm(message)) return;
 
   const profiles = state.profiles.filter((p) => p.id !== id);
@@ -808,12 +853,17 @@ async function deleteProfile(id) {
   state = await setState(next);
   render();
   const extras = [];
-  if (boundSets) extras.push(`${boundSets} 个规则集合已改为直连`);
-  if (fallbackBound) extras.push('未匹配去向已更新');
+  if (boundSets) {
+    extras.push(t('profile_delete_extra_sets', { count: boundSets }));
+  }
+  if (fallbackBound) extras.push(t('profile_delete_extra_fallback'));
   showToast(
     extras.length
-      ? `已删除「${label}」，${extras.join('，')}`
-      : `已删除「${label}」`
+      ? t('profile_deleted_with_extras', {
+          name: label,
+          extras: extras.join(' · '),
+        })
+      : t('profile_deleted', { name: label })
   );
 }
 
@@ -824,7 +874,9 @@ async function deleteProfile(id) {
 function openRuleSetDialog(set = null) {
   if (!state) return;
   editingRuleSetId = set ? set.id : null;
-  ruleSetDialogTitle.textContent = set ? '重命名规则集合' : '新建规则集合';
+  ruleSetDialogTitle.textContent = set
+    ? t('rules_dialog_rename')
+    : t('rules_dialog_new');
   ruleSetName.value = set ? set.name : '';
   ruleSetNameError.textContent = '';
   ruleSetName.classList.remove('invalid');
@@ -836,15 +888,15 @@ function openRuleSetDialog(set = null) {
 }
 
 function validateRuleSetName(name, editingId) {
-  if (!name) return '请填写集合名称';
-  if (name.length > 40) return '名称最多 40 个字符';
+  if (!name) return t('rules_name_required');
+  if (name.length > 40) return t('rules_name_too_long');
   const lower = name.toLowerCase();
   if (
     state.ruleSets.some(
       (set) => set.id !== editingId && set.name.toLowerCase() === lower
     )
   ) {
-    return '已有同名规则集合';
+    return t('rules_name_duplicate');
   }
   return '';
 }
@@ -883,7 +935,7 @@ async function saveRuleSet(event) {
   state = await setState({ ...state, ruleSets });
   render();
   ruleSetDialog.close();
-  showToast(wasEditing ? '集合已重命名' : '规则集合已创建');
+  showToast(wasEditing ? t('rules_renamed') : t('rules_created'));
 }
 
 async function toggleRuleSet(id, enabled) {
@@ -893,7 +945,7 @@ async function toggleRuleSet(id, enabled) {
   );
   state = await setState({ ...state, ruleSets });
   render();
-  showToast(enabled ? '集合已启用' : '集合已停用');
+  showToast(enabled ? t('rules_toggle_on') : t('rules_toggle_off'));
 }
 
 async function deleteRuleSet(id) {
@@ -903,7 +955,10 @@ async function deleteRuleSet(id) {
 
   if (
     !window.confirm(
-      `确定删除规则集合「${set.name}」及其 ${set.domains.length} 个域名吗？此操作不可撤销。`
+      t('rules_confirm_delete', {
+        name: set.name,
+        count: set.domains.length,
+      })
     )
   ) {
     return;
@@ -912,7 +967,7 @@ async function deleteRuleSet(id) {
   const ruleSets = state.ruleSets.filter((item) => item.id !== id);
   state = await setState({ ...state, ruleSets });
   render();
-  showToast(`已删除集合「${set.name}」`);
+  showToast(t('rules_deleted', { name: set.name }));
 }
 
 /* ------------------------------------------------------------------ */
@@ -985,21 +1040,22 @@ function resolveImportedTarget(rawTarget, warnings) {
     }
 
     if (!profile) {
-      warnings.push('没有可用的代理配置，已改为直连');
+      warnings.push(t('rules_target_no_profile'));
       return { mode: 'direct' };
     }
     if (!matched) {
       warnings.push(
-        `配置「${wantedName || '原配置'}」未找到，已绑定到「${
-          profile.name || '未命名配置'
-        }」`
+        t('rules_target_fallback', {
+          wanted: wantedName || t('common_unknown'),
+          profile: profile.name || t('common_unknown'),
+        })
       );
     }
     return { mode: 'manual', profileId: profile.id };
   }
 
   if (target.mode === 'system') {
-    warnings.push('PAC 无法按域名切换到系统代理，已改为直连');
+    warnings.push(t('rules_target_system_unsupported'));
   }
   return { mode: 'direct' };
 }
@@ -1016,7 +1072,7 @@ function parseImportedRuleSets(rawSets) {
     if (!raw || typeof raw !== 'object') return;
 
     let name = String(raw.name || '').trim().slice(0, 40);
-    if (!name) name = `导入集合 ${index + 1}`;
+    if (!name) name = t('imported_set_name', { number: index + 1 });
     const lower = name.toLowerCase();
 
     let entry = byName.get(lower);
@@ -1058,7 +1114,7 @@ function parseImportedRuleSets(rawSets) {
 function exportRuleSets() {
   if (!state) return;
   if (!state.ruleSets.length) {
-    showToast('没有可导出的规则集合', true);
+    showToast(t('rules_export_empty'), true);
     return;
   }
 
@@ -1075,14 +1131,14 @@ function exportRuleSets() {
     })),
   });
 
-  showToast(`已导出 ${state.ruleSets.length} 个规则集合`);
+  showToast(t('rules_exported', { count: state.ruleSets.length }));
 }
 
 async function importRuleSetsFromFile(file) {
   if (!state || !file) return;
 
   if (file.size > 5 * 1024 * 1024) {
-    showToast('文件过大，最大支持 5 MB', true);
+    showToast(t('backup_error_too_large'), true);
     return;
   }
 
@@ -1090,7 +1146,7 @@ async function importRuleSetsFromFile(file) {
   try {
     data = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
   } catch {
-    showToast('JSON 解析失败，请检查文件内容', true);
+    showToast(t('profile_import_bad_json'), true);
     return;
   }
 
@@ -1099,7 +1155,7 @@ async function importRuleSetsFromFile(file) {
     if (data.every((item) => item && typeof item === 'object')) {
       rawSets = data;
     } else {
-      showToast('域名数组请在集合独立页面中导入', true);
+      showToast(t('rules_import_domains_array'), true);
       return;
     }
   } else if (data && typeof data === 'object') {
@@ -1111,17 +1167,17 @@ async function importRuleSetsFromFile(file) {
   }
 
   if (!rawSets) {
-    showToast('文件格式不正确：缺少 ruleSets 数组', true);
+    showToast(t('rules_import_bad_format'), true);
     return;
   }
   if (rawSets.length > 100) {
-    showToast('单次最多导入 100 个集合', true);
+    showToast(t('rules_import_too_many', { count: 100 }), true);
     return;
   }
 
   const result = parseImportedRuleSets(rawSets);
   if (!result.imported.length) {
-    showToast('文件中没有可导入的规则集合', true);
+    showToast(t('rules_import_none'), true);
     return;
   }
 
@@ -1180,19 +1236,28 @@ async function importRuleSetsFromFile(file) {
     addedDomains += domains.length;
   });
 
-  const message = [
-    `找到 ${result.imported.length} 个集合（新增 ${addedSets}，更新 ${updatedSets}）。`,
-    `可导入 ${addedDomains} 个域名。`,
-    result.invalidDomains ? `跳过 ${result.invalidDomains} 个格式无效域名。` : '',
-    result.duplicateDomains ? `跳过 ${result.duplicateDomains} 个文件内重复域名。` : '',
-    skippedDomains ? `跳过 ${skippedDomains} 个与其他集合重复的域名。` : '',
-    result.warnings.length ? result.warnings.slice(0, 2).join('；') + '。' : '',
-    '同名集合会替换域名、去向和启用状态。确定导入吗？',
+  const summary = [
+    t('rules_import_found', {
+      total: result.imported.length,
+      added: addedSets,
+      updated: updatedSets,
+    }),
+    t('rules_import_domains', { count: addedDomains }),
+    result.invalidDomains
+      ? t('rules_import_skipped_invalid', { count: result.invalidDomains })
+      : '',
+    result.duplicateDomains
+      ? t('rules_import_skipped_duplicate', { count: result.duplicateDomains })
+      : '',
+    skippedDomains
+      ? t('rules_import_skipped_other', { count: skippedDomains })
+      : '',
+    result.warnings.length ? result.warnings.slice(0, 2).join('; ') : '',
   ]
     .filter(Boolean)
     .join('\n');
 
-  if (!window.confirm(message)) return;
+  if (!window.confirm(t('rules_import_confirm', { summary }))) return;
 
   const ruleSets = [];
   const seen = new Set();
@@ -1213,7 +1278,7 @@ async function importRuleSetsFromFile(file) {
 
   state = await setState({ ...state, ruleSets });
   render();
-  showToast(`已导入 ${result.imported.length} 个集合`);
+  showToast(t('rules_imported', { count: result.imported.length }));
 }
 
 async function exportAllConfig() {
@@ -1225,7 +1290,7 @@ async function exportAllConfig() {
   if (
     hasCredentials &&
     !window.confirm(
-      '导出文件包含代理用户名和密码（明文），请妥善保管。\n\n确定继续导出全部配置吗？'
+      t('backup_export_confirm')
     )
   ) {
     return;
@@ -1240,14 +1305,14 @@ async function exportAllConfig() {
     state,
   });
 
-  showToast('已导出全部配置');
+  showToast(t('backup_exported'));
 }
 
 async function importAllConfig(file) {
   if (!state || !file) return;
 
   if (file.size > 5 * 1024 * 1024) {
-    showToast('文件过大，最大支持 5 MB', true);
+    showToast(t('backup_error_too_large'), true);
     return;
   }
 
@@ -1255,7 +1320,7 @@ async function importAllConfig(file) {
   try {
     data = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
   } catch {
-    showToast('JSON 解析失败，请检查文件内容', true);
+    showToast(t('profile_import_bad_json'), true);
     return;
   }
 
@@ -1264,13 +1329,13 @@ async function importAllConfig(file) {
       ? data.state
       : null;
   if (!rawState || typeof rawState !== 'object' || !Array.isArray(rawState.profiles)) {
-    showToast('备份文件格式不正确：请选择「导出全部配置」生成的文件', true);
+    showToast(t('backup_error_format'), true);
     return;
   }
 
   if (
     !window.confirm(
-      '导入会覆盖当前全部配置，包括代理配置、工作模式、规则集合和未匹配去向。\n\n确定继续吗？'
+      t('backup_import_confirm')
     )
   ) {
     return;
@@ -1279,7 +1344,7 @@ async function importAllConfig(file) {
   state = await setState(normalizeState(rawState));
   render();
   refreshControl().then(renderStatus);
-  showToast('已导入全部配置');
+  showToast(t('backup_imported'));
 }
 
 /* ------------------------------------------------------------------ */
@@ -1316,12 +1381,14 @@ function updateTlsVisibility() {
 
 function resetPasswordReveal() {
   fields.password.type = 'password';
-  togglePassword.textContent = '显示';
+  togglePassword.textContent = t('profile_show');
 }
 
 function openEditor(profile) {
   editingId = profile ? profile.id : null;
-  dialogTitle.textContent = profile ? '编辑配置' : '新建配置';
+  dialogTitle.textContent = profile
+    ? t('profile_edit_title')
+    : t('profile_new_title');
   form.reset();
   clearErrors();
 
@@ -1388,7 +1455,7 @@ async function saveProfile(event) {
   state = await setState(next);
   render();
   dialog.close();
-  showToast(existing ? '配置已更新' : '配置已创建');
+  showToast(existing ? t('profile_updated') : t('profile_created'));
 }
 
 /* ------------------------------------------------------------------ */
@@ -1439,6 +1506,11 @@ importAllFile.addEventListener('change', (event) => {
   });
 });
 
+languageSelect.addEventListener('change', async () => {
+  await setLanguagePreference(languageSelect.value);
+  location.reload();
+});
+
 rulesDefaultTargetSelect.addEventListener('change', () => {
   changeRulesDefaultTarget(rulesDefaultTargetSelect.value);
 });
@@ -1465,7 +1537,7 @@ fields.protocol.addEventListener('change', updateTlsVisibility);
 togglePassword.addEventListener('click', () => {
   const reveal = fields.password.type === 'password';
   fields.password.type = reveal ? 'text' : 'password';
-  togglePassword.textContent = reveal ? '隐藏' : '显示';
+  togglePassword.textContent = reveal ? t('profile_hide') : t('profile_show');
 });
 
 form.addEventListener('submit', saveProfile);
@@ -1480,6 +1552,10 @@ dialog.addEventListener('close', () => {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
+  if (changes[LANGUAGE_KEY]) {
+    location.reload();
+    return;
+  }
   if (changes[STORAGE_KEY]) {
     getState().then((next) => {
       state = next;
@@ -1516,6 +1592,10 @@ async function refreshControl() {
 }
 
 async function init() {
+  await initI18n();
+  applyTranslations();
+  renderLanguageSelect();
+
   [state, status] = await Promise.all([getState(), getStatus()]);
   await refreshControl();
   render();

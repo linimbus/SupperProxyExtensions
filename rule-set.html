@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-doc-title="page_rule_set_title">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,41 +15,41 @@
             <img src="icons/icon128.png" alt="" width="46" height="46" />
           </a>
           <div>
-            <h1 id="ruleSetName">规则集合</h1>
-            <p id="ruleSetSub">管理该集合的域名和去向</p>
+            <h1 id="ruleSetName" data-i18n="rule_set_generic_title">规则集合</h1>
+            <p id="ruleSetSub" data-i18n="rule_set_page_sub">管理该集合的域名和去向</p>
           </div>
         </div>
-        <a class="btn ghost" href="options.html">← 返回设置</a>
+        <a class="btn ghost" href="options.html" data-i18n="common_back">← 返回设置</a>
       </header>
 
       <main>
         <section class="card" id="notFoundCard" hidden>
           <div class="card-head">
-            <h2>规则集合不存在</h2>
-            <p>该集合可能已被删除，请返回设置页查看。</p>
+            <h2 data-i18n="rule_set_not_found_title">规则集合不存在</h2>
+            <p data-i18n="rule_set_not_found_desc">该集合可能已被删除，请返回设置页查看。</p>
           </div>
-          <a class="btn primary" href="options.html">返回设置</a>
+          <a class="btn primary" href="options.html" data-i18n="common_back">返回设置</a>
         </section>
 
         <section class="card" id="ruleSetCard">
           <div class="card-head row">
             <div>
-              <h2>域名列表</h2>
-              <p>为该集合添加、修改或查询域名；修改后立即保存。</p>
+              <h2 data-i18n="rule_set_domains_title">域名列表</h2>
+              <p data-i18n="rule_set_domains_desc">为该集合添加、修改或查询域名；修改后立即保存。</p>
             </div>
             <div class="head-actions">
-              <button class="btn ghost" id="importDomains" type="button">导入</button>
-              <button class="btn ghost" id="exportDomains" type="button">导出</button>
+              <button class="btn ghost" id="importDomains" type="button" data-i18n="common_import">导入</button>
+              <button class="btn ghost" id="exportDomains" type="button" data-i18n="common_export">导出</button>
             </div>
           </div>
 
           <div class="ruleset-target">
-            <label for="setTarget">绑定去向</label>
-            <select id="setTarget" aria-label="该集合的绑定去向"></select>
+            <label for="setTarget" data-i18n="rule_set_target_label">绑定去向</label>
+            <select id="setTarget" aria-label="该集合的绑定去向" data-i18n-aria-label="rule_set_target_label"></select>
             <span class="hint" id="setTargetHint"></span>
           </div>
 
-          <p class="inline-note warn" id="disabledNote" hidden>
+          <p class="inline-note warn" id="disabledNote" hidden data-i18n="rule_set_disabled_note">
             该集合当前已停用。域名和设置会照常保存，但不会参与规则模式分流。
           </p>
 
@@ -58,12 +58,12 @@
               id="domainInput"
               type="text"
               maxlength="253"
-              placeholder="*.google.com"
+              placeholder="*.google.com" data-i18n-placeholder="rule_set_add_placeholder"
               autocomplete="off"
               spellcheck="false"
               aria-label="添加域名"
             />
-            <button class="btn primary" id="addDomain" type="button">添加域名</button>
+            <button class="btn primary" id="addDomain" type="button" data-i18n="rule_set_add_button">添加域名</button>
           </div>
           <p class="rule-error" id="domainError" role="alert"></p>
 
@@ -71,7 +71,7 @@
             <input
               id="domainFilter"
               type="search"
-              placeholder="查询域名…"
+              placeholder="查询域名…" data-i18n-placeholder="rule_set_filter_placeholder"
               autocomplete="off"
               aria-label="查询域名"
             />
@@ -83,13 +83,13 @@
             <p id="emptyDomainsText">还没有域名。</p>
           </div>
 
-          <p class="inline-note">
+          <p class="inline-note" data-i18n-html="rule_set_note_matching">
             同一个域名只能属于一个集合。规则按精确度从高到低匹配，例如
             <code>mail.google.com</code> 优先于 <code>*.google.com</code>；
             <code>domain.com</code> 同时匹配自身和子域名，<code>*.google.*</code>
             可匹配 <code>www.google.co.uk</code>。
           </p>
-          <p class="inline-note">
+          <p class="inline-note" data-i18n="rule_set_note_import_export">
             导出会生成该集合的 JSON 文件；导入集合文件会替换当前域名，导入字符串数组则会追加域名。
           </p>
         </section>
@@ -98,7 +98,7 @@
       <footer class="page-foot">
         <span id="appVersion">SupperProxy</span>
         <span class="sep">·</span>
-        <span>规则集合独立管理页</span>
+        <span data-i18n="footer_rule_set_page">规则集合独立管理页</span>
       </footer>
     </div>
 

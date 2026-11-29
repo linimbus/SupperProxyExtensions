@@ -1,0 +1,986 @@
+{
+  "ext_name": {
+    "message": "SupperProxy"
+  },
+  "ext_desc": {
+    "message": "Switch between Direct, System, Proxy and Rules modes in Chrome / Edge. Supports multiple proxy profiles, HTTP / HTTPS / SOCKS5, proxy authentication and domain rule sets."
+  },
+  "app_tagline": {
+    "message": "Proxy configuration · Chrome / Edge"
+  },
+  "page_options_title": {
+    "message": "SupperProxy · Proxy configuration"
+  },
+  "page_rule_set_title": {
+    "message": "Rule set · SupperProxy"
+  },
+  "page_popup_title": {
+    "message": "SupperProxy"
+  },
+  "footer_local_only": {
+    "message": "Proxy settings are stored only in this browser"
+  },
+  "footer_rule_set_page": {
+    "message": "Rule set page"
+  },
+  "common_cancel": {
+    "message": "Cancel"
+  },
+  "common_save": {
+    "message": "Save"
+  },
+  "common_delete": {
+    "message": "Delete"
+  },
+  "common_edit": {
+    "message": "Edit"
+  },
+  "common_close": {
+    "message": "Close"
+  },
+  "common_import": {
+    "message": "Import"
+  },
+  "common_export": {
+    "message": "Export"
+  },
+  "common_add": {
+    "message": "Add"
+  },
+  "common_back": {
+    "message": "Back to settings"
+  },
+  "common_loading": {
+    "message": "Loading…"
+  },
+  "common_unknown": {
+    "message": "Unknown"
+  },
+  "common_optional": {
+    "message": "optional"
+  },
+  "common_direct": {
+    "message": "Direct"
+  },
+  "common_system": {
+    "message": "System proxy"
+  },
+  "common_system_unsupported": {
+    "message": "System proxy (not supported by PAC)"
+  },
+  "common_yes": {
+    "message": "Yes"
+  },
+  "common_no": {
+    "message": "No"
+  },
+  "language_title": {
+    "message": "Language"
+  },
+  "language_desc": {
+    "message": "Follow the browser language, or choose a language for this extension."
+  },
+  "language_auto": {
+    "message": "Follow browser language"
+  },
+  "language_en": {
+    "message": "English"
+  },
+  "language_de": {
+    "message": "Deutsch"
+  },
+  "language_fr": {
+    "message": "Français"
+  },
+  "language_ja": {
+    "message": "日本語"
+  },
+  "language_ko": {
+    "message": "한국어"
+  },
+  "language_zh_cn": {
+    "message": "简体中文"
+  },
+  "language_zh_tw": {
+    "message": "繁體中文"
+  },
+  "language_ru": {
+    "message": "Русский"
+  },
+  "language_saved": {
+    "message": "Language updated"
+  },
+  "modes_title": {
+    "message": "Working mode"
+  },
+  "modes_desc": {
+    "message": "Choose how browser traffic is routed. Changes take effect immediately."
+  },
+  "mode_direct": {
+    "message": "Direct"
+  },
+  "mode_direct_desc": {
+    "message": "All traffic bypasses proxies"
+  },
+  "mode_system": {
+    "message": "System proxy"
+  },
+  "mode_system_desc": {
+    "message": "Use the operating system proxy settings"
+  },
+  "mode_manual": {
+    "message": "Proxy mode"
+  },
+  "mode_manual_desc": {
+    "message": "Use the selected proxy profile"
+  },
+  "mode_rules": {
+    "message": "Rules mode"
+  },
+  "mode_rules_desc": {
+    "message": "Route traffic by domain rule sets"
+  },
+  "mode_note_direct": {
+    "message": "In Direct mode, the browser does not use any proxy."
+  },
+  "mode_note_system": {
+    "message": "In System proxy mode, the browser uses the operating system proxy settings."
+  },
+  "mode_note_manual_missing": {
+    "message": "Proxy mode has no available profile. Create one first."
+  },
+  "mode_note_manual_using": {
+    "message": "Using: {name} ({protocol} {endpoint})"
+  },
+  "mode_note_rules_missing_target": {
+    "message": "The profile bound to the unmatched-rule target no longer exists. Choose another target."
+  },
+  "mode_note_rules_no_enabled": {
+    "message": "No rule set is enabled in Rules mode. All traffic uses {fallback}."
+  },
+  "mode_note_rules_using": {
+    "message": "Rules mode: {count} set(s); unmatched traffic uses {fallback}."
+  },
+  "mode_switched": {
+    "message": "Switched to {mode}"
+  },
+  "mode_rules_switched_no_sets": {
+    "message": "Switched to Rules mode (no enabled rule sets)"
+  },
+  "profiles_title": {
+    "message": "Proxy profiles"
+  },
+  "profiles_desc": {
+    "message": "Save multiple upstream proxies. Click a profile to use it, or set it as the unmatched-rule target."
+  },
+  "profiles_import": {
+    "message": "Import"
+  },
+  "profiles_export": {
+    "message": "Export"
+  },
+  "profiles_new": {
+    "message": "+ New profile"
+  },
+  "profiles_empty": {
+    "message": "No proxy profiles yet"
+  },
+  "profiles_empty_action": {
+    "message": "Create the first profile"
+  },
+  "profiles_note_cache": {
+    "message": "Tip: Chrome caches proxy credentials. If an old credential is still used after switching accounts, restart the browser."
+  },
+  "profiles_note_import_export": {
+    "message": "Import / export uses JSON files. Exported files contain proxy usernames and passwords in plain text. Keep them safe."
+  },
+  "profile_new_title": {
+    "message": "New profile"
+  },
+  "profile_edit_title": {
+    "message": "Edit profile"
+  },
+  "profile_dialog_desc": {
+    "message": "Enter the upstream proxy server details"
+  },
+  "profile_name": {
+    "message": "Profile name"
+  },
+  "profile_name_placeholder": {
+    "message": "e.g. Office proxy"
+  },
+  "profile_protocol": {
+    "message": "Upstream protocol"
+  },
+  "profile_protocol_http": {
+    "message": "HTTP"
+  },
+  "profile_protocol_https": {
+    "message": "HTTPS (TLS to proxy)"
+  },
+  "profile_protocol_socks5": {
+    "message": "SOCKS5"
+  },
+  "profile_protocol_hint": {
+    "message": "For a normal HTTP proxy choose <code>HTTP</code>. Choose <code>HTTPS</code> only when the proxy itself uses TLS. A wrong choice causes <code>ERR_PROXY_CERTIFICATE_INVALID</code> or connection failures."
+  },
+  "profile_host": {
+    "message": "Server address"
+  },
+  "profile_host_placeholder": {
+    "message": "proxy.example.com or 10.0.0.1"
+  },
+  "profile_port": {
+    "message": "Port"
+  },
+  "profile_username": {
+    "message": "Username"
+  },
+  "profile_password": {
+    "message": "Password"
+  },
+  "profile_username_placeholder": {
+    "message": "Leave empty if no authentication"
+  },
+  "profile_password_placeholder": {
+    "message": "Leave empty if no authentication"
+  },
+  "profile_show": {
+    "message": "Show"
+  },
+  "profile_hide": {
+    "message": "Hide"
+  },
+  "profile_bypass": {
+    "message": "No Proxy addresses"
+  },
+  "profile_bypass_hint": {
+    "message": "One per line, or separate with commas / semicolons. Supports <code>&lt;local&gt;</code>, wildcards like <code>*.example.com</code>, and CIDR like <code>192.168.0.0/16</code>."
+  },
+  "profile_tls_legend": {
+    "message": "Upstream TLS (requires local proxy helper)"
+  },
+  "profile_tls_min": {
+    "message": "Minimum TLS version"
+  },
+  "profile_tls_default": {
+    "message": "Browser default"
+  },
+  "profile_tls_hint": {
+    "message": "Saved with the profile. It only takes effect with a local proxy helper; the extension alone does not change browser behavior."
+  },
+  "profile_tls_warn": {
+    "message": "Chrome / Edge always validates the upstream HTTPS proxy certificate. A self-signed certificate causes <code>ERR_PROXY_CERTIFICATE_INVALID</code>; use HTTP or trust the certificate in the system store."
+  },
+  "profile_save": {
+    "message": "Save profile"
+  },
+  "profile_badge_auth": {
+    "message": "Auth"
+  },
+  "profile_badge_tls": {
+    "message": "TLS {version}"
+  },
+  "profile_badge_default": {
+    "message": "Default"
+  },
+  "profile_badge_default_title": {
+    "message": "Used when no rule matches"
+  },
+  "profile_meta_bypass": {
+    "message": "{count} bypass rule(s)"
+  },
+  "profile_meta_no_bypass": {
+    "message": "No bypass rules"
+  },
+  "profile_meta_auth": {
+    "message": "Proxy authentication"
+  },
+  "profile_meta_no_auth": {
+    "message": "No authentication"
+  },
+  "profile_created": {
+    "message": "Profile created"
+  },
+  "profile_updated": {
+    "message": "Profile updated"
+  },
+  "profile_enabled_toast": {
+    "message": "Enabled “{name}”"
+  },
+  "profile_default_toast": {
+    "message": "Set “{name}” as the unmatched-rule target"
+  },
+  "profile_confirm_delete": {
+    "message": "Delete profile “{name}”? This cannot be undone."
+  },
+  "profile_confirm_delete_with_notes": {
+    "message": "Delete profile “{name}”?\n\n{notes}"
+  },
+  "profile_delete_note_sets": {
+    "message": "{count} rule set(s) use this profile and will be changed to Direct."
+  },
+  "profile_delete_note_fallback": {
+    "message": "The unmatched-rule target uses this profile and will be changed automatically."
+  },
+  "profile_deleted": {
+    "message": "Deleted “{name}”"
+  },
+  "profile_deleted_with_extras": {
+    "message": "Deleted “{name}” — {extras}"
+  },
+  "profile_delete_extra_sets": {
+    "message": "{count} rule set(s) changed to Direct"
+  },
+  "profile_delete_extra_fallback": {
+    "message": "Unmatched-rule target updated"
+  },
+  "profile_export_confirm_credentials": {
+    "message": "The export will contain proxy usernames and passwords in plain text. Keep it safe.\n\nContinue?"
+  },
+  "profile_export_empty": {
+    "message": "No profiles to export"
+  },
+  "profile_exported": {
+    "message": "Exported {count} profile(s)"
+  },
+  "profile_import_too_large": {
+    "message": "File is too large. Maximum size is 2 MB."
+  },
+  "profile_import_bad_json": {
+    "message": "Could not parse JSON. Check the file contents."
+  },
+  "profile_import_bad_format": {
+    "message": "Invalid file format: missing profiles array"
+  },
+  "profile_import_too_many": {
+    "message": "At most {count} profiles can be imported at once"
+  },
+  "profile_import_none": {
+    "message": "No profiles could be imported (skipped {count})"
+  },
+  "profile_import_empty": {
+    "message": "The file contains no profiles"
+  },
+  "profile_import_found": {
+    "message": "Found {count} importable profile(s)."
+  },
+  "profile_import_skipped": {
+    "message": "Skipped {count} invalid or duplicate item(s)."
+  },
+  "profile_import_confirm": {
+    "message": "{summary}\n\nImported profiles are appended to the existing list. Continue?"
+  },
+  "profile_imported": {
+    "message": "Imported {count} profile(s)"
+  },
+  "profile_name_required": {
+    "message": "Enter a profile name"
+  },
+  "profile_host_required": {
+    "message": "Enter the proxy server address"
+  },
+  "profile_host_format": {
+    "message": "Enter only a hostname or IP; do not include protocol, port or path"
+  },
+  "profile_host_ascii": {
+    "message": "Server address supports ASCII hostnames, IPv4 or IPv6 only (use Punycode for IDN domains)"
+  },
+  "profile_port_range": {
+    "message": "Port must be an integer from 1 to 65535"
+  },
+  "profile_password_needs_username": {
+    "message": "A username is required when a password is set"
+  },
+  "rules_title": {
+    "message": "Domain rules"
+  },
+  "rules_desc": {
+    "message": "Route traffic by rule set in Rules mode. Each set can be enabled, disabled and maintained independently."
+  },
+  "rules_import_sets": {
+    "message": "Import sets"
+  },
+  "rules_export_sets": {
+    "message": "Export sets"
+  },
+  "rules_new_set": {
+    "message": "+ New set"
+  },
+  "rules_empty": {
+    "message": "No rule sets yet."
+  },
+  "rules_empty_action": {
+    "message": "Create the first set"
+  },
+  "rules_default_label": {
+    "message": "When no rule matches"
+  },
+  "rules_default_hint_direct": {
+    "message": "Domains that match no set connect directly."
+  },
+  "rules_default_hint_using": {
+    "message": "Domains that match no set use “{name}”."
+  },
+  "rules_default_hint_missing": {
+    "message": "The profile for the unmatched-rule target no longer exists. Choose another target."
+  },
+  "rules_default_updated": {
+    "message": "Unmatched-rule target updated"
+  },
+  "rules_domains_count": {
+    "message": "{count} domain(s)"
+  },
+  "rules_target_missing": {
+    "message": "⚠ Profile deleted"
+  },
+  "rules_enabled": {
+    "message": "Enabled"
+  },
+  "rules_disabled": {
+    "message": "Disabled"
+  },
+  "rules_meta_enabled": {
+    "message": "Participates in Rules mode"
+  },
+  "rules_meta_disabled": {
+    "message": "Currently excluded from Rules mode"
+  },
+  "rules_toggle": {
+    "message": "Enable"
+  },
+  "rules_manage": {
+    "message": "Manage domains"
+  },
+  "rules_rename": {
+    "message": "Rename"
+  },
+  "rules_toggle_on": {
+    "message": "Rule set enabled"
+  },
+  "rules_toggle_off": {
+    "message": "Rule set disabled"
+  },
+  "rules_confirm_delete": {
+    "message": "Delete rule set “{name}” and its {count} domain(s)? This cannot be undone."
+  },
+  "rules_deleted": {
+    "message": "Deleted set “{name}”"
+  },
+  "rules_dialog_new": {
+    "message": "New rule set"
+  },
+  "rules_dialog_rename": {
+    "message": "Rename rule set"
+  },
+  "rules_dialog_desc": {
+    "message": "The set name identifies this group of domains"
+  },
+  "rules_name": {
+    "message": "Set name"
+  },
+  "rules_name_placeholder": {
+    "message": "e.g. Google services"
+  },
+  "rules_name_hint": {
+    "message": "After creating the set, choose its target and add domains on its dedicated page."
+  },
+  "rules_created": {
+    "message": "Rule set created"
+  },
+  "rules_renamed": {
+    "message": "Rule set renamed"
+  },
+  "rules_name_required": {
+    "message": "Enter a set name"
+  },
+  "rules_name_too_long": {
+    "message": "Name must be at most 40 characters"
+  },
+  "rules_name_duplicate": {
+    "message": "A rule set with this name already exists"
+  },
+  "rules_note_manage": {
+    "message": "Click “Manage domains” to open the set's dedicated page for adding, editing, searching or importing / exporting domains. “Import sets / Export sets” back up all sets at once."
+  },
+  "rules_note_matching": {
+    "message": "Rules are matched by specificity, e.g. <code>mail.google.com</code> before <code>*.google.com</code>; <code>domain.com</code> matches itself and subdomains, <code>*.google.*</code> matches <code>www.google.co.uk</code>. Unmatched domains use the target selected above."
+  },
+  "rules_note_system": {
+    "message": "Chrome / Edge PAC cannot switch to the system proxy by domain, so sets and the unmatched target can only use Direct or a proxy profile. To use the system proxy, switch the working mode to System proxy."
+  },
+  "rules_export_empty": {
+    "message": "No rule sets to export"
+  },
+  "rules_exported": {
+    "message": "Exported {count} rule set(s)"
+  },
+  "rules_import_bad_format": {
+    "message": "Invalid file format: missing ruleSets array"
+  },
+  "rules_import_domains_array": {
+    "message": "Import domain arrays on a set's dedicated page"
+  },
+  "rules_import_too_many": {
+    "message": "At most {count} rule sets can be imported at once"
+  },
+  "rules_import_none": {
+    "message": "The file contains no importable rule sets"
+  },
+  "rules_import_too_many_domains": {
+    "message": "At most {count} domains can be imported at once"
+  },
+  "rules_import_confirm": {
+    "message": "{summary}\n\nSets with the same name will have their domains, target and enabled state replaced. Continue?"
+  },
+  "rules_imported": {
+    "message": "Imported {count} rule set(s)"
+  },
+  "rules_target_fallback": {
+    "message": "Profile “{wanted}” was not found; bound to “{profile}”"
+  },
+  "rules_target_no_profile": {
+    "message": "No proxy profile is available; changed to Direct"
+  },
+  "rules_target_system_unsupported": {
+    "message": "PAC cannot switch to the system proxy by domain; changed to Direct"
+  },
+  "rule_empty": {
+    "message": "Enter a domain, e.g. *.google.com"
+  },
+  "rule_too_long": {
+    "message": "Domain is too long (maximum 253 characters)"
+  },
+  "rule_wildcard_all": {
+    "message": "A bare * would match every domain. Use a more specific rule."
+  },
+  "rule_leading_wildcard": {
+    "message": "A leading wildcard must be written as *.example.com"
+  },
+  "rule_chars": {
+    "message": "Only letters, digits, dots, hyphens, underscores and * are allowed"
+  },
+  "rule_dots": {
+    "message": "Invalid domain: check the dot positions"
+  },
+  "rule_labels": {
+    "message": "Invalid domain: remove empty labels"
+  },
+  "rule_set_not_found_title": {
+    "message": "Rule set not found"
+  },
+  "rule_set_not_found_desc": {
+    "message": "This rule set may have been deleted. Return to settings to check."
+  },
+  "rule_set_sub": {
+    "message": "{count} domain(s) · {state}"
+  },
+  "rule_set_state_enabled": {
+    "message": "Enabled"
+  },
+  "rule_set_state_disabled": {
+    "message": "Disabled"
+  },
+  "rule_set_domains_title": {
+    "message": "Domains"
+  },
+  "rule_set_domains_desc": {
+    "message": "Add, edit or search domains in this set. Changes are saved immediately."
+  },
+  "rule_set_target_label": {
+    "message": "Target"
+  },
+  "rule_set_target_direct_hint": {
+    "message": "Matching domains connect directly, without a proxy."
+  },
+  "rule_set_target_using_hint": {
+    "message": "Matching domains use “{name}”; that profile's No Proxy list still applies."
+  },
+  "rule_set_target_missing_hint": {
+    "message": "The bound proxy profile no longer exists. This set is inactive until you choose another target."
+  },
+  "rule_set_disabled_note": {
+    "message": "This set is disabled. Domains and settings are saved normally but are excluded from Rules mode."
+  },
+  "rule_set_add_placeholder": {
+    "message": "*.google.com"
+  },
+  "rule_set_add_button": {
+    "message": "Add domain"
+  },
+  "rule_set_filter_placeholder": {
+    "message": "Search domains…"
+  },
+  "rule_set_count": {
+    "message": "{count} domain(s)"
+  },
+  "rule_set_count_filtered": {
+    "message": "{visible} / {total} domain(s)"
+  },
+  "rule_set_empty": {
+    "message": "This set has no domains yet. Enter a domain above and click “Add domain”."
+  },
+  "rule_set_empty_filtered": {
+    "message": "No matching domains."
+  },
+  "rule_set_note_matching": {
+    "message": "A domain can belong to only one set. Rules are matched by specificity, e.g. <code>mail.google.com</code> before <code>*.google.com</code>; <code>domain.com</code> matches itself and subdomains, <code>*.google.*</code> matches <code>www.google.co.uk</code>."
+  },
+  "rule_set_note_import_export": {
+    "message": "Export creates a JSON file for this set. Importing a set file replaces its domains, target and enabled state; importing a string array appends domains."
+  },
+  "rule_set_import_export_hint": {
+    "message": "Set files merge by name and restore the target; arrays add domains to the current set."
+  },
+  "rule_set_exported": {
+    "message": "Exported “{name}”"
+  },
+  "rule_set_import_confirm_append": {
+    "message": "Found {count} importable domain(s). Append them to “{name}”?"
+  },
+  "rule_set_import_confirm_replace": {
+    "message": "Replace the {total} domain(s) in “{name}” with {count} imported domain(s)?"
+  },
+  "rule_set_import_skipped_invalid": {
+    "message": "Skipped {count} invalid item(s)."
+  },
+  "rule_set_import_skipped_duplicate": {
+    "message": "Skipped {count} duplicate item(s)."
+  },
+  "rule_set_import_target_update": {
+    "message": "The set's target will also be updated."
+  },
+  "rule_set_import_enabled_update": {
+    "message": "The set's enabled state will also be updated."
+  },
+  "rule_set_import_confirm_suffix": {
+    "message": "Continue?"
+  },
+  "rule_set_imported_append": {
+    "message": "Imported {count} domain(s) into “{name}”"
+  },
+  "rule_set_imported_replace": {
+    "message": "Replaced “{name}” with {count} domain(s)"
+  },
+  "rule_set_import_too_large": {
+    "message": "File is too large. Maximum size is 2 MB."
+  },
+  "rule_set_import_bad_json": {
+    "message": "Could not parse JSON. Check the file contents."
+  },
+  "rule_set_import_no_domains_array": {
+    "message": "Invalid file format: missing domains array"
+  },
+  "rule_set_import_no_match": {
+    "message": "No rule set with this name was found in the file"
+  },
+  "rule_set_import_none": {
+    "message": "No importable domains (invalid {invalid}, duplicate {duplicate})"
+  },
+  "rule_set_import_empty_file": {
+    "message": "The file contains no domains"
+  },
+  "rule_set_domain_added": {
+    "message": "Added domain {domain}"
+  },
+  "rule_set_domain_updated": {
+    "message": "Domain updated"
+  },
+  "rule_set_domain_deleted": {
+    "message": "Deleted domain {domain}"
+  },
+  "rule_set_target_updated": {
+    "message": "Target updated"
+  },
+  "rule_set_domain_current": {
+    "message": "This domain is already in the current set"
+  },
+  "rule_set_domain_other": {
+    "message": "This domain is already in “{name}”"
+  },
+  "rule_set_domain_conflict": {
+    "message": "This domain already exists in another rule"
+  },
+  "rule_set_doc_title": {
+    "message": "{name} · SupperProxy"
+  },
+  "popup_manage": {
+    "message": "Manage"
+  },
+  "popup_open_options": {
+    "message": "Manage settings"
+  },
+  "popup_section_title": {
+    "message": "Proxy profiles"
+  },
+  "popup_count": {
+    "message": "{count}"
+  },
+  "popup_empty": {
+    "message": "No proxy profiles yet"
+  },
+  "popup_empty_action": {
+    "message": "New profile"
+  },
+  "popup_brand_manual": {
+    "message": "Proxy mode · {name}"
+  },
+  "popup_brand_rules": {
+    "message": "Rules mode · {count} set(s)"
+  },
+  "popup_brand_rules_none": {
+    "message": "Rules mode · no enabled sets"
+  },
+  "popup_auth": {
+    "message": "Auth configured"
+  },
+  "popup_tls": {
+    "message": "TLS {version}"
+  },
+  "popup_default_badge": {
+    "message": "Default"
+  },
+  "popup_default_badge_title": {
+    "message": "Used when no rule matches"
+  },
+  "popup_foot_manual": {
+    "message": "Active · {name}"
+  },
+  "popup_foot_system": {
+    "message": "Active · follow system settings"
+  },
+  "popup_foot_direct": {
+    "message": "Active · direct"
+  },
+  "popup_foot_rules": {
+    "message": "Active · Rules mode ({count} set(s))"
+  },
+  "popup_foot_rules_none": {
+    "message": "Active · Rules mode"
+  },
+  "popup_failed": {
+    "message": "Failed to apply proxy settings"
+  },
+  "popup_warning_other": {
+    "message": "Proxy settings are controlled by another extension. Switching may not take effect."
+  },
+  "popup_warning_locked": {
+    "message": "Proxy settings are locked by policy. This extension cannot change them."
+  },
+  "popup_no_profiles": {
+    "message": "Create a proxy profile first"
+  },
+  "popup_rules_no_sets": {
+    "message": "Switched to Rules mode (no enabled rule sets)"
+  },
+  "popup_default_set": {
+    "message": "Set “{name}” as the unmatched-rule target"
+  },
+  "popup_switched": {
+    "message": "Switched to “{name}”"
+  },
+  "backup_title": {
+    "message": "Backup and restore"
+  },
+  "backup_desc": {
+    "message": "Export or import all settings: proxy profiles, working mode, rule sets and the unmatched-rule target."
+  },
+  "backup_import_all": {
+    "message": "Import all settings"
+  },
+  "backup_export_all": {
+    "message": "Export all settings"
+  },
+  "backup_warning": {
+    "message": "A full backup contains proxy usernames and passwords in plain text. Store and transfer it only on trusted devices."
+  },
+  "backup_export_confirm": {
+    "message": "The export will contain proxy usernames and passwords in plain text. Keep it safe.\n\nExport all settings?"
+  },
+  "backup_exported": {
+    "message": "All settings exported"
+  },
+  "backup_import_confirm": {
+    "message": "Importing will overwrite all current settings, including proxy profiles, working mode, rule sets and the unmatched-rule target.\n\nContinue?"
+  },
+  "backup_imported": {
+    "message": "All settings imported"
+  },
+  "backup_error_too_large": {
+    "message": "File is too large. Maximum size is 5 MB."
+  },
+  "backup_error_bad_json": {
+    "message": "Could not parse JSON. Check the file contents."
+  },
+  "backup_error_format": {
+    "message": "Invalid backup file. Choose a file created by “Export all settings”."
+  },
+  "status_reading": {
+    "message": "Loading…"
+  },
+  "status_section_title": {
+    "message": "Runtime status"
+  },
+  "status_section_desc": {
+    "message": "Current proxy control state and the latest applied result."
+  },
+  "status_current_mode": {
+    "message": "Current mode"
+  },
+  "status_control": {
+    "message": "Control state"
+  },
+  "status_last_apply": {
+    "message": "Latest result"
+  },
+  "status_time": {
+    "message": "Time"
+  },
+  "status_controlled_by_this": {
+    "message": "Controlled by this extension"
+  },
+  "status_controllable": {
+    "message": "Not controlled"
+  },
+  "status_controlled_by_other": {
+    "message": "Controlled by another extension"
+  },
+  "status_not_controllable": {
+    "message": "Locked by policy"
+  },
+  "status_warning_other": {
+    "message": "Proxy settings are controlled by another extension. Switching may not take effect."
+  },
+  "status_warning_locked": {
+    "message": "Proxy settings are locked by policy. This extension cannot change them."
+  },
+  "status_apply_failed": {
+    "message": "Failed to apply proxy settings"
+  },
+  "status_mode_manual": {
+    "message": "Proxy mode · {name}"
+  },
+  "status_mode_rules": {
+    "message": "Rules mode · {count} set(s)"
+  },
+  "status_mode_rules_none": {
+    "message": "Rules mode"
+  },
+  "state_direct": {
+    "message": "Direct · all traffic bypasses proxies"
+  },
+  "state_system": {
+    "message": "System proxy · follow operating system settings"
+  },
+  "state_manual": {
+    "message": "Proxy mode · {name} ({protocol} {endpoint})"
+  },
+  "state_manual_no_profile": {
+    "message": "Proxy mode · no profile selected"
+  },
+  "state_rules": {
+    "message": "Rules mode · {count} set(s) (unmatched: {fallback})"
+  },
+  "state_rules_none": {
+    "message": "Rules mode · no enabled sets ({fallback})"
+  },
+  "state_target_deleted": {
+    "message": "Direct (bound profile deleted)"
+  },
+  "state_target_direct": {
+    "message": "Direct"
+  },
+  "bg_no_profile": {
+    "message": "No proxy profile is available"
+  },
+  "bg_missing_host": {
+    "message": "The current profile is missing a proxy server address"
+  },
+  "bg_invalid_port": {
+    "message": "The current profile has an invalid port"
+  },
+  "bg_invalid_endpoint": {
+    "message": "The current profile is missing a valid address or port"
+  },
+  "bg_rules_fallback_deleted": {
+    "message": "The profile bound to the unmatched-rule target was deleted. Choose another target."
+  },
+  "bg_rules_fallback_invalid": {
+    "message": "The profile bound to the unmatched-rule target has no valid address or port"
+  },
+  "bg_controlled_by_other": {
+    "message": "Proxy settings are controlled by another extension. Disable other proxy extensions first."
+  },
+  "bg_not_controllable": {
+    "message": "Proxy settings are locked by system policy and cannot be changed"
+  },
+  "bg_proxy_error_generic": {
+    "message": "Proxy connection error: {error}"
+  },
+  "bg_proxy_error_cert": {
+    "message": "The upstream HTTPS proxy certificate is not trusted (ERR_PROXY_CERTIFICATE_INVALID). Use HTTP instead, or trust the proxy certificate in the system. Extensions cannot disable proxy certificate validation."
+  },
+  "bg_proxy_error_connection": {
+    "message": "Cannot connect to the proxy server (ERR_PROXY_CONNECTION_FAILED). Check the address, port and protocol."
+  },
+  "bg_proxy_error_tunnel": {
+    "message": "Failed to establish the proxy tunnel (ERR_TUNNEL_CONNECTION_FAILED). Make sure the proxy allows CONNECT and the credentials are correct."
+  },
+  "bg_proxy_error_auth": {
+    "message": "The proxy requires authentication. Check the username and password."
+  },
+  "bg_apply_failed_badge": {
+    "message": "SupperProxy · failed to apply proxy settings"
+  },
+  "proxy_number": {
+    "message": "Proxy {number}"
+  },
+  "imported_profile_name": {
+    "message": "Imported profile {number}"
+  },
+  "imported_set_name": {
+    "message": "Imported set {number}"
+  },
+  "rules_import_found": {
+    "message": "Found {total} set(s) (new: {added}, updated: {updated})."
+  },
+  "rules_import_domains": {
+    "message": "{count} domain(s) can be imported."
+  },
+  "rules_import_skipped_invalid": {
+    "message": "Skipped {count} invalid domain(s)."
+  },
+  "rules_import_skipped_duplicate": {
+    "message": "Skipped {count} duplicate domain(s) in the file."
+  },
+  "rules_import_skipped_other": {
+    "message": "Skipped {count} domain(s) already used by other sets."
+  },
+  "popup_not_controlled": {
+    "message": "Proxy not fully controlled"
+  },
+  "popup_load_failed": {
+    "message": "Failed to load"
+  },
+  "rule_set_generic_title": {
+    "message": "Rule set"
+  },
+  "rule_set_page_sub": {
+    "message": "Manage domains and target for this set"
+  },
+  "rule_set_default_name": {
+    "message": "Rule set {number}"
+  },
+  "rule_set_migrated_name": {
+    "message": "{name} rules"
+  },
+  "profile_endpoint_unknown": {
+    "message": "Address not set"
+  },
+  "bg_pac_default_invalid": {
+    "message": "The unmatched-rule target profile is invalid"
+  },
+  "popup_mode_system": {
+    "message": "System"
+  }
+}

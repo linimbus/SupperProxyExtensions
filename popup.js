@@ -1,7 +1,7 @@
 import {
   STORAGE_KEY,
   STATUS_KEY,
-  MODE_LABELS,
+  modeLabel,
   getState,
   setState,
   getStatus,
@@ -9,6 +9,12 @@ import {
   profileEndpoint,
   PROTOCOL_LABELS,
 } from './lib/store.js';
+import {
+  initI18n,
+  applyTranslations,
+  t,
+  LANGUAGE_KEY,
+} from './lib/i18n.js';
 
 const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
 const profileList = document.getElementById('profileList');
@@ -67,16 +73,18 @@ function render() {
   });
 
   if (state.mode === 'manual' && active) {
-    brandSub.textContent = `代理模式 · ${active.name || '未命名配置'}`;
+    brandSub.textContent = t('popup_brand_manual', {
+      name: active.name || t('common_unknown'),
+    });
   } else if (state.mode === 'rules') {
     const ruleSets = state.ruleSets.filter(
       (set) => set.enabled && set.domains.length > 0
     ).length;
     brandSub.textContent = ruleSets
-      ? `规则模式 · ${ruleSets} 个规则集合`
-      : '规则模式 · 暂无启用集合';
+      ? t('popup_brand_rules', { count: ruleSets })
+      : t('popup_brand_rules_none');
   } else {
-    brandSub.textContent = MODE_LABELS[state.mode];
+    brandSub.textContent = modeLabel(state.mode);
   }
 
   profileList.textContent = '';
@@ -101,7 +109,7 @@ function render() {
     top.className = 'profile-top';
     const name = document.createElement('span');
     name.className = 'profile-name';
-    name.textContent = profile.name || '未命名配置';
+    name.textContent = profile.name || t('common_unknown');
     top.appendChild(name);
     top.appendChild(badgeFor(profile));
     if (
@@ -111,15 +119,18 @@ function render() {
     ) {
       const defaultBadge = document.createElement('span');
       defaultBadge.className = 'badge muted';
-      defaultBadge.title = '规则未匹配时使用此配置';
-      defaultBadge.textContent = '默认';
+      defaultBadge.title = t('popup_default_badge_title');
+      defaultBadge.textContent = t('popup_default_badge');
       top.appendChild(defaultBadge);
     }
 
     const meta = document.createElement('span');
     meta.className = 'profile-meta';
-    const auth = profile.username ? ' · 已设置认证' : '';
-    const tls = profile.protocol === 'https' && profile.tlsMin ? ` · TLS ${profile.tlsMin}` : '';
+    const auth = profile.username ? ` · ${t('popup_auth')}` : '';
+    const tls =
+      profile.protocol === 'https' && profile.tlsMin
+        ? ` · ${t('popup_tls', { version: profile.tlsMin })}`
+        : '';
     meta.textContent = `${profileEndpoint(profile)}${auth}${tls}`;
 
     body.appendChild(top);
@@ -133,7 +144,7 @@ function render() {
 
   const hasProfiles = state.profiles.length > 0;
   emptyState.hidden = hasProfiles;
-  profileCount.textContent = hasProfiles ? `${state.profiles.length} 个` : '';
+  profileCount.textContent = hasProfiles ? String(state.profiles.length) : '';
 
   renderStatus();
 }
@@ -142,9 +153,9 @@ function renderStatus() {
   const active = activeProfile(state);
   const warning =
     levelOfControl === 'controlled_by_other_extensions'
-      ? '代理设置当前被其他扩展接管，本扩展的切换可能不会生效。'
+      ? t('popup_warning_other')
       : levelOfControl === 'not_controllable'
-        ? '代理设置被系统策略锁定，本扩展无法修改。'
+        ? t('popup_warning_locked')
         : '';
   controlWarning.hidden = !warning;
   controlWarning.textContent = warning;
@@ -155,32 +166,34 @@ function renderStatus() {
   if (status && status.ok === false) {
     statusDot.classList.add('error');
     footStatus.classList.add('error');
-    footStatus.textContent = status.message || '代理应用失败';
+    footStatus.textContent = status.message || t('popup_failed');
     footStatus.title = status.message || '';
     return;
   }
 
   if (warning) {
     statusDot.classList.add('warn');
-    footStatus.textContent = '代理未完全接管';
+    footStatus.textContent = t('popup_not_controlled');
     footStatus.title = warning;
     return;
   }
 
   statusDot.classList.add('ok');
   if (state.mode === 'manual' && active) {
-    footStatus.textContent = `已生效 · ${active.name || '未命名配置'}`;
+    footStatus.textContent = t('popup_foot_manual', {
+      name: active.name || t('common_unknown'),
+    });
   } else if (state.mode === 'rules') {
     const ruleSets = state.ruleSets.filter(
       (set) => set.enabled && set.domains.length > 0
     ).length;
     footStatus.textContent = ruleSets
-      ? `已生效 · 规则模式（${ruleSets} 个集合）`
-      : '已生效 · 规则模式';
+      ? t('popup_foot_rules', { count: ruleSets })
+      : t('popup_foot_rules_none');
   } else if (state.mode === 'system') {
-    footStatus.textContent = '已生效 · 跟随系统设置';
+    footStatus.textContent = t('popup_foot_system');
   } else {
-    footStatus.textContent = '已生效 · 直连';
+    footStatus.textContent = t('popup_foot_direct');
   }
   footStatus.title = status && status.message ? status.message : footStatus.textContent;
 }
@@ -213,18 +226,18 @@ async function selectProfile(id) {
   });
   render();
   const profile = activeProfile(state);
-  const label = profile ? profile.name || '未命名配置' : '';
+  const label = profile ? profile.name || t('common_unknown') : '';
   showToast(
     keepRules
-      ? `已将「${label}」设为未匹配时的去向`
-      : `已切换到「${label}」`
+      ? t('popup_default_set', { name: label })
+      : t('popup_switched', { name: label })
   );
 }
 
 async function changeMode(mode) {
   if (!state || state.mode === mode) return;
   if (mode === 'manual' && state.profiles.length === 0) {
-    showToast('请先新建一个代理配置');
+    showToast(t('popup_no_profiles'));
     openOptions('#new');
     return;
   }
@@ -234,13 +247,15 @@ async function changeMode(mode) {
     mode === 'rules' &&
     !state.ruleSets.some((set) => set.enabled && set.domains.length > 0)
   ) {
-    showToast('已切换到规则模式（暂无启用的集合）');
+    showToast(t('popup_rules_no_sets'));
   }
 }
 
 /* ------------------------------------------------------------------ */
 
 async function load() {
+  await initI18n();
+  applyTranslations();
   [state, status] = await Promise.all([getState(), getStatus()]);
   const details = await proxyGet();
   levelOfControl = details ? details.levelOfControl : null;
@@ -257,6 +272,10 @@ document.getElementById('addProfile').addEventListener('click', () => openOption
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
+  if (changes[LANGUAGE_KEY]) {
+    location.reload();
+    return;
+  }
   if (changes[STORAGE_KEY]) {
     getState().then((next) => {
       state = next;
@@ -272,7 +291,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 load().catch((error) => {
-  brandSub.textContent = '读取失败';
+  brandSub.textContent = t('popup_load_failed');
   footStatus.textContent = error.message || String(error);
   footStatus.classList.add('error');
 });

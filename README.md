@@ -1,240 +1,263 @@
 # SupperProxy
 
-一个兼容 Chrome / Edge 的代理切换扩展（Manifest V3），支持 **直连 / 系统代理 / 代理模式 / 规则模式** 四种模式，可保存多个上游配置并随时切换。
+English | [简体中文](README_zh.md)
 
-![设置页](docs/options.png)
+A proxy switcher for Chrome / Edge (Manifest V3) with four working modes: **Direct / System proxy / Proxy mode / Rules mode**. You can save multiple upstream profiles and switch between them at any time.
 
-![规则集合独立页](docs/rule-set.png)
+![Settings page](docs/options.png)
 
-![弹窗](docs/popup.png)
+![Rule set page](docs/rule-set.png)
 
-## 功能
+![Popup](docs/popup.png)
 
-- **四种代理模式**
-  - 直连：所有流量不经过代理
-  - 系统代理：跟随操作系统设置
-  - 代理模式：使用选中的代理配置
-  - 规则模式：先按规则集合分流，未命中的流量使用你选择的默认去向（直连或某个代理配置）
-- **多配置管理**：新增、编辑、删除、一键启用，配置之间互不影响
-- **上游协议**：HTTP、HTTPS（TLS 连接代理）、SOCKS5
-- **代理认证**：可选用户名 / 密码，自动响应代理的 407 认证挑战
-- **No Proxy 地址**：默认包含本地地址与常见内网网段，可按行 / 逗号 / 分号编辑
-  - `<local>`、`localhost`、`127.0.0.1`、`[::1]`
-  - `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`、`192.168.*.*`
-  - 支持通配符 `*.example.com` 与 CIDR 写法
-- **上游 TLS 版本（记录）**：最低 TLS 版本（1.2 / 1.3）；需配合本地代理助手才会真正生效（见下方限制说明）
-- **域名规则集合**：按集合管理域名，每个集合可单独启用 / 停用，绑定直连或某个代理配置；域名在独立页面维护并支持导入 / 导出
-- **配置导入 / 导出**：代理配置 JSON 备份与迁移，导入时自动跳过无效或重复配置
-- **备份与恢复**：一键导出 / 导入全部配置，包含代理配置、工作模式、规则集合和未匹配去向
-- **弹窗快捷操作**：切换模式、切换配置、查看状态，一键进入设置页
-- **状态反馈**：徽标显示当前模式；被其他扩展或系统策略接管时给出提示
+## Features
 
-## 安装
+- **Four working modes**
+  - Direct: all traffic bypasses proxies
+  - System proxy: follow the operating system proxy settings
+  - Proxy mode: use the selected proxy profile
+  - Rules mode: route traffic through rule sets; unmatched traffic uses your chosen target (Direct or a proxy profile)
+- **Multiple proxy profiles**: add, edit, delete and activate independently
+- **Upstream protocols**: HTTP, HTTPS (TLS to proxy), SOCKS5
+- **Proxy authentication**: optional username / password, automatically answers 407 challenges
+- **No Proxy list**: local addresses and common private networks included by default; edit by line, comma or semicolon
+  - `<local>`, `localhost`, `127.0.0.1`, `[::1]`
+  - `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `192.168.*.*`
+  - Supports wildcards such as `*.example.com` and CIDR notation
+- **Upstream TLS version (recorded)**: minimum TLS 1.2 / 1.3; requires a local proxy helper to take effect (see limitations below)
+- **Domain rule sets**: group domains into named sets; each set can be enabled or disabled independently and bound to Direct or a proxy profile. Domains are maintained on a dedicated page and support import / export
+- **Profile import / export**: JSON backup and migration; invalid or duplicate profiles are skipped automatically
+- **Backup and restore**: export / import all settings, including proxy profiles, working mode, rule sets and the unmatched-rule target
+- **Multilingual UI**: English / Deutsch / Français / 日本語 / 한국어 / 简体中文 / 繁體中文 / Русский; follows the browser language by default and can be overridden
+- **Popup shortcuts**: switch modes and profiles, check status, open settings
+- **Status feedback**: the toolbar badge shows the current mode; warnings appear when another extension or policy takes over proxy settings
 
-1. 打开 `chrome://extensions` 或 `edge://extensions`
-2. 打开右上角「开发者模式」
-3. 点击「加载已解压的扩展程序」，选择本目录
-4. 建议把扩展固定到工具栏
+## Installation
 
-要求 Chrome / Edge 内核版本 **108+**（`webRequestAuthProvider` 从 108 开始提供）。
+1. Open `chrome://extensions` or `edge://extensions`
+2. Enable **Developer mode**
+3. Click **Load unpacked** and select this directory
+4. Pin the extension to the toolbar
 
-## 使用
+Requires Chromium **108+** (`webRequestAuthProvider` is available from 108).
 
-1. 点击工具栏图标打开弹窗，或在弹窗右上角进入「管理配置」
-2. 在设置页选择工作模式（直连 / 系统代理 / 代理模式 / 规则模式）
-3. 代理模式或规则模式下，点击「新建配置」，填写：
-   - 配置名称
-   - 上游协议（HTTP / HTTPS / SOCKS5）
-   - 服务器地址与端口
-   - 用户名 / 密码（留空表示无需认证）
-   - No Proxy 地址
-4. 保存后点击配置卡片即可使用；也可以把它设为规则模式的「未匹配去向」
-5. 规则模式下，在「域名规则」新建集合；点击「管理域名」进入独立页面维护域名、绑定去向和导入 / 导出
+## Interface language
 
-### 导入 / 导出配置
+Supported languages:
 
-配置列表右上角提供「导入 / 导出」按钮：
+- English
+- Deutsch
+- Français
+- 日本語
+- 한국어
+- 简体中文
+- 繁體中文
+- Русский
 
-- **导出**：生成 `supperproxy-profiles-<时间>.json`，包含所有代理配置。
-- **导入**：支持导出的文件格式，也支持直接传入配置数组或 `{ "profiles": [...] }`。
-  - 导入时始终生成新的内部 ID，不会覆盖现有配置
-  - 自动跳过格式无效、缺少地址/端口或与现有配置完全重复的条目
-  - 导入结果会追加到现有列表
-- 示例文件：`examples/profiles.example.json`
+The extension follows the browser language by default (`chrome.i18n.getUILanguage()`). You can also choose a language specifically for the extension in the **Language** card at the top of the settings page. The settings page, popup and rule set page update immediately after switching.
 
-> 导出文件包含代理用户名和密码（明文），请妥善保管，不要上传到公开位置。
+The extension name and description shown in the browser's extension manager come from `_locales` and follow the browser UI language. The extension's own UI uses the language selected above.
 
-### 域名规则集合
+## Usage
 
-规则集合只在 **规则模式** 下参与分流；**代理模式** 会把所有流量直接交给当前选中的代理配置，不应用集合。
+1. Click the toolbar icon to open the popup, or open **Manage settings** from the popup
+2. Choose a working mode (Direct / System proxy / Proxy mode / Rules mode)
+3. In Proxy mode or Rules mode, click **New profile** and fill in:
+   - Profile name
+   - Upstream protocol (HTTP / HTTPS / SOCKS5)
+   - Server address and port
+   - Username / password (leave empty if authentication is not required)
+   - No Proxy addresses
+4. Save and click the profile card to use it; you can also use it as the Rules mode unmatched target
+5. In Rules mode, create a set under **Domain rules**, then click **Manage domains** to maintain domains, target and import / export on its dedicated page
 
-规则模式下还有一个全局的「规则未匹配时」选项：所有集合都没命中时，流量走：
-- **直连**
-- **代理 1 / 代理 2 / …**（某个代理配置）
+### Profile import / export
 
-> 「系统代理」不能作为集合绑定或未匹配去向：PAC 无法按域名切换到系统代理。需要系统代理时，请直接切换到系统代理模式。
+The profile list provides **Import** and **Export** buttons:
 
-规则按「集合」管理，每个集合都有独立的启用状态。主设置页负责集合的创建、重命名、启用 / 停用、删除以及全部集合的批量导入 / 导出；域名维护在单独的集合页面中完成。
+- **Export**: creates `supperproxy-profiles-<time>.json` with all proxy profiles.
+- **Import**: accepts the exported format, a profile array, or `{ "profiles": [...] }`.
+  - Imported profiles always receive new internal IDs and do not overwrite existing ones
+  - Invalid entries, missing address/port, or exact duplicates are skipped
+  - Imported profiles are appended to the current list
+- Example: `examples/profiles.example.json`
 
-**主设置页**
+> Exported files contain proxy usernames and passwords in plain text. Keep them safe and never upload them publicly.
 
-- 在「规则未匹配时」选择直连或某个代理配置
-- 点击「新建集合」创建集合并填写名称
-- 每个集合卡片显示：域名数量、绑定去向、启用状态
-- 卡片上的开关单独控制该集合是否参与规则模式分流
-- 「重命名」「删除」只影响当前集合
-- 点击「管理域名」进入该集合的独立页面
-- 「导入集合 / 导出集合」用于批量备份全部集合
+### Domain rule sets
 
-**集合独立页面**
+Rule sets are used only in **Rules mode**. **Proxy mode** sends all traffic to the selected proxy profile and does not apply rule sets.
 
-- 修改该集合的「绑定去向」：直连或某个代理配置
-- 添加域名，支持逐条编辑、删除
-- 使用查询框筛选域名
-- 导入 / 导出该集合的域名和去向
-- 集合在主页面被停用时，独立页面会提示「当前已停用」，但仍可编辑
+Rules mode also has a global **When no rule matches** option. When no set matches, traffic goes to:
 
-同一个域名只能属于一个集合，添加或导入时会自动检查并在提示中说明。
+- **Direct**
+- **Proxy 1 / Proxy 2 / …** (a specific proxy profile)
 
-规则匹配语义：
+> System proxy cannot be used as a set target or an unmatched target because PAC cannot switch to the system proxy by domain. To use the system proxy, switch the working mode to System proxy.
 
-| 写法 | 匹配范围 |
+Rule sets are managed as groups. Each set has an independent enabled state. The main settings page handles creating, renaming, enabling / disabling, deleting and bulk import / export of sets. Domains are maintained on a dedicated page for each set.
+
+**Main settings page**
+
+- Choose Direct or a proxy profile under **When no rule matches**
+- Click **New set** to create a set and enter a name
+- Each set card shows its domain count, target and enabled state
+- The toggle on each card controls whether that set participates in Rules mode
+- **Rename** and **Delete** affect only the selected set
+- Click **Manage domains** to open the set's dedicated page
+- **Import sets / Export sets** back up all sets at once
+
+**Set page**
+
+- Change the set's target: Direct or a proxy profile
+- Add domains and edit or delete them individually
+- Search / filter domains
+- Import / export the set's domains and target
+- If the set is disabled on the main page, the set page shows a notice but remains editable
+
+A domain can belong to only one set. Duplicates are rejected with a message when adding or importing.
+
+Rule matching semantics:
+
+| Pattern | Matches |
 | --- | --- |
-| `domain.com` | `domain.com` 及其所有子域名 |
-| `*.google.com` | `google.com` 及其所有子域名 |
-| `*.google.*` | `google.com`、`www.google.co.uk` 等 |
-| `ads*.example.com` | 以 `ads` 开头、以 `.example.com` 结尾的域名 |
+| `domain.com` | `domain.com` and all subdomains |
+| `*.google.com` | `google.com` and all subdomains |
+| `*.google.*` | `google.com`, `www.google.co.uk`, etc. |
+| `ads*.example.com` | Domains starting with `ads` and ending with `.example.com` |
 
-- 多条规则同时命中时，**精确度更高的优先**（非通配字符更多），例如 `mail.google.com` 优先于 `*.google.com`，`*.google.com` 优先于 `*.google.*`
-- 未命中的域名使用「规则未匹配时」选择的去向
-- 每个配置自己的 No Proxy 仍然生效
-- 规则的域名只能使用 ASCII 字符；中文域名请先转换为 Punycode
+- When multiple rules match, **the more specific rule wins** (more non-wildcard characters). For example, `mail.google.com` beats `*.google.com`, and `*.google.com` beats `*.google.*`
+- Unmatched domains use the target selected under **When no rule matches**
+- Each profile's own No Proxy list still applies
+- Rule domains must use ASCII; convert IDN domains to Punycode first
 
-**单个集合导出 / 导入**：
+**Single set export / import:**
 
-- 在集合独立页面点击「导出」，生成 `supperproxy-ruleset-<集合名>-<时间>.json`，包含集合名称、启用状态、去向和域名
-- 点击「导入」：
-  - 导入该集合的 JSON 文件会替换当前集合的域名、绑定去向和启用状态
-  - 导入字符串数组会把域名追加到当前集合
-  - 也兼容包含多个集合的文件：会优先匹配同名集合，只有单个集合时直接导入
-- 导入时自动跳过格式无效、重复（跨集合同样检查）的域名
-- 如果导入文件中的代理配置在本机找不到，会保留当前去向并提示
+- On a set page, click **Export** to create `supperproxy-ruleset-<set-name>-<time>.json` with the set name, enabled state, target and domains
+- Click **Import**:
+  - A set JSON file replaces the current set's domains, target and enabled state
+  - A string array appends domains to the current set
+  - Files containing multiple sets are also supported: a set with the same name is preferred; a single-set file is imported directly
+- Invalid and duplicate domains are skipped (duplicates are also checked across sets)
+- If the target proxy profile is not available on this machine, the current target is kept and a notice is shown
 
   ```json
   ["domain.com", "*.xxx.com", "*.google.*"]
   ```
 
-- 示例文件：`examples/rule-set.example.json`（单个集合）、`examples/rule-sets.example.json`（多集合文件）、`examples/rules.example.json`（域名数组）
+- Examples: `examples/rule-set.example.json` (single set), `examples/rule-sets.example.json` (multiple sets), `examples/rules.example.json` (domain array)
 
-**全部集合导出 / 导入**：
+**Export / import all sets:**
 
-- 主设置页的「导出集合」会生成 `supperproxy-rulesets-<时间>.json`，包含所有集合的名称、启用状态、去向和域名
-- 「导入集合」支持该文件或包含 `ruleSets` 的 JSON：
-  - 按集合名称合并：同名集合会替换域名、去向和启用状态，其他集合保留
-  - 新集合会追加到列表
-  - 自动跳过无效、重复（跨集合同样检查）的域名
-  - 找不到对应代理配置时，会绑定到当前配置或改为直连并提示
+- **Export sets** on the main settings page creates `supperproxy-rulesets-<time>.json` with the name, enabled state, target and domains of every set
+- **Import sets** accepts that file or any JSON containing `ruleSets`:
+  - Merge by set name: sets with the same name have their domains, target and enabled state replaced; other sets are kept
+  - New sets are appended
+  - Invalid and duplicate domains are skipped (duplicates are also checked across sets)
+  - If a target proxy profile is not found, the set is bound to the current profile or changed to Direct with a notice
 
-### 全部配置备份
+### Full configuration backup
 
-设置页底部的「备份与恢复」可以导出 / 导入整个扩展配置：
+The **Backup and restore** card at the bottom of the settings page can export / import the entire extension configuration:
 
-- **导出全部配置**：生成 `supperproxy-backup-<时间>.json`
-  - 代理配置（含用户名、密码、No Proxy、TLS 记录字段）
-  - 当前工作模式、当前代理配置
-  - 全部规则集合（启用状态、去向、域名）
-  - 规则未匹配去向
-- **导入全部配置**：会覆盖当前全部配置，导入前会二次确认
-- 备份文件包含明文密码，请仅在可信设备上保存和传输
+- **Export all settings**: creates `supperproxy-backup-<time>.json`
+  - Proxy profiles (including username, password, No Proxy and recorded TLS fields)
+  - Current working mode and current proxy profile
+  - All rule sets (enabled state, target and domains)
+  - Rules mode unmatched target
+- **Import all settings**: overwrites all current settings and asks for confirmation first
+- Backup files contain plain-text passwords. Store and transfer them only on trusted devices
 
-> 启用域名规则后，扩展会使用 PAC 脚本按域名分流。PAC 由扩展在本地生成，不会上传到任何服务器。
+> When domain rules are enabled, the extension generates a PAC script locally to route by domain. The PAC script is never uploaded to any server.
 
-> 从 1.1.x / 1.2.x 升级时，旧版「域名 → 配置」规则会自动迁移为集合：每个配置生成一个名为「配置名 规则」的集合，绑定关系保持不变。如果升级前是代理模式且规则已启用，会自动切换到规则模式，避免规则突然失效。升级到 1.4 时，「规则未匹配时」默认沿用当时的代理配置。从 1.5 起取消全局「启用规则」开关：如果升级前全局规则是关闭的，所有集合会迁移为停用状态，可在主界面逐个启用。
+> Upgrading from 1.1.x / 1.2.x migrates old "domain → profile" rules into sets automatically: each profile becomes a set named "<profile name> rules", and bindings are preserved. If the old mode was Proxy mode with rules enabled, the extension switches to Rules mode to keep the rules working. In 1.4, the unmatched target defaults to the profile active at the time. Since 1.5 the global "Enable rules" switch is gone: if global rules were disabled before upgrading, all sets are migrated as disabled and can be enabled individually on the main page.
 
-## 关于 TLS 选项（重要）
+## About the TLS option (important)
 
-Chrome / Edge 的 `chrome.proxy` 扩展 API **只支持指定代理协议、地址、端口和 bypassList**，不提供设置上游 HTTPS 代理 TLS 版本的能力。
+The `chrome.proxy` extension API **only supports specifying proxy protocol, host, port and bypassList**. It cannot set the TLS version used to connect to an upstream HTTPS proxy.
 
-因此，配置中的「最低 TLS 版本」目前会**随配置保存**，但单独使用本扩展时**不会改变浏览器行为**。若业务上必须强制 TLS 1.2/1.3，需要配合一个本地代理助手（原生程序）实现 TLS 终结，再把浏览器代理指向该助手；这属于扩展之外的组件。
+Therefore, the **Minimum TLS version** setting is **saved with the profile** but **does not change browser behavior** when the extension is used alone. If you must force TLS 1.2/1.3, you need a local proxy helper (a native program) that terminates TLS, and point the browser proxy at that helper. This component is outside the extension.
 
-扩展也无法关闭 Chrome 对上游代理证书的校验。若上游 HTTPS 代理使用自签名证书，请改用 HTTP 协议或在系统中信任该证书。浏览器级证书错误（访问网站时的证书错误）同样不由本扩展控制。
+The extension also cannot disable Chrome's validation of upstream proxy certificates. If an upstream HTTPS proxy uses a self-signed certificate, use HTTP instead or trust the certificate in the system store. Browser-level certificate errors (errors when visiting websites) are also outside this extension's control.
 
-### 遇到 ERR_PROXY_CERTIFICATE_INVALID
+### ERR_PROXY_CERTIFICATE_INVALID
 
-这个错误表示 **Chrome 连接上游 HTTPS 代理时，代理的证书校验失败**，不是目标网站（例如 GitHub）的问题。常见原因与处理方式：
+This error means **Chrome failed to validate the certificate of the upstream HTTPS proxy**, not that the target website (e.g. GitHub) is broken. Common causes and fixes:
 
-1. **协议选错了（最常见）**：Clash、V2Ray、Surge 等本地代理客户端暴露的通常是 **HTTP 代理**，请把「上游协议」改为 `HTTP`，端口保持不变后重试。
-2. **代理确实使用 HTTPS，但证书是自签名 / 私有 CA**：把签发该证书的 CA 导入系统信任列表（macOS「钥匙串访问」→ 系统 → 证书 → 始终信任；Windows「受信任的根证书颁发机构」），然后完全退出并重启浏览器。
-3. **代理证书域名不匹配或已过期**：更换为有效证书，或改用代理的 HTTP 端口。
-4. **只想临时验证**：用 curl 对比两种协议（`-k` 只对 curl 生效，不会改变浏览器行为）：
+1. **Wrong protocol (most common)**: local proxy clients such as Clash, V2Ray and Surge usually expose an **HTTP proxy**. Change **Upstream protocol** to `HTTP`, keep the port, and retry.
+2. **The proxy really uses HTTPS but the certificate is self-signed / from a private CA**: import the issuing CA into the system trust store (macOS Keychain Access → System → certificate → Always Trust; Windows Trusted Root Certification Authorities), then fully quit and restart the browser.
+3. **Certificate hostname mismatch or expired certificate**: replace it with a valid certificate, or use the proxy's HTTP port.
+4. **Quick check with curl** (`-k` affects curl only and does not change browser behavior):
 
    ```bash
    curl -x http://127.0.0.1:8080 -I https://github.com
    curl -x https://127.0.0.1:8443 -k -I https://github.com
    ```
 
-扩展本身无法跳过代理证书校验；如果确实需要该能力，只能通过本地代理助手实现。
+The extension itself cannot skip proxy certificate validation. If that capability is required, it must be implemented by a local proxy helper.
 
-## 目录结构
+## Project layout
 
 ```
 .
-├── manifest.json          # MV3 清单
-├── background.js          # Service Worker：应用代理、处理 407 认证
-├── popup.html / popup.js  # 工具栏弹窗
-├── options.html / options.js  # 设置页
-├── rule-set.html / rule-set.js  # 单个规则集合独立页
-├── lib/store.js           # 数据模型、校验、存储
-├── lib/pac.js             # 域名规则 PAC 脚本生成
-├── css/                   # 样式
-├── icons/                 # 图标
-├── docs/                  # 截图
-├── examples/              # 配置导入示例
-└── tools/                 # 图标生成与打包脚本
+├── manifest.json          # MV3 manifest
+├── background.js          # Service worker: apply proxy settings, handle 407 auth
+├── popup.html / popup.js  # Toolbar popup
+├── options.html / options.js  # Settings page
+├── rule-set.html / rule-set.js  # Dedicated page for a single rule set
+├── lib/store.js           # Data model, validation, storage
+├── lib/pac.js             # PAC generation for domain rules
+├── lib/i18n.js            # Runtime localization
+├── _locales/              # UI messages and manifest descriptions for 8 languages
+├── css/                   # Styles
+├── icons/                 # Icons
+├── docs/                  # Screenshots
+├── examples/              # Import examples
+└── tools/                 # Icon generation and packaging scripts
 ```
 
-## 权限说明
+## Permissions
 
-| 权限 | 用途 |
+| Permission | Purpose |
 | --- | --- |
-| `proxy` | 设置浏览器代理 |
-| `storage` | 保存代理配置与运行状态 |
-| `webRequest` | 监听认证挑战 |
-| `webRequestAuthProvider` | 在 MV3 中响应 `onAuthRequired`，自动填充代理用户名密码 |
-| `<all_urls>` | 代理认证挑战可能来自任意目标地址 |
+| `proxy` | Change browser proxy settings |
+| `storage` | Store proxy profiles and runtime status |
+| `webRequest` | Observe authentication challenges |
+| `webRequestAuthProvider` | Answer `onAuthRequired` in MV3 and fill proxy credentials |
+| `<all_urls>` | Authentication challenges can come from any target |
 
-## 安全说明
+## Security notes
 
-- 配置（包括代理密码）保存在 `chrome.storage.local`，仅本机本扩展可读，但**不是加密存储**。请勿在共享电脑上保存敏感凭据。
-- 导出的 JSON 文件同样包含明文密码，请仅在可信设备之间迁移，并妥善保管。
-- 扩展不会把配置上传到任何服务器。
-- 认证凭据只会响应代理（`details.isProxy`）的挑战，并会校验挑战方地址 / 端口，避免把凭据交给其他代理。
+- Settings (including proxy passwords) are stored in `chrome.storage.local`, readable only by this extension on this machine, but they are **not encrypted**. Do not store sensitive credentials on a shared computer.
+- Exported JSON files also contain plain-text passwords. Move them only between trusted devices and keep them safe.
+- The extension never uploads settings to any server.
+- Credentials are only sent in response to proxy challenges (`details.isProxy`), and the challenger host / port is checked to avoid leaking credentials to other proxies.
 
-## 已知限制
+## Known limitations
 
-- **TLS 版本**：如上方说明，扩展 API 无法控制，需要本地助手。
-- **代理证书校验**：Chrome 始终会校验上游 HTTPS 代理证书，扩展无法跳过；自签名证书请改用 HTTP 或导入系统信任。
-- **认证缓存**：Chrome 会缓存代理认证信息。切换到使用不同账号的配置后，如果仍在使用旧凭据，请重启浏览器。
-- **SOCKS5 认证**：取决于浏览器对 SOCKS5 用户名 / 密码认证的支持；若上游要求认证但浏览器未发起认证流程，建议改用 HTTP / HTTPS 代理。
-- **域名规则**：仅按主机名匹配，不支持 URL 路径；规则只在规则模式下生效。
-- **系统代理去向**：PAC 无法按域名切换到系统代理，集合和「规则未匹配时」都只能选择直连或代理配置。
-- **隐身窗口**：当前只对普通窗口（`scope: regular`）生效。
-- **策略锁定**：若企业策略或其他代理扩展已接管代理设置，本扩展会显示提示且无法覆盖。
+- **TLS version**: as described above, the extension API cannot control it; a local helper is required.
+- **Proxy certificate validation**: Chrome always validates upstream HTTPS proxy certificates and the extension cannot bypass this. Use HTTP or trust self-signed certificates in the system store.
+- **Credential caching**: Chrome caches proxy credentials. After switching to a profile with a different account, restart the browser if old credentials are still being used.
+- **SOCKS5 authentication**: depends on browser support for SOCKS5 username / password authentication. If the proxy requires authentication but the browser does not start the auth flow, use an HTTP / HTTPS proxy.
+- **Domain rules**: match hostnames only, not URL paths; rules apply only in Rules mode.
+- **System proxy target**: PAC cannot switch to the system proxy by domain, so sets and the unmatched target can only use Direct or a proxy profile.
+- **Incognito windows**: currently applies to regular windows only (`scope: regular`).
+- **Policy lock**: if enterprise policy or another proxy extension controls proxy settings, the extension shows a notice and cannot override it.
 
-## 开发
+## Development
 
 ```bash
-# 重新生成图标（需要 Python + Pillow）
+# Regenerate icons (requires Python + Pillow)
 python3 tools/make_icons.py
 
-# 打包为可上传的 zip
+# Build an uploadable zip
 bash tools/package.sh
 ```
 
-已在 Microsoft Edge 158（Chromium 158）实测：四种模式切换、规则集合并行启用 / 停用、代理模式与规则模式的分流差异、规则未匹配去向（直连 / 指定配置）、集合独立页的域名增删改查、单集合导入导出、全部集合导入导出、全量配置备份恢复、407 用户名密码认证均正常。
+Tested on Microsoft Edge 158 (Chromium 158): switching all four modes, enabling / disabling rule sets independently, the difference between Proxy mode and Rules mode, unmatched-rule targets (Direct / a specific profile), domain CRUD and search on set pages, single-set and all-set import / export, full configuration backup / restore, switching all 8 UI languages (including background status, popup and set pages), and 407 proxy authentication.
 
-## 后续可扩展
+## Possible future work
 
-- 本地代理助手：实现 HTTPS 上游的 TLS 1.2/1.3，以及按域名使用系统代理
-- 规则集合订阅（从远程 URL 定期更新）
-- 代理连通性测试
+- Local proxy helper: upstream HTTPS TLS 1.2/1.3 and per-domain system proxy
+- Rule set subscriptions (periodic updates from a remote URL)
+- Proxy connectivity tests

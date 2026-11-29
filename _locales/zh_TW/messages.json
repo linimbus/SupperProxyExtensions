@@ -1,0 +1,986 @@
+{
+  "ext_name": {
+    "message": "SupperProxy"
+  },
+  "ext_desc": {
+    "message": "在 Chrome / Edge 中切換直連、系統代理、代理與規則模式。支援多組代理設定檔、HTTP / HTTPS / SOCKS5、代理驗證與網域規則集。"
+  },
+  "app_tagline": {
+    "message": "代理設定 · Chrome / Edge"
+  },
+  "page_options_title": {
+    "message": "SupperProxy · 代理設定"
+  },
+  "page_rule_set_title": {
+    "message": "規則集 · SupperProxy"
+  },
+  "page_popup_title": {
+    "message": "SupperProxy"
+  },
+  "footer_local_only": {
+    "message": "代理設定僅儲存在此瀏覽器中"
+  },
+  "footer_rule_set_page": {
+    "message": "規則集頁面"
+  },
+  "common_cancel": {
+    "message": "取消"
+  },
+  "common_save": {
+    "message": "儲存"
+  },
+  "common_delete": {
+    "message": "刪除"
+  },
+  "common_edit": {
+    "message": "編輯"
+  },
+  "common_close": {
+    "message": "關閉"
+  },
+  "common_import": {
+    "message": "匯入"
+  },
+  "common_export": {
+    "message": "匯出"
+  },
+  "common_add": {
+    "message": "新增"
+  },
+  "common_back": {
+    "message": "返回設定"
+  },
+  "common_loading": {
+    "message": "載入中…"
+  },
+  "common_unknown": {
+    "message": "未知"
+  },
+  "common_optional": {
+    "message": "選填"
+  },
+  "common_direct": {
+    "message": "直連"
+  },
+  "common_system": {
+    "message": "系統代理"
+  },
+  "common_system_unsupported": {
+    "message": "系統代理（PAC 不支援）"
+  },
+  "common_yes": {
+    "message": "是"
+  },
+  "common_no": {
+    "message": "否"
+  },
+  "language_title": {
+    "message": "語言"
+  },
+  "language_desc": {
+    "message": "跟隨瀏覽器語言，或為此外掛選擇語言。"
+  },
+  "language_auto": {
+    "message": "跟隨瀏覽器語言"
+  },
+  "language_en": {
+    "message": "English"
+  },
+  "language_de": {
+    "message": "Deutsch"
+  },
+  "language_fr": {
+    "message": "Français"
+  },
+  "language_ja": {
+    "message": "日本語"
+  },
+  "language_ko": {
+    "message": "한국어"
+  },
+  "language_zh_cn": {
+    "message": "简体中文"
+  },
+  "language_zh_tw": {
+    "message": "繁體中文"
+  },
+  "language_ru": {
+    "message": "Русский"
+  },
+  "language_saved": {
+    "message": "語言已更新"
+  },
+  "modes_title": {
+    "message": "運作模式"
+  },
+  "modes_desc": {
+    "message": "選擇瀏覽器流量的路由方式。變更會立即生效。"
+  },
+  "mode_direct": {
+    "message": "直連"
+  },
+  "mode_direct_desc": {
+    "message": "所有流量皆不經過代理"
+  },
+  "mode_system": {
+    "message": "系統代理"
+  },
+  "mode_system_desc": {
+    "message": "使用作業系統的代理設定"
+  },
+  "mode_manual": {
+    "message": "代理模式"
+  },
+  "mode_manual_desc": {
+    "message": "使用所選的代理設定檔"
+  },
+  "mode_rules": {
+    "message": "規則模式"
+  },
+  "mode_rules_desc": {
+    "message": "依網域規則集路由流量"
+  },
+  "mode_note_direct": {
+    "message": "在直連模式下，瀏覽器不使用任何代理。"
+  },
+  "mode_note_system": {
+    "message": "在系統代理模式下，瀏覽器使用作業系統的代理設定。"
+  },
+  "mode_note_manual_missing": {
+    "message": "代理模式沒有可用的設定檔，請先建立一個。"
+  },
+  "mode_note_manual_using": {
+    "message": "使用中：{name}（{protocol} {endpoint}）"
+  },
+  "mode_note_rules_missing_target": {
+    "message": "未命中規則的目標所綁定的設定檔已不存在，請選擇其他目標。"
+  },
+  "mode_note_rules_no_enabled": {
+    "message": "規則模式下沒有啟用的規則集，所有流量將使用 {fallback}。"
+  },
+  "mode_note_rules_using": {
+    "message": "規則模式：{count} 個規則集；未命中的流量使用 {fallback}。"
+  },
+  "mode_switched": {
+    "message": "已切換至{mode}"
+  },
+  "mode_rules_switched_no_sets": {
+    "message": "已切換至規則模式（沒有啟用的規則集）"
+  },
+  "profiles_title": {
+    "message": "代理設定檔"
+  },
+  "profiles_desc": {
+    "message": "儲存多組上游代理。點選設定檔即可使用，或設為未命中規則的目標。"
+  },
+  "profiles_import": {
+    "message": "匯入"
+  },
+  "profiles_export": {
+    "message": "匯出"
+  },
+  "profiles_new": {
+    "message": "+ 新增設定檔"
+  },
+  "profiles_empty": {
+    "message": "尚無代理設定檔"
+  },
+  "profiles_empty_action": {
+    "message": "建立第一個設定檔"
+  },
+  "profiles_note_cache": {
+    "message": "提示：Chrome 會快取代理憑證。切換帳號後若仍使用舊憑證，請重新啟動瀏覽器。"
+  },
+  "profiles_note_import_export": {
+    "message": "匯入／匯出使用 JSON 檔案。匯出的檔案會以明文包含代理使用者名稱與密碼，請妥善保管。"
+  },
+  "profile_new_title": {
+    "message": "新增設定檔"
+  },
+  "profile_edit_title": {
+    "message": "編輯設定檔"
+  },
+  "profile_dialog_desc": {
+    "message": "輸入上游代理伺服器資訊"
+  },
+  "profile_name": {
+    "message": "設定檔名稱"
+  },
+  "profile_name_placeholder": {
+    "message": "例如：公司代理"
+  },
+  "profile_protocol": {
+    "message": "上游通訊協定"
+  },
+  "profile_protocol_http": {
+    "message": "HTTP"
+  },
+  "profile_protocol_https": {
+    "message": "HTTPS（以 TLS 連線至代理）"
+  },
+  "profile_protocol_socks5": {
+    "message": "SOCKS5"
+  },
+  "profile_protocol_hint": {
+    "message": "一般 HTTP 代理請選擇 <code>HTTP</code>。僅當代理本身使用 TLS 時才選擇 <code>HTTPS</code>。選擇錯誤會導致 <code>ERR_PROXY_CERTIFICATE_INVALID</code> 或連線失敗。"
+  },
+  "profile_host": {
+    "message": "伺服器位址"
+  },
+  "profile_host_placeholder": {
+    "message": "proxy.example.com 或 10.0.0.1"
+  },
+  "profile_port": {
+    "message": "連接埠"
+  },
+  "profile_username": {
+    "message": "使用者名稱"
+  },
+  "profile_password": {
+    "message": "密碼"
+  },
+  "profile_username_placeholder": {
+    "message": "若無驗證請留空"
+  },
+  "profile_password_placeholder": {
+    "message": "若無驗證請留空"
+  },
+  "profile_show": {
+    "message": "顯示"
+  },
+  "profile_hide": {
+    "message": "隱藏"
+  },
+  "profile_bypass": {
+    "message": "No Proxy 位址"
+  },
+  "profile_bypass_hint": {
+    "message": "每行一筆，或以逗號／分號分隔。支援 <code>&lt;local&gt;</code>、<code>*.example.com</code> 等萬用字元，以及 <code>192.168.0.0/16</code> 等 CIDR。"
+  },
+  "profile_tls_legend": {
+    "message": "上游 TLS（需搭配本機代理輔助程式）"
+  },
+  "profile_tls_min": {
+    "message": "最低 TLS 版本"
+  },
+  "profile_tls_default": {
+    "message": "瀏覽器預設"
+  },
+  "profile_tls_hint": {
+    "message": "此設定會隨設定檔一併儲存。僅在搭配本機代理輔助程式時生效，單獨使用此外掛不會改變瀏覽器行為。"
+  },
+  "profile_tls_warn": {
+    "message": "Chrome / Edge 一律會驗證上游 HTTPS 代理的憑證。自簽憑證會導致 <code>ERR_PROXY_CERTIFICATE_INVALID</code>；請改用 HTTP，或將憑證加入系統信任存放區。"
+  },
+  "profile_save": {
+    "message": "儲存設定檔"
+  },
+  "profile_badge_auth": {
+    "message": "驗證"
+  },
+  "profile_badge_tls": {
+    "message": "TLS {version}"
+  },
+  "profile_badge_default": {
+    "message": "預設"
+  },
+  "profile_badge_default_title": {
+    "message": "無規則命中時使用"
+  },
+  "profile_meta_bypass": {
+    "message": "{count} 條略過規則"
+  },
+  "profile_meta_no_bypass": {
+    "message": "沒有略過規則"
+  },
+  "profile_meta_auth": {
+    "message": "代理驗證"
+  },
+  "profile_meta_no_auth": {
+    "message": "無驗證"
+  },
+  "profile_created": {
+    "message": "設定檔已建立"
+  },
+  "profile_updated": {
+    "message": "設定檔已更新"
+  },
+  "profile_enabled_toast": {
+    "message": "已啟用「{name}」"
+  },
+  "profile_default_toast": {
+    "message": "已將「{name}」設為未命中規則的目標"
+  },
+  "profile_confirm_delete": {
+    "message": "要刪除設定檔「{name}」嗎？此操作無法復原。"
+  },
+  "profile_confirm_delete_with_notes": {
+    "message": "要刪除設定檔「{name}」嗎？\n\n{notes}"
+  },
+  "profile_delete_note_sets": {
+    "message": "{count} 個規則集使用此設定檔，將改為直連。"
+  },
+  "profile_delete_note_fallback": {
+    "message": "未命中規則的目標使用此設定檔，將自動變更。"
+  },
+  "profile_deleted": {
+    "message": "已刪除「{name}」"
+  },
+  "profile_deleted_with_extras": {
+    "message": "已刪除「{name}」— {extras}"
+  },
+  "profile_delete_extra_sets": {
+    "message": "{count} 個規則集已改為直連"
+  },
+  "profile_delete_extra_fallback": {
+    "message": "未命中規則的目標已更新"
+  },
+  "profile_export_confirm_credentials": {
+    "message": "匯出內容將以明文包含代理使用者名稱與密碼，請妥善保管。\n\n要繼續嗎？"
+  },
+  "profile_export_empty": {
+    "message": "沒有可匯出的設定檔"
+  },
+  "profile_exported": {
+    "message": "已匯出 {count} 個設定檔"
+  },
+  "profile_import_too_large": {
+    "message": "檔案過大，大小上限為 2 MB。"
+  },
+  "profile_import_bad_json": {
+    "message": "無法解析 JSON，請檢查檔案內容。"
+  },
+  "profile_import_bad_format": {
+    "message": "檔案格式無效：缺少 profiles 陣列"
+  },
+  "profile_import_too_many": {
+    "message": "一次最多可匯入 {count} 個設定檔"
+  },
+  "profile_import_none": {
+    "message": "無法匯入任何設定檔（已略過 {count} 個）"
+  },
+  "profile_import_empty": {
+    "message": "檔案中沒有設定檔"
+  },
+  "profile_import_found": {
+    "message": "找到 {count} 個可匯入的設定檔。"
+  },
+  "profile_import_skipped": {
+    "message": "已略過 {count} 個無效或重複的項目。"
+  },
+  "profile_import_confirm": {
+    "message": "{summary}\n\n匯入的設定檔將附加到現有清單。要繼續嗎？"
+  },
+  "profile_imported": {
+    "message": "已匯入 {count} 個設定檔"
+  },
+  "profile_name_required": {
+    "message": "請輸入設定檔名稱"
+  },
+  "profile_host_required": {
+    "message": "請輸入代理伺服器位址"
+  },
+  "profile_host_format": {
+    "message": "僅能輸入主機名稱或 IP，請勿包含通訊協定、連接埠或路徑"
+  },
+  "profile_host_ascii": {
+    "message": "伺服器位址僅支援 ASCII 主機名稱、IPv4 或 IPv6（IDN 網域請使用 Punycode）"
+  },
+  "profile_port_range": {
+    "message": "連接埠必須是 1 到 65535 的整數"
+  },
+  "profile_password_needs_username": {
+    "message": "設定密碼時必須提供使用者名稱"
+  },
+  "rules_title": {
+    "message": "網域規則"
+  },
+  "rules_desc": {
+    "message": "在規則模式下依規則集路由流量。每個規則集可獨立啟用、停用與維護。"
+  },
+  "rules_import_sets": {
+    "message": "匯入規則集"
+  },
+  "rules_export_sets": {
+    "message": "匯出規則集"
+  },
+  "rules_new_set": {
+    "message": "+ 新增規則集"
+  },
+  "rules_empty": {
+    "message": "尚無規則集。"
+  },
+  "rules_empty_action": {
+    "message": "建立第一個規則集"
+  },
+  "rules_default_label": {
+    "message": "當沒有規則命中時"
+  },
+  "rules_default_hint_direct": {
+    "message": "未命中任何規則集的網域將直接連線。"
+  },
+  "rules_default_hint_using": {
+    "message": "未命中任何規則集的網域將使用「{name}」。"
+  },
+  "rules_default_hint_missing": {
+    "message": "未命中規則的目標所對應的設定檔已不存在，請選擇其他目標。"
+  },
+  "rules_default_updated": {
+    "message": "未命中規則的目標已更新"
+  },
+  "rules_domains_count": {
+    "message": "{count} 個網域"
+  },
+  "rules_target_missing": {
+    "message": "⚠ 設定檔已刪除"
+  },
+  "rules_enabled": {
+    "message": "已啟用"
+  },
+  "rules_disabled": {
+    "message": "已停用"
+  },
+  "rules_meta_enabled": {
+    "message": "參與規則模式"
+  },
+  "rules_meta_disabled": {
+    "message": "目前未納入規則模式"
+  },
+  "rules_toggle": {
+    "message": "啟用"
+  },
+  "rules_manage": {
+    "message": "管理網域"
+  },
+  "rules_rename": {
+    "message": "重新命名"
+  },
+  "rules_toggle_on": {
+    "message": "規則集已啟用"
+  },
+  "rules_toggle_off": {
+    "message": "規則集已停用"
+  },
+  "rules_confirm_delete": {
+    "message": "要刪除規則集「{name}」及其 {count} 個網域嗎？此操作無法復原。"
+  },
+  "rules_deleted": {
+    "message": "已刪除規則集「{name}」"
+  },
+  "rules_dialog_new": {
+    "message": "新增規則集"
+  },
+  "rules_dialog_rename": {
+    "message": "重新命名規則集"
+  },
+  "rules_dialog_desc": {
+    "message": "規則集名稱用於識別這組網域"
+  },
+  "rules_name": {
+    "message": "規則集名稱"
+  },
+  "rules_name_placeholder": {
+    "message": "例如：Google 服務"
+  },
+  "rules_name_hint": {
+    "message": "建立規則集後，請在其專屬頁面選擇目標並新增網域。"
+  },
+  "rules_created": {
+    "message": "規則集已建立"
+  },
+  "rules_renamed": {
+    "message": "規則集已重新命名"
+  },
+  "rules_name_required": {
+    "message": "請輸入規則集名稱"
+  },
+  "rules_name_too_long": {
+    "message": "名稱最多 40 個字元"
+  },
+  "rules_name_duplicate": {
+    "message": "已有同名規則集"
+  },
+  "rules_note_manage": {
+    "message": "點選「管理網域」即可開啟該規則集的專屬頁面，進行新增、編輯、搜尋或匯入／匯出網域。「匯入規則集／匯出規則集」可一次備份所有規則集。"
+  },
+  "rules_note_matching": {
+    "message": "規則依具體程度比對，例如 <code>mail.google.com</code> 優先於 <code>*.google.com</code>；<code>domain.com</code> 會比對本身及子網域，<code>*.google.*</code> 可比對 <code>www.google.co.uk</code>。未命中的網域將使用上方選擇的目標。"
+  },
+  "rules_note_system": {
+    "message": "Chrome / Edge 的 PAC 無法依網域切換至系統代理，因此規則集與未命中目標只能使用直連或代理設定檔。若要使用系統代理，請將運作模式切換為系統代理。"
+  },
+  "rules_export_empty": {
+    "message": "沒有可匯出的規則集"
+  },
+  "rules_exported": {
+    "message": "已匯出 {count} 個規則集"
+  },
+  "rules_import_bad_format": {
+    "message": "檔案格式無效：缺少 ruleSets 陣列"
+  },
+  "rules_import_domains_array": {
+    "message": "請在規則集的專屬頁面匯入網域陣列"
+  },
+  "rules_import_too_many": {
+    "message": "一次最多可匯入 {count} 個規則集"
+  },
+  "rules_import_none": {
+    "message": "檔案中沒有可匯入的規則集"
+  },
+  "rules_import_too_many_domains": {
+    "message": "一次最多可匯入 {count} 個網域"
+  },
+  "rules_import_confirm": {
+    "message": "{summary}\n\n同名規則集的網域、目標與啟用狀態將被取代。要繼續嗎？"
+  },
+  "rules_imported": {
+    "message": "已匯入 {count} 個規則集"
+  },
+  "rules_target_fallback": {
+    "message": "找不到設定檔「{wanted}」，已改綁定至「{profile}」"
+  },
+  "rules_target_no_profile": {
+    "message": "沒有可用的代理設定檔，已改為直連"
+  },
+  "rules_target_system_unsupported": {
+    "message": "PAC 無法依網域切換至系統代理，已改為直連"
+  },
+  "rule_empty": {
+    "message": "請輸入網域，例如 *.google.com"
+  },
+  "rule_too_long": {
+    "message": "網域過長（最多 253 個字元）"
+  },
+  "rule_wildcard_all": {
+    "message": "單獨的 * 會比對所有網域，請改用更明確的規則。"
+  },
+  "rule_leading_wildcard": {
+    "message": "前置萬用字元須寫成 *.example.com"
+  },
+  "rule_chars": {
+    "message": "僅允許字母、數字、點、連字號、底線與 *"
+  },
+  "rule_dots": {
+    "message": "網域無效：請檢查點的位置"
+  },
+  "rule_labels": {
+    "message": "網域無效：請移除空的標籤"
+  },
+  "rule_set_not_found_title": {
+    "message": "找不到規則集"
+  },
+  "rule_set_not_found_desc": {
+    "message": "此規則集可能已被刪除，請返回設定頁面確認。"
+  },
+  "rule_set_sub": {
+    "message": "{count} 個網域 · {state}"
+  },
+  "rule_set_state_enabled": {
+    "message": "已啟用"
+  },
+  "rule_set_state_disabled": {
+    "message": "已停用"
+  },
+  "rule_set_domains_title": {
+    "message": "網域"
+  },
+  "rule_set_domains_desc": {
+    "message": "在此規則集中新增、編輯或搜尋網域。變更會立即儲存。"
+  },
+  "rule_set_target_label": {
+    "message": "目標"
+  },
+  "rule_set_target_direct_hint": {
+    "message": "符合的網域將直接連線，不經過代理。"
+  },
+  "rule_set_target_using_hint": {
+    "message": "符合的網域將使用「{name}」；該設定檔的 No Proxy 清單仍會生效。"
+  },
+  "rule_set_target_missing_hint": {
+    "message": "所綁定的代理設定檔已不存在。在您選擇其他目標前，此規則集不會生效。"
+  },
+  "rule_set_disabled_note": {
+    "message": "此規則集已停用。網域與設定仍會正常儲存，但不會納入規則模式。"
+  },
+  "rule_set_add_placeholder": {
+    "message": "*.google.com"
+  },
+  "rule_set_add_button": {
+    "message": "新增網域"
+  },
+  "rule_set_filter_placeholder": {
+    "message": "搜尋網域…"
+  },
+  "rule_set_count": {
+    "message": "{count} 個網域"
+  },
+  "rule_set_count_filtered": {
+    "message": "{visible} / {total} 個網域"
+  },
+  "rule_set_empty": {
+    "message": "此規則集尚無網域。請於上方輸入網域並點選「新增網域」。"
+  },
+  "rule_set_empty_filtered": {
+    "message": "沒有符合的網域。"
+  },
+  "rule_set_note_matching": {
+    "message": "一個網域只能屬於一個規則集。規則依具體程度比對，例如 <code>mail.google.com</code> 優先於 <code>*.google.com</code>；<code>domain.com</code> 會比對本身及子網域，<code>*.google.*</code> 可比對 <code>www.google.co.uk</code>。"
+  },
+  "rule_set_note_import_export": {
+    "message": "匯出會為此規則集建立 JSON 檔案。匯入規則集檔案會取代其網域、目標與啟用狀態；匯入字串陣列則會附加網域。"
+  },
+  "rule_set_import_export_hint": {
+    "message": "規則集檔案會依名稱合併並還原目標；陣列則會將網域加入目前的規則集。"
+  },
+  "rule_set_exported": {
+    "message": "已匯出「{name}」"
+  },
+  "rule_set_import_confirm_append": {
+    "message": "找到 {count} 個可匯入的網域，要附加到「{name}」嗎？"
+  },
+  "rule_set_import_confirm_replace": {
+    "message": "要將「{name}」中的 {total} 個網域取代為匯入的 {count} 個網域嗎？"
+  },
+  "rule_set_import_skipped_invalid": {
+    "message": "已略過 {count} 個無效項目。"
+  },
+  "rule_set_import_skipped_duplicate": {
+    "message": "已略過 {count} 個重複項目。"
+  },
+  "rule_set_import_target_update": {
+    "message": "規則集的目標也會一併更新。"
+  },
+  "rule_set_import_enabled_update": {
+    "message": "規則集的啟用狀態也會一併更新。"
+  },
+  "rule_set_import_confirm_suffix": {
+    "message": "要繼續嗎？"
+  },
+  "rule_set_imported_append": {
+    "message": "已將 {count} 個網域匯入「{name}」"
+  },
+  "rule_set_imported_replace": {
+    "message": "已將「{name}」取代為 {count} 個網域"
+  },
+  "rule_set_import_too_large": {
+    "message": "檔案過大，大小上限為 2 MB。"
+  },
+  "rule_set_import_bad_json": {
+    "message": "無法解析 JSON，請檢查檔案內容。"
+  },
+  "rule_set_import_no_domains_array": {
+    "message": "檔案格式無效：缺少 domains 陣列"
+  },
+  "rule_set_import_no_match": {
+    "message": "檔案中找不到同名規則集"
+  },
+  "rule_set_import_none": {
+    "message": "沒有可匯入的網域（無效 {invalid} 個、重複 {duplicate} 個）"
+  },
+  "rule_set_import_empty_file": {
+    "message": "檔案中沒有網域"
+  },
+  "rule_set_domain_added": {
+    "message": "已新增網域 {domain}"
+  },
+  "rule_set_domain_updated": {
+    "message": "網域已更新"
+  },
+  "rule_set_domain_deleted": {
+    "message": "已刪除網域 {domain}"
+  },
+  "rule_set_target_updated": {
+    "message": "目標已更新"
+  },
+  "rule_set_domain_current": {
+    "message": "此網域已在目前的規則集中"
+  },
+  "rule_set_domain_other": {
+    "message": "此網域已在「{name}」中"
+  },
+  "rule_set_domain_conflict": {
+    "message": "此網域已存在於其他規則中"
+  },
+  "rule_set_doc_title": {
+    "message": "{name} · SupperProxy"
+  },
+  "popup_manage": {
+    "message": "管理"
+  },
+  "popup_open_options": {
+    "message": "管理設定"
+  },
+  "popup_section_title": {
+    "message": "代理設定檔"
+  },
+  "popup_count": {
+    "message": "{count}"
+  },
+  "popup_empty": {
+    "message": "尚無代理設定檔"
+  },
+  "popup_empty_action": {
+    "message": "新增設定檔"
+  },
+  "popup_brand_manual": {
+    "message": "代理模式 · {name}"
+  },
+  "popup_brand_rules": {
+    "message": "規則模式 · {count} 個規則集"
+  },
+  "popup_brand_rules_none": {
+    "message": "規則模式 · 沒有啟用的規則集"
+  },
+  "popup_auth": {
+    "message": "已設定驗證"
+  },
+  "popup_tls": {
+    "message": "TLS {version}"
+  },
+  "popup_default_badge": {
+    "message": "預設"
+  },
+  "popup_default_badge_title": {
+    "message": "無規則命中時使用"
+  },
+  "popup_foot_manual": {
+    "message": "使用中 · {name}"
+  },
+  "popup_foot_system": {
+    "message": "使用中 · 跟隨系統設定"
+  },
+  "popup_foot_direct": {
+    "message": "使用中 · 直連"
+  },
+  "popup_foot_rules": {
+    "message": "使用中 · 規則模式（{count} 個規則集）"
+  },
+  "popup_foot_rules_none": {
+    "message": "使用中 · 規則模式"
+  },
+  "popup_failed": {
+    "message": "套用代理設定失敗"
+  },
+  "popup_warning_other": {
+    "message": "代理設定由其他擴充功能控制，切換可能不會生效。"
+  },
+  "popup_warning_locked": {
+    "message": "代理設定已被政策鎖定，此外掛無法變更。"
+  },
+  "popup_no_profiles": {
+    "message": "請先建立代理設定檔"
+  },
+  "popup_rules_no_sets": {
+    "message": "已切換至規則模式（沒有啟用的規則集）"
+  },
+  "popup_default_set": {
+    "message": "已將「{name}」設為未命中規則的目標"
+  },
+  "popup_switched": {
+    "message": "已切換至「{name}」"
+  },
+  "backup_title": {
+    "message": "備份與還原"
+  },
+  "backup_desc": {
+    "message": "匯出或匯入所有設定：代理設定檔、運作模式、規則集與未命中規則的目標。"
+  },
+  "backup_import_all": {
+    "message": "匯入所有設定"
+  },
+  "backup_export_all": {
+    "message": "匯出所有設定"
+  },
+  "backup_warning": {
+    "message": "完整備份會以明文包含代理使用者名稱與密碼，請僅在信任的裝置上存放與傳輸。"
+  },
+  "backup_export_confirm": {
+    "message": "匯出內容將以明文包含代理使用者名稱與密碼，請妥善保管。\n\n要匯出所有設定嗎？"
+  },
+  "backup_exported": {
+    "message": "已匯出所有設定"
+  },
+  "backup_import_confirm": {
+    "message": "匯入將覆寫目前所有設定，包括代理設定檔、運作模式、規則集與未命中規則的目標。\n\n要繼續嗎？"
+  },
+  "backup_imported": {
+    "message": "已匯入所有設定"
+  },
+  "backup_error_too_large": {
+    "message": "檔案過大，大小上限為 5 MB。"
+  },
+  "backup_error_bad_json": {
+    "message": "無法解析 JSON，請檢查檔案內容。"
+  },
+  "backup_error_format": {
+    "message": "備份檔案無效，請選擇由「匯出所有設定」建立的檔案。"
+  },
+  "status_reading": {
+    "message": "載入中…"
+  },
+  "status_section_title": {
+    "message": "執行狀態"
+  },
+  "status_section_desc": {
+    "message": "目前的代理控制狀態與最近一次套用結果。"
+  },
+  "status_current_mode": {
+    "message": "目前模式"
+  },
+  "status_control": {
+    "message": "控制狀態"
+  },
+  "status_last_apply": {
+    "message": "最近結果"
+  },
+  "status_time": {
+    "message": "時間"
+  },
+  "status_controlled_by_this": {
+    "message": "由此外掛控制"
+  },
+  "status_controllable": {
+    "message": "未受控制"
+  },
+  "status_controlled_by_other": {
+    "message": "由其他擴充功能控制"
+  },
+  "status_not_controllable": {
+    "message": "已被政策鎖定"
+  },
+  "status_warning_other": {
+    "message": "代理設定由其他擴充功能控制，切換可能不會生效。"
+  },
+  "status_warning_locked": {
+    "message": "代理設定已被政策鎖定，此外掛無法變更。"
+  },
+  "status_apply_failed": {
+    "message": "套用代理設定失敗"
+  },
+  "status_mode_manual": {
+    "message": "代理模式 · {name}"
+  },
+  "status_mode_rules": {
+    "message": "規則模式 · {count} 個規則集"
+  },
+  "status_mode_rules_none": {
+    "message": "規則模式"
+  },
+  "state_direct": {
+    "message": "直連 · 所有流量皆不經過代理"
+  },
+  "state_system": {
+    "message": "系統代理 · 跟隨作業系統設定"
+  },
+  "state_manual": {
+    "message": "代理模式 · {name}（{protocol} {endpoint}）"
+  },
+  "state_manual_no_profile": {
+    "message": "代理模式 · 未選擇設定檔"
+  },
+  "state_rules": {
+    "message": "規則模式 · {count} 個規則集（未命中：{fallback}）"
+  },
+  "state_rules_none": {
+    "message": "規則模式 · 沒有啟用的規則集（{fallback}）"
+  },
+  "state_target_deleted": {
+    "message": "直連（綁定的設定檔已刪除）"
+  },
+  "state_target_direct": {
+    "message": "直連"
+  },
+  "bg_no_profile": {
+    "message": "沒有可用的代理設定檔"
+  },
+  "bg_missing_host": {
+    "message": "目前設定檔缺少代理伺服器位址"
+  },
+  "bg_invalid_port": {
+    "message": "目前設定檔的連接埠無效"
+  },
+  "bg_invalid_endpoint": {
+    "message": "目前設定檔缺少有效的位址或連接埠"
+  },
+  "bg_rules_fallback_deleted": {
+    "message": "未命中規則的目標所綁定的設定檔已刪除，請選擇其他目標。"
+  },
+  "bg_rules_fallback_invalid": {
+    "message": "未命中規則的目標所綁定的設定檔沒有有效的位址或連接埠"
+  },
+  "bg_controlled_by_other": {
+    "message": "代理設定由其他擴充功能控制，請先停用其他代理擴充功能。"
+  },
+  "bg_not_controllable": {
+    "message": "代理設定已被系統政策鎖定，無法變更"
+  },
+  "bg_proxy_error_generic": {
+    "message": "代理連線錯誤：{error}"
+  },
+  "bg_proxy_error_cert": {
+    "message": "上游 HTTPS 代理的憑證不受信任（ERR_PROXY_CERTIFICATE_INVALID）。請改用 HTTP，或在系統中信任該代理憑證。擴充功能無法停用代理憑證驗證。"
+  },
+  "bg_proxy_error_connection": {
+    "message": "無法連線至代理伺服器（ERR_PROXY_CONNECTION_FAILED），請檢查位址、連接埠與通訊協定。"
+  },
+  "bg_proxy_error_tunnel": {
+    "message": "無法建立代理通道（ERR_TUNNEL_CONNECTION_FAILED），請確認代理允許 CONNECT 且憑證資料正確。"
+  },
+  "bg_proxy_error_auth": {
+    "message": "代理需要驗證，請檢查使用者名稱與密碼。"
+  },
+  "bg_apply_failed_badge": {
+    "message": "SupperProxy · 套用代理設定失敗"
+  },
+  "proxy_number": {
+    "message": "代理 {number}"
+  },
+  "imported_profile_name": {
+    "message": "匯入設定檔 {number}"
+  },
+  "imported_set_name": {
+    "message": "匯入規則集 {number}"
+  },
+  "rules_import_found": {
+    "message": "找到 {total} 個規則集（新增 {added}，更新 {updated}）。"
+  },
+  "rules_import_domains": {
+    "message": "可匯入 {count} 個網域。"
+  },
+  "rules_import_skipped_invalid": {
+    "message": "略過 {count} 個格式無效的網域。"
+  },
+  "rules_import_skipped_duplicate": {
+    "message": "略過 {count} 個檔案內重複的網域。"
+  },
+  "rules_import_skipped_other": {
+    "message": "略過 {count} 個與其他規則集重複的網域。"
+  },
+  "popup_not_controlled": {
+    "message": "代理未完全接管"
+  },
+  "popup_load_failed": {
+    "message": "讀取失敗"
+  },
+  "rule_set_generic_title": {
+    "message": "規則集"
+  },
+  "rule_set_page_sub": {
+    "message": "管理此規則集的網域與目標"
+  },
+  "rule_set_default_name": {
+    "message": "規則集 {number}"
+  },
+  "rule_set_migrated_name": {
+    "message": "{name} 規則"
+  },
+  "profile_endpoint_unknown": {
+    "message": "未填寫位址"
+  },
+  "bg_pac_default_invalid": {
+    "message": "規則未命中目標綁定的設定檔無效"
+  },
+  "popup_mode_system": {
+    "message": "系統"
+  }
+}

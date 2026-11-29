@@ -7,6 +7,12 @@ import {
   validateRulePattern,
   profileEndpoint,
 } from './lib/store.js';
+import {
+  initI18n,
+  applyTranslations,
+  t,
+  LANGUAGE_KEY,
+} from './lib/i18n.js';
 
 const ruleSetName = document.getElementById('ruleSetName');
 const ruleSetSub = document.getElementById('ruleSetSub');
@@ -54,7 +60,7 @@ function targetValue(target) {
 }
 
 function manualTargetLabel(profile, index) {
-  return `代理 ${index + 1} · ${profile.name || profileEndpoint(profile) || '未命名配置'}`;
+  return `${t('proxy_number', { number: index + 1 })} · ${profile.name || profileEndpoint(profile) || t('common_unknown')}`;
 }
 
 function showError(message) {
@@ -73,18 +79,23 @@ function render() {
   if (!set) {
     ruleSetCard.hidden = true;
     notFoundCard.hidden = false;
-    ruleSetName.textContent = '规则集合不存在';
-    ruleSetSub.textContent = '该集合可能已被删除';
-    document.title = '规则集合不存在 · SupperProxy';
+    ruleSetName.textContent = t('rule_set_not_found_title');
+    ruleSetSub.textContent = t('rule_set_not_found_desc');
+    document.title = `${t('rule_set_not_found_title')} · SupperProxy`;
     return;
   }
 
   notFoundCard.hidden = true;
   ruleSetCard.hidden = false;
   ruleSetName.textContent = set.name;
-  ruleSetSub.textContent = `${set.domains.length} 个域名 · ${set.enabled ? '已启用' : '已停用'}`;
+  ruleSetSub.textContent = t('rule_set_sub', {
+    count: set.domains.length,
+    state: set.enabled
+      ? t('rule_set_state_enabled')
+      : t('rule_set_state_disabled'),
+  });
   disabledNote.hidden = set.enabled;
-  document.title = `${set.name} · SupperProxy`;
+  document.title = t('rule_set_doc_title', { name: set.name });
 
   renderTarget(set);
   renderDomains(set);
@@ -102,8 +113,8 @@ function renderTarget(set) {
     setTarget.appendChild(option);
   };
 
-  addOption('direct', '直连');
-  addOption('system', '系统代理（PAC 不支持按域名切换）', true);
+  addOption('direct', t('common_direct'));
+  addOption('system', t('common_system_unsupported'), true);
 
   const currentProfile =
     set.target.mode === 'manual'
@@ -113,7 +124,7 @@ function renderTarget(set) {
   if (set.target.mode === 'manual' && !currentProfile) {
     addOption(
       `manual:${set.target.profileId}`,
-      '⚠ 原绑定的配置已删除，请重新选择'
+      t('rules_target_missing')
     );
   }
 
@@ -124,13 +135,14 @@ function renderTarget(set) {
   setTarget.value = targetValue(set.target);
 
   if (set.target.mode === 'manual' && !currentProfile) {
-    setTargetHint.textContent =
-      '绑定的代理配置已不存在，该集合暂不生效，请重新选择。';
+    setTargetHint.textContent = t('rule_set_target_missing_hint');
     setTargetHint.classList.add('warn');
   } else if (currentProfile) {
-    setTargetHint.textContent = `命中后使用「${currentProfile.name || '未命名配置'}」，该配置的 No Proxy 仍然生效。`;
+    setTargetHint.textContent = t('rule_set_target_using_hint', {
+      name: currentProfile.name || t('common_unknown'),
+    });
   } else {
-    setTargetHint.textContent = '命中后直接连接，不使用代理。';
+    setTargetHint.textContent = t('rule_set_target_direct_hint');
   }
 }
 
@@ -150,8 +162,8 @@ function createDomainRow(set, domain) {
   const edit = document.createElement('button');
   edit.type = 'button';
   edit.className = 'icon-btn rule-edit';
-  edit.title = '编辑域名';
-  edit.setAttribute('aria-label', `编辑域名 ${domain}`);
+  edit.title = t('common_edit');
+  edit.setAttribute('aria-label', `${t('common_edit')} ${domain}`);
   edit.innerHTML =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>';
   edit.addEventListener('click', () => beginDomainEdit(row, set, domain));
@@ -159,8 +171,8 @@ function createDomainRow(set, domain) {
   const remove = document.createElement('button');
   remove.type = 'button';
   remove.className = 'icon-btn rule-delete';
-  remove.title = '删除域名';
-  remove.setAttribute('aria-label', `删除域名 ${domain}`);
+  remove.title = t('common_delete');
+  remove.setAttribute('aria-label', `${t('common_delete')} ${domain}`);
   remove.innerHTML =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>';
   remove.addEventListener('click', () => deleteDomain(set.id, domain));
@@ -181,7 +193,7 @@ function beginDomainEdit(row, set, domain) {
   input.value = domain;
   input.maxLength = 253;
   input.spellcheck = false;
-  input.setAttribute('aria-label', `修改域名 ${domain}`);
+  input.setAttribute('aria-label', `${t('common_edit')} ${domain}`);
 
   const actions = document.createElement('div');
   actions.className = 'rule-actions';
@@ -189,12 +201,12 @@ function beginDomainEdit(row, set, domain) {
   const save = document.createElement('button');
   save.type = 'button';
   save.className = 'btn small primary';
-  save.textContent = '保存';
+  save.textContent = t('common_save');
 
   const cancel = document.createElement('button');
   cancel.type = 'button';
   cancel.className = 'btn small ghost';
-  cancel.textContent = '取消';
+  cancel.textContent = t('common_cancel');
 
   const commit = () => saveDomainEdit(set.id, domain, input.value, input);
   const abort = () => {
@@ -240,8 +252,11 @@ function renderDomains(set) {
   );
 
   domainCount.textContent = filter
-    ? `${visible.length} / ${set.domains.length} 个域名`
-    : `${set.domains.length} 个域名`;
+    ? t('rule_set_count_filtered', {
+        visible: visible.length,
+        total: set.domains.length,
+      })
+    : t('rule_set_count', { count: set.domains.length });
 
   if (visible.length) {
     emptyDomains.hidden = true;
@@ -249,8 +264,8 @@ function renderDomains(set) {
     emptyDomains.hidden = false;
     emptyDomainsText.textContent =
       filter && set.domains.length
-        ? '没有匹配的域名。'
-        : '这个集合还没有域名。在上方输入域名后点击「添加域名」。';
+        ? t('rule_set_empty_filtered')
+        : t('rule_set_empty');
   }
 }
 
@@ -277,8 +292,8 @@ async function addDomain() {
   if (owner) {
     showError(
       owner.id === set.id
-        ? '该域名已在当前集合中'
-        : `该域名已在「${owner.name}」中`
+        ? t('rule_set_domain_current')
+        : t('rule_set_domain_other', { name: owner.name })
     );
     domainInput.focus();
     return;
@@ -294,7 +309,7 @@ async function addDomain() {
   showError('');
   render();
   domainInput.focus();
-  showToast(`已添加域名 ${pattern}`);
+  showToast(t('rule_set_domain_added', { domain: pattern }));
 }
 
 async function saveDomainEdit(setId, oldDomain, value, input) {
@@ -318,7 +333,7 @@ async function saveDomainEdit(setId, oldDomain, value, input) {
   );
   if (conflict) {
     input.classList.add('invalid');
-    domainError.textContent = '该域名已在其他规则中';
+    domainError.textContent = t('rule_set_domain_conflict');
     input.focus();
     return;
   }
@@ -342,7 +357,7 @@ async function saveDomainEdit(setId, oldDomain, value, input) {
   state = await setState({ ...state, ruleSets });
   showError('');
   render();
-  showToast('域名已更新');
+  showToast(t('rule_set_domain_updated'));
 }
 
 async function deleteDomain(setId, domain) {
@@ -354,7 +369,7 @@ async function deleteDomain(setId, domain) {
   );
   state = await setState({ ...state, ruleSets });
   render();
-  showToast(`已删除域名 ${domain}`);
+  showToast(t('rule_set_domain_deleted', { domain }));
 }
 
 async function changeTarget(value) {
@@ -376,7 +391,7 @@ async function changeTarget(value) {
   );
   state = await setState({ ...state, ruleSets });
   render();
-  showToast('已更新绑定去向');
+  showToast(t('rule_set_target_updated'));
 }
 
 /* ------------------------------------------------------------------ */
@@ -439,7 +454,7 @@ function exportCurrentSet() {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 
-  showToast(`已导出「${set.name}」`);
+  showToast(t('rule_set_exported', { name: set.name }));
 }
 
 function resolveImportedTarget(rawTarget) {
@@ -475,7 +490,7 @@ async function importDomainsFromFile(file) {
   if (!state || !set || !file) return;
 
   if (file.size > 2 * 1024 * 1024) {
-    showToast('文件过大，最大支持 2 MB', true);
+    showToast(t('rule_set_import_too_large'), true);
     return;
   }
 
@@ -483,7 +498,7 @@ async function importDomainsFromFile(file) {
   try {
     data = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
   } catch {
-    showToast('JSON 解析失败，请检查文件内容', true);
+    showToast(t('rule_set_import_bad_json'), true);
     return;
   }
 
@@ -504,7 +519,7 @@ async function importDomainsFromFile(file) {
             item.name.toLowerCase() === set.name.toLowerCase()
         ) || (data.ruleSets.length === 1 ? data.ruleSets[0] : null);
       if (!byName) {
-        showToast('文件中没有找到同名集合', true);
+        showToast(t('rule_set_import_no_match'), true);
         return;
       }
       rawDomains = byName.domains;
@@ -518,7 +533,7 @@ async function importDomainsFromFile(file) {
   }
 
   if (!Array.isArray(rawDomains)) {
-    showToast('文件格式不正确：缺少 domains 数组', true);
+    showToast(t('rule_set_import_no_domains_array'), true);
     return;
   }
 
@@ -558,8 +573,8 @@ async function importDomainsFromFile(file) {
   if (!patterns.length) {
     showToast(
       duplicate || invalid
-        ? `没有可导入的域名（无效 ${invalid}，重复 ${duplicate}）`
-        : '文件中没有域名',
+        ? t('rule_set_import_none', { invalid, duplicate })
+        : t('rule_set_import_empty_file'),
       true
     );
     return;
@@ -570,16 +585,27 @@ async function importDomainsFromFile(file) {
     target && targetValue(target) !== targetValue(set.target);
   const parts = [
     append
-      ? `找到 ${patterns.length} 个可导入域名，将追加到「${set.name}」。`
-      : `将用 ${patterns.length} 个域名替换「${set.name}」当前的 ${set.domains.length} 个域名。`,
+      ? t('rule_set_import_confirm_append', {
+          count: patterns.length,
+          name: set.name,
+        })
+      : t('rule_set_import_confirm_replace', {
+          count: patterns.length,
+          total: set.domains.length,
+          name: set.name,
+        }),
   ];
-  if (invalid) parts.push(`跳过 ${invalid} 个格式无效项。`);
-  if (duplicate) parts.push(`跳过 ${duplicate} 个重复项。`);
+  if (invalid) {
+    parts.push(t('rule_set_import_skipped_invalid', { count: invalid }));
+  }
+  if (duplicate) {
+    parts.push(t('rule_set_import_skipped_duplicate', { count: duplicate }));
+  }
   const enabledChanged =
     typeof rawEnabled === 'boolean' && rawEnabled !== set.enabled;
-  if (targetChanged) parts.push('同时会更新该集合的绑定去向。');
-  if (enabledChanged) parts.push('同时会更新该集合的启用状态。');
-  parts.push('确定继续吗？');
+  if (targetChanged) parts.push(t('rule_set_import_target_update'));
+  if (enabledChanged) parts.push(t('rule_set_import_enabled_update'));
+  parts.push(t('rule_set_import_confirm_suffix'));
 
   if (!window.confirm(parts.join('\n'))) return;
 
@@ -597,8 +623,14 @@ async function importDomainsFromFile(file) {
   render();
   showToast(
     append
-      ? `已向「${set.name}」导入 ${patterns.length} 个域名`
-      : `已替换「${set.name}」的 ${patterns.length} 个域名`
+      ? t('rule_set_imported_append', {
+          count: patterns.length,
+          name: set.name,
+        })
+      : t('rule_set_imported_replace', {
+          count: patterns.length,
+          name: set.name,
+        })
   );
 }
 
@@ -632,7 +664,12 @@ importFile.addEventListener('change', (event) => {
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !changes[STORAGE_KEY]) return;
+  if (area !== 'local') return;
+  if (changes[LANGUAGE_KEY]) {
+    location.reload();
+    return;
+  }
+  if (!changes[STORAGE_KEY]) return;
   getState().then((next) => {
     state = next;
     render();
@@ -641,6 +678,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 async function init() {
   currentSetId = new URLSearchParams(location.search).get('id');
+  await initI18n();
+  applyTranslations();
   state = await getState();
   const version = chrome.runtime.getManifest().version;
   document.getElementById('appVersion').textContent = `SupperProxy v${version}`;

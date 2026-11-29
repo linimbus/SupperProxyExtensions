@@ -1,0 +1,986 @@
+{
+  "ext_name": {
+    "message": "SupperProxy"
+  },
+  "ext_desc": {
+    "message": "在 Chrome / Edge 中切换直连、系统代理、代理和规则模式。支持多个代理配置、HTTP / HTTPS / SOCKS5、代理认证和域名规则集。"
+  },
+  "app_tagline": {
+    "message": "代理配置 · Chrome / Edge"
+  },
+  "page_options_title": {
+    "message": "SupperProxy · 代理配置"
+  },
+  "page_rule_set_title": {
+    "message": "规则集 · SupperProxy"
+  },
+  "page_popup_title": {
+    "message": "SupperProxy"
+  },
+  "footer_local_only": {
+    "message": "代理设置仅存储在此浏览器中"
+  },
+  "footer_rule_set_page": {
+    "message": "规则集页面"
+  },
+  "common_cancel": {
+    "message": "取消"
+  },
+  "common_save": {
+    "message": "保存"
+  },
+  "common_delete": {
+    "message": "删除"
+  },
+  "common_edit": {
+    "message": "编辑"
+  },
+  "common_close": {
+    "message": "关闭"
+  },
+  "common_import": {
+    "message": "导入"
+  },
+  "common_export": {
+    "message": "导出"
+  },
+  "common_add": {
+    "message": "添加"
+  },
+  "common_back": {
+    "message": "返回设置"
+  },
+  "common_loading": {
+    "message": "加载中…"
+  },
+  "common_unknown": {
+    "message": "未知"
+  },
+  "common_optional": {
+    "message": "可选"
+  },
+  "common_direct": {
+    "message": "直连"
+  },
+  "common_system": {
+    "message": "系统代理"
+  },
+  "common_system_unsupported": {
+    "message": "系统代理（PAC 不支持）"
+  },
+  "common_yes": {
+    "message": "是"
+  },
+  "common_no": {
+    "message": "否"
+  },
+  "language_title": {
+    "message": "语言"
+  },
+  "language_desc": {
+    "message": "跟随浏览器语言，或为此扩展选择一种语言。"
+  },
+  "language_auto": {
+    "message": "跟随浏览器语言"
+  },
+  "language_en": {
+    "message": "English"
+  },
+  "language_de": {
+    "message": "Deutsch"
+  },
+  "language_fr": {
+    "message": "Français"
+  },
+  "language_ja": {
+    "message": "日本語"
+  },
+  "language_ko": {
+    "message": "한국어"
+  },
+  "language_zh_cn": {
+    "message": "简体中文"
+  },
+  "language_zh_tw": {
+    "message": "繁體中文"
+  },
+  "language_ru": {
+    "message": "Русский"
+  },
+  "language_saved": {
+    "message": "语言已更新"
+  },
+  "modes_title": {
+    "message": "工作模式"
+  },
+  "modes_desc": {
+    "message": "选择浏览器流量的路由方式。更改会立即生效。"
+  },
+  "mode_direct": {
+    "message": "直连"
+  },
+  "mode_direct_desc": {
+    "message": "所有流量绕过代理"
+  },
+  "mode_system": {
+    "message": "系统代理"
+  },
+  "mode_system_desc": {
+    "message": "使用操作系统的代理设置"
+  },
+  "mode_manual": {
+    "message": "代理模式"
+  },
+  "mode_manual_desc": {
+    "message": "使用选定的代理配置"
+  },
+  "mode_rules": {
+    "message": "规则模式"
+  },
+  "mode_rules_desc": {
+    "message": "按域名规则集路由流量"
+  },
+  "mode_note_direct": {
+    "message": "在直连模式下，浏览器不使用任何代理。"
+  },
+  "mode_note_system": {
+    "message": "在系统代理模式下，浏览器使用操作系统的代理设置。"
+  },
+  "mode_note_manual_missing": {
+    "message": "代理模式没有可用的配置。请先创建一个。"
+  },
+  "mode_note_manual_using": {
+    "message": "正在使用：{name}（{protocol} {endpoint}）"
+  },
+  "mode_note_rules_missing_target": {
+    "message": "未匹配规则目标所绑定的配置已不存在。请选择其他目标。"
+  },
+  "mode_note_rules_no_enabled": {
+    "message": "规则模式下没有启用任何规则集。所有流量使用 {fallback}。"
+  },
+  "mode_note_rules_using": {
+    "message": "规则模式：{count} 个规则集；未匹配的流量使用 {fallback}。"
+  },
+  "mode_switched": {
+    "message": "已切换到 {mode}"
+  },
+  "mode_rules_switched_no_sets": {
+    "message": "已切换到规则模式（没有启用的规则集）"
+  },
+  "profiles_title": {
+    "message": "代理配置"
+  },
+  "profiles_desc": {
+    "message": "保存多个上游代理。点击配置即可使用，或将其设为未匹配规则的目标。"
+  },
+  "profiles_import": {
+    "message": "导入"
+  },
+  "profiles_export": {
+    "message": "导出"
+  },
+  "profiles_new": {
+    "message": "+ 新建配置"
+  },
+  "profiles_empty": {
+    "message": "尚无代理配置"
+  },
+  "profiles_empty_action": {
+    "message": "创建第一个配置"
+  },
+  "profiles_note_cache": {
+    "message": "提示：Chrome 会缓存代理凭据。如果切换账户后仍在使用旧凭据，请重启浏览器。"
+  },
+  "profiles_note_import_export": {
+    "message": "导入 / 导出使用 JSON 文件。导出的文件包含明文代理用户名和密码。请妥善保管。"
+  },
+  "profile_new_title": {
+    "message": "新建配置"
+  },
+  "profile_edit_title": {
+    "message": "编辑配置"
+  },
+  "profile_dialog_desc": {
+    "message": "输入上游代理服务器详情"
+  },
+  "profile_name": {
+    "message": "配置名称"
+  },
+  "profile_name_placeholder": {
+    "message": "例如：办公代理"
+  },
+  "profile_protocol": {
+    "message": "上游协议"
+  },
+  "profile_protocol_http": {
+    "message": "HTTP"
+  },
+  "profile_protocol_https": {
+    "message": "HTTPS（到代理使用 TLS）"
+  },
+  "profile_protocol_socks5": {
+    "message": "SOCKS5"
+  },
+  "profile_protocol_hint": {
+    "message": "普通 HTTP 代理请选择 <code>HTTP</code>。仅当代理本身使用 TLS 时才选择 <code>HTTPS</code>。选择错误会导致 <code>ERR_PROXY_CERTIFICATE_INVALID</code> 或连接失败。"
+  },
+  "profile_host": {
+    "message": "服务器地址"
+  },
+  "profile_host_placeholder": {
+    "message": "proxy.example.com 或 10.0.0.1"
+  },
+  "profile_port": {
+    "message": "端口"
+  },
+  "profile_username": {
+    "message": "用户名"
+  },
+  "profile_password": {
+    "message": "密码"
+  },
+  "profile_username_placeholder": {
+    "message": "无需认证时留空"
+  },
+  "profile_password_placeholder": {
+    "message": "无需认证时留空"
+  },
+  "profile_show": {
+    "message": "显示"
+  },
+  "profile_hide": {
+    "message": "隐藏"
+  },
+  "profile_bypass": {
+    "message": "No Proxy 地址"
+  },
+  "profile_bypass_hint": {
+    "message": "每行一个，或用逗号 / 分号分隔。支持 <code>&lt;local&gt;</code>、<code>*.example.com</code> 之类的通配符，以及 <code>192.168.0.0/16</code> 之类的 CIDR。"
+  },
+  "profile_tls_legend": {
+    "message": "上游 TLS（需要本地代理助手）"
+  },
+  "profile_tls_min": {
+    "message": "最低 TLS 版本"
+  },
+  "profile_tls_default": {
+    "message": "浏览器默认"
+  },
+  "profile_tls_hint": {
+    "message": "随配置一起保存。仅在配合本地代理助手时生效；扩展本身不会改变浏览器行为。"
+  },
+  "profile_tls_warn": {
+    "message": "Chrome / Edge 始终校验上游 HTTPS 代理证书。自签名证书会导致 <code>ERR_PROXY_CERTIFICATE_INVALID</code>；请改用 HTTP，或在系统证书库中信任该证书。"
+  },
+  "profile_save": {
+    "message": "保存配置"
+  },
+  "profile_badge_auth": {
+    "message": "认证"
+  },
+  "profile_badge_tls": {
+    "message": "TLS {version}"
+  },
+  "profile_badge_default": {
+    "message": "默认"
+  },
+  "profile_badge_default_title": {
+    "message": "无规则匹配时使用"
+  },
+  "profile_meta_bypass": {
+    "message": "{count} 条绕过规则"
+  },
+  "profile_meta_no_bypass": {
+    "message": "无绕过规则"
+  },
+  "profile_meta_auth": {
+    "message": "代理认证"
+  },
+  "profile_meta_no_auth": {
+    "message": "无认证"
+  },
+  "profile_created": {
+    "message": "配置已创建"
+  },
+  "profile_updated": {
+    "message": "配置已更新"
+  },
+  "profile_enabled_toast": {
+    "message": "已启用“{name}”"
+  },
+  "profile_default_toast": {
+    "message": "已将“{name}”设为未匹配规则的目标"
+  },
+  "profile_confirm_delete": {
+    "message": "删除配置“{name}”？此操作无法撤销。"
+  },
+  "profile_confirm_delete_with_notes": {
+    "message": "删除配置“{name}”？\n\n{notes}"
+  },
+  "profile_delete_note_sets": {
+    "message": "{count} 个规则集正在使用此配置，将被改为直连。"
+  },
+  "profile_delete_note_fallback": {
+    "message": "未匹配规则的目标正在使用此配置，将被自动更改。"
+  },
+  "profile_deleted": {
+    "message": "已删除“{name}”"
+  },
+  "profile_deleted_with_extras": {
+    "message": "已删除“{name}” — {extras}"
+  },
+  "profile_delete_extra_sets": {
+    "message": "{count} 个规则集已改为直连"
+  },
+  "profile_delete_extra_fallback": {
+    "message": "未匹配规则的目标已更新"
+  },
+  "profile_export_confirm_credentials": {
+    "message": "导出内容将包含明文代理用户名和密码。请妥善保管。\n\n继续？"
+  },
+  "profile_export_empty": {
+    "message": "没有可导出的配置"
+  },
+  "profile_exported": {
+    "message": "已导出 {count} 个配置"
+  },
+  "profile_import_too_large": {
+    "message": "文件过大。最大为 2 MB。"
+  },
+  "profile_import_bad_json": {
+    "message": "无法解析 JSON。请检查文件内容。"
+  },
+  "profile_import_bad_format": {
+    "message": "文件格式无效：缺少 profiles 数组"
+  },
+  "profile_import_too_many": {
+    "message": "一次最多只能导入 {count} 个配置"
+  },
+  "profile_import_none": {
+    "message": "未能导入任何配置（跳过 {count} 个）"
+  },
+  "profile_import_empty": {
+    "message": "文件中没有配置"
+  },
+  "profile_import_found": {
+    "message": "找到 {count} 个可导入的配置。"
+  },
+  "profile_import_skipped": {
+    "message": "已跳过 {count} 个无效或重复的项目。"
+  },
+  "profile_import_confirm": {
+    "message": "{summary}\n\n导入的配置将追加到现有列表。继续？"
+  },
+  "profile_imported": {
+    "message": "已导入 {count} 个配置"
+  },
+  "profile_name_required": {
+    "message": "请输入配置名称"
+  },
+  "profile_host_required": {
+    "message": "请输入代理服务器地址"
+  },
+  "profile_host_format": {
+    "message": "仅输入主机名或 IP；不要包含协议、端口或路径"
+  },
+  "profile_host_ascii": {
+    "message": "服务器地址仅支持 ASCII 主机名、IPv4 或 IPv6（IDN 域名请使用 Punycode）"
+  },
+  "profile_port_range": {
+    "message": "端口必须为 1 到 65535 之间的整数"
+  },
+  "profile_password_needs_username": {
+    "message": "设置密码时必须提供用户名"
+  },
+  "rules_title": {
+    "message": "域名规则"
+  },
+  "rules_desc": {
+    "message": "在规则模式下按规则集路由流量。每个规则集都可以独立启用、禁用和维护。"
+  },
+  "rules_import_sets": {
+    "message": "导入规则集"
+  },
+  "rules_export_sets": {
+    "message": "导出规则集"
+  },
+  "rules_new_set": {
+    "message": "+ 新建规则集"
+  },
+  "rules_empty": {
+    "message": "尚无规则集。"
+  },
+  "rules_empty_action": {
+    "message": "创建第一个规则集"
+  },
+  "rules_default_label": {
+    "message": "无规则匹配时"
+  },
+  "rules_default_hint_direct": {
+    "message": "未匹配任何规则集的域名将直接连接。"
+  },
+  "rules_default_hint_using": {
+    "message": "未匹配任何规则集的域名将使用“{name}”。"
+  },
+  "rules_default_hint_missing": {
+    "message": "未匹配规则目标所用的配置已不存在。请选择其他目标。"
+  },
+  "rules_default_updated": {
+    "message": "未匹配规则的目标已更新"
+  },
+  "rules_domains_count": {
+    "message": "{count} 个域名"
+  },
+  "rules_target_missing": {
+    "message": "⚠ 配置已删除"
+  },
+  "rules_enabled": {
+    "message": "已启用"
+  },
+  "rules_disabled": {
+    "message": "已禁用"
+  },
+  "rules_meta_enabled": {
+    "message": "参与规则模式"
+  },
+  "rules_meta_disabled": {
+    "message": "当前未参与规则模式"
+  },
+  "rules_toggle": {
+    "message": "启用"
+  },
+  "rules_manage": {
+    "message": "管理域名"
+  },
+  "rules_rename": {
+    "message": "重命名"
+  },
+  "rules_toggle_on": {
+    "message": "规则集已启用"
+  },
+  "rules_toggle_off": {
+    "message": "规则集已禁用"
+  },
+  "rules_confirm_delete": {
+    "message": "删除规则集“{name}”及其 {count} 个域名？此操作无法撤销。"
+  },
+  "rules_deleted": {
+    "message": "已删除规则集“{name}”"
+  },
+  "rules_dialog_new": {
+    "message": "新建规则集"
+  },
+  "rules_dialog_rename": {
+    "message": "重命名规则集"
+  },
+  "rules_dialog_desc": {
+    "message": "规则集名称用于标识这组域名"
+  },
+  "rules_name": {
+    "message": "规则集名称"
+  },
+  "rules_name_placeholder": {
+    "message": "例如：Google 服务"
+  },
+  "rules_name_hint": {
+    "message": "创建规则集后，在其专属页面选择目标并添加域名。"
+  },
+  "rules_created": {
+    "message": "规则集已创建"
+  },
+  "rules_renamed": {
+    "message": "规则集已重命名"
+  },
+  "rules_name_required": {
+    "message": "请输入规则集名称"
+  },
+  "rules_name_too_long": {
+    "message": "名称最多 40 个字符"
+  },
+  "rules_name_duplicate": {
+    "message": "已存在同名规则集"
+  },
+  "rules_note_manage": {
+    "message": "点击“管理域名”可打开该规则集的专属页面，用于添加、编辑、搜索或导入 / 导出域名。“导入规则集 / 导出规则集”会一次性备份所有规则集。"
+  },
+  "rules_note_matching": {
+    "message": "规则按具体程度匹配，例如 <code>mail.google.com</code> 优先于 <code>*.google.com</code>；<code>domain.com</code> 匹配自身及子域名，<code>*.google.*</code> 匹配 <code>www.google.co.uk</code>。未匹配的域名使用上方选择的目标。"
+  },
+  "rules_note_system": {
+    "message": "Chrome / Edge 的 PAC 无法按域名切换到系统代理，因此规则集和未匹配目标只能使用直连或某个代理配置。如需使用系统代理，请将工作模式切换为系统代理。"
+  },
+  "rules_export_empty": {
+    "message": "没有可导出的规则集"
+  },
+  "rules_exported": {
+    "message": "已导出 {count} 个规则集"
+  },
+  "rules_import_bad_format": {
+    "message": "文件格式无效：缺少 ruleSets 数组"
+  },
+  "rules_import_domains_array": {
+    "message": "请在规则集的专属页面导入域名数组"
+  },
+  "rules_import_too_many": {
+    "message": "一次最多只能导入 {count} 个规则集"
+  },
+  "rules_import_none": {
+    "message": "文件中没有可导入的规则集"
+  },
+  "rules_import_too_many_domains": {
+    "message": "一次最多只能导入 {count} 个域名"
+  },
+  "rules_import_confirm": {
+    "message": "{summary}\n\n同名规则集的域名、目标和启用状态将被替换。继续？"
+  },
+  "rules_imported": {
+    "message": "已导入 {count} 个规则集"
+  },
+  "rules_target_fallback": {
+    "message": "未找到配置“{wanted}”；已绑定到“{profile}”"
+  },
+  "rules_target_no_profile": {
+    "message": "没有可用的代理配置；已改为直连"
+  },
+  "rules_target_system_unsupported": {
+    "message": "PAC 无法按域名切换到系统代理；已改为直连"
+  },
+  "rule_empty": {
+    "message": "请输入域名，例如 *.google.com"
+  },
+  "rule_too_long": {
+    "message": "域名过长（最多 253 个字符）"
+  },
+  "rule_wildcard_all": {
+    "message": "单独的 * 会匹配所有域名。请使用更具体的规则。"
+  },
+  "rule_leading_wildcard": {
+    "message": "开头的通配符必须写成 *.example.com"
+  },
+  "rule_chars": {
+    "message": "仅允许字母、数字、点、连字符、下划线和 *"
+  },
+  "rule_dots": {
+    "message": "域名无效：请检查点的位置"
+  },
+  "rule_labels": {
+    "message": "域名无效：请删除空标签"
+  },
+  "rule_set_not_found_title": {
+    "message": "未找到规则集"
+  },
+  "rule_set_not_found_desc": {
+    "message": "此规则集可能已被删除。请返回设置检查。"
+  },
+  "rule_set_sub": {
+    "message": "{count} 个域名 · {state}"
+  },
+  "rule_set_state_enabled": {
+    "message": "已启用"
+  },
+  "rule_set_state_disabled": {
+    "message": "已禁用"
+  },
+  "rule_set_domains_title": {
+    "message": "域名"
+  },
+  "rule_set_domains_desc": {
+    "message": "添加、编辑或搜索此规则集中的域名。更改会立即保存。"
+  },
+  "rule_set_target_label": {
+    "message": "目标"
+  },
+  "rule_set_target_direct_hint": {
+    "message": "匹配的域名将直接连接，不使用代理。"
+  },
+  "rule_set_target_using_hint": {
+    "message": "匹配的域名使用“{name}”；该配置的 No Proxy 列表仍然适用。"
+  },
+  "rule_set_target_missing_hint": {
+    "message": "绑定的代理配置已不存在。在选择其他目标之前，此规则集不会生效。"
+  },
+  "rule_set_disabled_note": {
+    "message": "此规则集已禁用。域名和设置会正常保存，但不参与规则模式。"
+  },
+  "rule_set_add_placeholder": {
+    "message": "*.google.com"
+  },
+  "rule_set_add_button": {
+    "message": "添加域名"
+  },
+  "rule_set_filter_placeholder": {
+    "message": "搜索域名…"
+  },
+  "rule_set_count": {
+    "message": "{count} 个域名"
+  },
+  "rule_set_count_filtered": {
+    "message": "{visible} / {total} 个域名"
+  },
+  "rule_set_empty": {
+    "message": "此规则集尚无域名。请在上方输入域名并点击“添加域名”。"
+  },
+  "rule_set_empty_filtered": {
+    "message": "没有匹配的域名。"
+  },
+  "rule_set_note_matching": {
+    "message": "一个域名只能属于一个规则集。规则按具体程度匹配，例如 <code>mail.google.com</code> 优先于 <code>*.google.com</code>；<code>domain.com</code> 匹配自身及子域名，<code>*.google.*</code> 匹配 <code>www.google.co.uk</code>。"
+  },
+  "rule_set_note_import_export": {
+    "message": "导出会为此规则集创建一个 JSON 文件。导入规则集文件会替换其域名、目标和启用状态；导入字符串数组则会追加域名。"
+  },
+  "rule_set_import_export_hint": {
+    "message": "规则集文件按名称合并并恢复目标；数组会向当前规则集添加域名。"
+  },
+  "rule_set_exported": {
+    "message": "已导出“{name}”"
+  },
+  "rule_set_import_confirm_append": {
+    "message": "找到 {count} 个可导入的域名。要将它们追加到“{name}”吗？"
+  },
+  "rule_set_import_confirm_replace": {
+    "message": "要用 {count} 个导入的域名替换“{name}”中的 {total} 个域名吗？"
+  },
+  "rule_set_import_skipped_invalid": {
+    "message": "已跳过 {count} 个无效项目。"
+  },
+  "rule_set_import_skipped_duplicate": {
+    "message": "已跳过 {count} 个重复项目。"
+  },
+  "rule_set_import_target_update": {
+    "message": "规则集的目标也将被更新。"
+  },
+  "rule_set_import_enabled_update": {
+    "message": "规则集的启用状态也将被更新。"
+  },
+  "rule_set_import_confirm_suffix": {
+    "message": "继续？"
+  },
+  "rule_set_imported_append": {
+    "message": "已向“{name}”导入 {count} 个域名"
+  },
+  "rule_set_imported_replace": {
+    "message": "已将“{name}”替换为 {count} 个域名"
+  },
+  "rule_set_import_too_large": {
+    "message": "文件过大。最大为 2 MB。"
+  },
+  "rule_set_import_bad_json": {
+    "message": "无法解析 JSON。请检查文件内容。"
+  },
+  "rule_set_import_no_domains_array": {
+    "message": "文件格式无效：缺少 domains 数组"
+  },
+  "rule_set_import_no_match": {
+    "message": "文件中未找到同名规则集"
+  },
+  "rule_set_import_none": {
+    "message": "没有可导入的域名（无效 {invalid}，重复 {duplicate}）"
+  },
+  "rule_set_import_empty_file": {
+    "message": "文件中没有域名"
+  },
+  "rule_set_domain_added": {
+    "message": "已添加域名 {domain}"
+  },
+  "rule_set_domain_updated": {
+    "message": "域名已更新"
+  },
+  "rule_set_domain_deleted": {
+    "message": "已删除域名 {domain}"
+  },
+  "rule_set_target_updated": {
+    "message": "目标已更新"
+  },
+  "rule_set_domain_current": {
+    "message": "此域名已在当前规则集中"
+  },
+  "rule_set_domain_other": {
+    "message": "此域名已在“{name}”中"
+  },
+  "rule_set_domain_conflict": {
+    "message": "此域名已存在于其他规则中"
+  },
+  "rule_set_doc_title": {
+    "message": "{name} · SupperProxy"
+  },
+  "popup_manage": {
+    "message": "管理"
+  },
+  "popup_open_options": {
+    "message": "管理设置"
+  },
+  "popup_section_title": {
+    "message": "代理配置"
+  },
+  "popup_count": {
+    "message": "{count}"
+  },
+  "popup_empty": {
+    "message": "尚无代理配置"
+  },
+  "popup_empty_action": {
+    "message": "新建配置"
+  },
+  "popup_brand_manual": {
+    "message": "代理模式 · {name}"
+  },
+  "popup_brand_rules": {
+    "message": "规则模式 · {count} 个规则集"
+  },
+  "popup_brand_rules_none": {
+    "message": "规则模式 · 没有启用的规则集"
+  },
+  "popup_auth": {
+    "message": "已配置认证"
+  },
+  "popup_tls": {
+    "message": "TLS {version}"
+  },
+  "popup_default_badge": {
+    "message": "默认"
+  },
+  "popup_default_badge_title": {
+    "message": "无规则匹配时使用"
+  },
+  "popup_foot_manual": {
+    "message": "已启用 · {name}"
+  },
+  "popup_foot_system": {
+    "message": "已启用 · 跟随系统设置"
+  },
+  "popup_foot_direct": {
+    "message": "已启用 · 直连"
+  },
+  "popup_foot_rules": {
+    "message": "已启用 · 规则模式（{count} 个规则集）"
+  },
+  "popup_foot_rules_none": {
+    "message": "已启用 · 规则模式"
+  },
+  "popup_failed": {
+    "message": "应用代理设置失败"
+  },
+  "popup_warning_other": {
+    "message": "代理设置由另一个扩展控制。切换可能不会生效。"
+  },
+  "popup_warning_locked": {
+    "message": "代理设置已被策略锁定，此扩展无法更改。"
+  },
+  "popup_no_profiles": {
+    "message": "请先创建代理配置"
+  },
+  "popup_rules_no_sets": {
+    "message": "已切换到规则模式（没有启用的规则集）"
+  },
+  "popup_default_set": {
+    "message": "已将“{name}”设为未匹配规则的目标"
+  },
+  "popup_switched": {
+    "message": "已切换到“{name}”"
+  },
+  "backup_title": {
+    "message": "备份与恢复"
+  },
+  "backup_desc": {
+    "message": "导出或导入所有设置：代理配置、工作模式、规则集以及未匹配规则的目标。"
+  },
+  "backup_import_all": {
+    "message": "导入所有设置"
+  },
+  "backup_export_all": {
+    "message": "导出所有设置"
+  },
+  "backup_warning": {
+    "message": "完整备份包含明文代理用户名和密码。请仅在可信设备上存储和传输。"
+  },
+  "backup_export_confirm": {
+    "message": "导出内容将包含明文代理用户名和密码。请妥善保管。\n\n导出所有设置？"
+  },
+  "backup_exported": {
+    "message": "已导出所有设置"
+  },
+  "backup_import_confirm": {
+    "message": "导入将覆盖当前所有设置，包括代理配置、工作模式、规则集以及未匹配规则的目标。\n\n继续？"
+  },
+  "backup_imported": {
+    "message": "已导入所有设置"
+  },
+  "backup_error_too_large": {
+    "message": "文件过大。最大为 5 MB。"
+  },
+  "backup_error_bad_json": {
+    "message": "无法解析 JSON。请检查文件内容。"
+  },
+  "backup_error_format": {
+    "message": "备份文件无效。请选择由“导出所有设置”创建的文件。"
+  },
+  "status_reading": {
+    "message": "加载中…"
+  },
+  "status_section_title": {
+    "message": "运行状态"
+  },
+  "status_section_desc": {
+    "message": "当前代理控制状态及最近一次应用结果。"
+  },
+  "status_current_mode": {
+    "message": "当前模式"
+  },
+  "status_control": {
+    "message": "控制状态"
+  },
+  "status_last_apply": {
+    "message": "最近结果"
+  },
+  "status_time": {
+    "message": "时间"
+  },
+  "status_controlled_by_this": {
+    "message": "由此扩展控制"
+  },
+  "status_controllable": {
+    "message": "未受控制"
+  },
+  "status_controlled_by_other": {
+    "message": "由另一个扩展控制"
+  },
+  "status_not_controllable": {
+    "message": "已被策略锁定"
+  },
+  "status_warning_other": {
+    "message": "代理设置由另一个扩展控制。切换可能不会生效。"
+  },
+  "status_warning_locked": {
+    "message": "代理设置已被策略锁定，此扩展无法更改。"
+  },
+  "status_apply_failed": {
+    "message": "应用代理设置失败"
+  },
+  "status_mode_manual": {
+    "message": "代理模式 · {name}"
+  },
+  "status_mode_rules": {
+    "message": "规则模式 · {count} 个规则集"
+  },
+  "status_mode_rules_none": {
+    "message": "规则模式"
+  },
+  "state_direct": {
+    "message": "直连 · 所有流量绕过代理"
+  },
+  "state_system": {
+    "message": "系统代理 · 跟随操作系统设置"
+  },
+  "state_manual": {
+    "message": "代理模式 · {name}（{protocol} {endpoint}）"
+  },
+  "state_manual_no_profile": {
+    "message": "代理模式 · 未选择配置"
+  },
+  "state_rules": {
+    "message": "规则模式 · {count} 个规则集（未匹配：{fallback}）"
+  },
+  "state_rules_none": {
+    "message": "规则模式 · 没有启用的规则集（{fallback}）"
+  },
+  "state_target_deleted": {
+    "message": "直连（绑定的配置已删除）"
+  },
+  "state_target_direct": {
+    "message": "直连"
+  },
+  "bg_no_profile": {
+    "message": "没有可用的代理配置"
+  },
+  "bg_missing_host": {
+    "message": "当前配置缺少代理服务器地址"
+  },
+  "bg_invalid_port": {
+    "message": "当前配置的端口无效"
+  },
+  "bg_invalid_endpoint": {
+    "message": "当前配置缺少有效的地址或端口"
+  },
+  "bg_rules_fallback_deleted": {
+    "message": "未匹配规则目标所绑定的配置已删除。请选择其他目标。"
+  },
+  "bg_rules_fallback_invalid": {
+    "message": "未匹配规则目标所绑定的配置没有有效的地址或端口"
+  },
+  "bg_controlled_by_other": {
+    "message": "代理设置由另一个扩展控制。请先禁用其他代理扩展。"
+  },
+  "bg_not_controllable": {
+    "message": "代理设置已被系统策略锁定，无法更改"
+  },
+  "bg_proxy_error_generic": {
+    "message": "代理连接错误：{error}"
+  },
+  "bg_proxy_error_cert": {
+    "message": "上游 HTTPS 代理证书不受信任（ERR_PROXY_CERTIFICATE_INVALID）。请改用 HTTP，或在系统中信任该代理证书。扩展无法禁用代理证书校验。"
+  },
+  "bg_proxy_error_connection": {
+    "message": "无法连接到代理服务器（ERR_PROXY_CONNECTION_FAILED）。请检查地址、端口和协议。"
+  },
+  "bg_proxy_error_tunnel": {
+    "message": "无法建立代理隧道（ERR_TUNNEL_CONNECTION_FAILED）。请确认代理允许 CONNECT 且凭据正确。"
+  },
+  "bg_proxy_error_auth": {
+    "message": "代理需要认证。请检查用户名和密码。"
+  },
+  "bg_apply_failed_badge": {
+    "message": "SupperProxy · 应用代理设置失败"
+  },
+  "proxy_number": {
+    "message": "代理 {number}"
+  },
+  "imported_profile_name": {
+    "message": "导入配置 {number}"
+  },
+  "imported_set_name": {
+    "message": "导入集合 {number}"
+  },
+  "rules_import_found": {
+    "message": "找到 {total} 个集合（新增 {added}，更新 {updated}）。"
+  },
+  "rules_import_domains": {
+    "message": "可导入 {count} 个域名。"
+  },
+  "rules_import_skipped_invalid": {
+    "message": "跳过 {count} 个格式无效域名。"
+  },
+  "rules_import_skipped_duplicate": {
+    "message": "跳过 {count} 个文件内重复域名。"
+  },
+  "rules_import_skipped_other": {
+    "message": "跳过 {count} 个与其他集合重复的域名。"
+  },
+  "popup_not_controlled": {
+    "message": "代理未完全接管"
+  },
+  "popup_load_failed": {
+    "message": "读取失败"
+  },
+  "rule_set_generic_title": {
+    "message": "规则集合"
+  },
+  "rule_set_page_sub": {
+    "message": "管理该集合的域名和去向"
+  },
+  "rule_set_default_name": {
+    "message": "规则集合 {number}"
+  },
+  "rule_set_migrated_name": {
+    "message": "{name} 规则"
+  },
+  "profile_endpoint_unknown": {
+    "message": "未填写地址"
+  },
+  "bg_pac_default_invalid": {
+    "message": "规则未匹配去向绑定的配置无效"
+  },
+  "popup_mode_system": {
+    "message": "系统"
+  }
+}

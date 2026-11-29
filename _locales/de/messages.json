@@ -1,0 +1,986 @@
+{
+  "ext_name": {
+    "message": "SupperProxy"
+  },
+  "ext_desc": {
+    "message": "Wechseln Sie in Chrome / Edge zwischen den Modi Direkt, System, Proxy und Regeln. Unterstützt mehrere Proxy-Profile, HTTP / HTTPS / SOCKS5, Proxy-Authentifizierung und Domain-Regelsätze."
+  },
+  "app_tagline": {
+    "message": "Proxy-Konfiguration · Chrome / Edge"
+  },
+  "page_options_title": {
+    "message": "SupperProxy · Proxy-Konfiguration"
+  },
+  "page_rule_set_title": {
+    "message": "Regelsatz · SupperProxy"
+  },
+  "page_popup_title": {
+    "message": "SupperProxy"
+  },
+  "footer_local_only": {
+    "message": "Proxy-Einstellungen werden nur in diesem Browser gespeichert"
+  },
+  "footer_rule_set_page": {
+    "message": "Regelsatz-Seite"
+  },
+  "common_cancel": {
+    "message": "Abbrechen"
+  },
+  "common_save": {
+    "message": "Speichern"
+  },
+  "common_delete": {
+    "message": "Löschen"
+  },
+  "common_edit": {
+    "message": "Bearbeiten"
+  },
+  "common_close": {
+    "message": "Schließen"
+  },
+  "common_import": {
+    "message": "Importieren"
+  },
+  "common_export": {
+    "message": "Exportieren"
+  },
+  "common_add": {
+    "message": "Hinzufügen"
+  },
+  "common_back": {
+    "message": "Zurück zu den Einstellungen"
+  },
+  "common_loading": {
+    "message": "Wird geladen…"
+  },
+  "common_unknown": {
+    "message": "Unbekannt"
+  },
+  "common_optional": {
+    "message": "optional"
+  },
+  "common_direct": {
+    "message": "Direkt"
+  },
+  "common_system": {
+    "message": "Systemproxy"
+  },
+  "common_system_unsupported": {
+    "message": "Systemproxy (von PAC nicht unterstützt)"
+  },
+  "common_yes": {
+    "message": "Ja"
+  },
+  "common_no": {
+    "message": "Nein"
+  },
+  "language_title": {
+    "message": "Sprache"
+  },
+  "language_desc": {
+    "message": "Der Browsersprache folgen oder eine Sprache für diese Erweiterung wählen."
+  },
+  "language_auto": {
+    "message": "Browsersprache folgen"
+  },
+  "language_en": {
+    "message": "English"
+  },
+  "language_de": {
+    "message": "Deutsch"
+  },
+  "language_fr": {
+    "message": "Français"
+  },
+  "language_ja": {
+    "message": "日本語"
+  },
+  "language_ko": {
+    "message": "한국어"
+  },
+  "language_zh_cn": {
+    "message": "简体中文"
+  },
+  "language_zh_tw": {
+    "message": "繁體中文"
+  },
+  "language_ru": {
+    "message": "Русский"
+  },
+  "language_saved": {
+    "message": "Sprache aktualisiert"
+  },
+  "modes_title": {
+    "message": "Arbeitsmodus"
+  },
+  "modes_desc": {
+    "message": "Wählen Sie, wie der Browserverkehr geleitet wird. Änderungen wirken sofort."
+  },
+  "mode_direct": {
+    "message": "Direkt"
+  },
+  "mode_direct_desc": {
+    "message": "Der gesamte Verkehr umgeht Proxys"
+  },
+  "mode_system": {
+    "message": "Systemproxy"
+  },
+  "mode_system_desc": {
+    "message": "Die Proxy-Einstellungen des Betriebssystems verwenden"
+  },
+  "mode_manual": {
+    "message": "Proxy-Modus"
+  },
+  "mode_manual_desc": {
+    "message": "Das ausgewählte Proxy-Profil verwenden"
+  },
+  "mode_rules": {
+    "message": "Regelmodus"
+  },
+  "mode_rules_desc": {
+    "message": "Verkehr anhand von Domain-Regelsätzen leiten"
+  },
+  "mode_note_direct": {
+    "message": "Im Modus Direkt verwendet der Browser keinen Proxy."
+  },
+  "mode_note_system": {
+    "message": "Im Modus Systemproxy verwendet der Browser die Proxy-Einstellungen des Betriebssystems."
+  },
+  "mode_note_manual_missing": {
+    "message": "Im Proxy-Modus ist kein Profil verfügbar. Erstellen Sie zuerst eines."
+  },
+  "mode_note_manual_using": {
+    "message": "Verwendet: {name} ({protocol} {endpoint})"
+  },
+  "mode_note_rules_missing_target": {
+    "message": "Das dem Ziel für nicht zugeordnete Regeln zugewiesene Profil existiert nicht mehr. Wählen Sie ein anderes Ziel."
+  },
+  "mode_note_rules_no_enabled": {
+    "message": "Im Regelmodus ist kein Regelsatz aktiviert. Der gesamte Verkehr verwendet {fallback}."
+  },
+  "mode_note_rules_using": {
+    "message": "Regelmodus: {count} Regelsätze; nicht zugeordneter Verkehr verwendet {fallback}."
+  },
+  "mode_switched": {
+    "message": "Zu {mode} gewechselt"
+  },
+  "mode_rules_switched_no_sets": {
+    "message": "Zum Regelmodus gewechselt (keine aktivierten Regelsätze)"
+  },
+  "profiles_title": {
+    "message": "Proxy-Profile"
+  },
+  "profiles_desc": {
+    "message": "Speichern Sie mehrere Upstream-Proxys. Klicken Sie auf ein Profil, um es zu verwenden, oder legen Sie es als Ziel für nicht zugeordnete Regeln fest."
+  },
+  "profiles_import": {
+    "message": "Importieren"
+  },
+  "profiles_export": {
+    "message": "Exportieren"
+  },
+  "profiles_new": {
+    "message": "+ Neues Profil"
+  },
+  "profiles_empty": {
+    "message": "Noch keine Proxy-Profile"
+  },
+  "profiles_empty_action": {
+    "message": "Erstes Profil erstellen"
+  },
+  "profiles_note_cache": {
+    "message": "Tipp: Chrome speichert Proxy-Anmeldedaten zwischen. Wenn nach einem Kontowechsel noch alte Anmeldedaten verwendet werden, starten Sie den Browser neu."
+  },
+  "profiles_note_import_export": {
+    "message": "Import / Export verwendet JSON-Dateien. Exportierte Dateien enthalten Proxy-Benutzernamen und -Passwörter im Klartext. Bewahren Sie sie sicher auf."
+  },
+  "profile_new_title": {
+    "message": "Neues Profil"
+  },
+  "profile_edit_title": {
+    "message": "Profil bearbeiten"
+  },
+  "profile_dialog_desc": {
+    "message": "Geben Sie die Details des Upstream-Proxy-Servers ein"
+  },
+  "profile_name": {
+    "message": "Profilname"
+  },
+  "profile_name_placeholder": {
+    "message": "z. B. Büro-Proxy"
+  },
+  "profile_protocol": {
+    "message": "Upstream-Protokoll"
+  },
+  "profile_protocol_http": {
+    "message": "HTTP"
+  },
+  "profile_protocol_https": {
+    "message": "HTTPS (TLS zum Proxy)"
+  },
+  "profile_protocol_socks5": {
+    "message": "SOCKS5"
+  },
+  "profile_protocol_hint": {
+    "message": "Wählen Sie für einen normalen HTTP-Proxy <code>HTTP</code>. Wählen Sie <code>HTTPS</code> nur, wenn der Proxy selbst TLS verwendet. Eine falsche Auswahl führt zu <code>ERR_PROXY_CERTIFICATE_INVALID</code> oder Verbindungsfehlern."
+  },
+  "profile_host": {
+    "message": "Serveradresse"
+  },
+  "profile_host_placeholder": {
+    "message": "proxy.example.com oder 10.0.0.1"
+  },
+  "profile_port": {
+    "message": "Port"
+  },
+  "profile_username": {
+    "message": "Benutzername"
+  },
+  "profile_password": {
+    "message": "Passwort"
+  },
+  "profile_username_placeholder": {
+    "message": "Leer lassen, wenn keine Authentifizierung"
+  },
+  "profile_password_placeholder": {
+    "message": "Leer lassen, wenn keine Authentifizierung"
+  },
+  "profile_show": {
+    "message": "Anzeigen"
+  },
+  "profile_hide": {
+    "message": "Ausblenden"
+  },
+  "profile_bypass": {
+    "message": "No Proxy-Adressen"
+  },
+  "profile_bypass_hint": {
+    "message": "Eine pro Zeile oder mit Kommas / Semikolons getrennt. Unterstützt <code>&lt;local&gt;</code>, Platzhalter wie <code>*.example.com</code> und CIDR wie <code>192.168.0.0/16</code>."
+  },
+  "profile_tls_legend": {
+    "message": "Upstream-TLS (erfordert lokalen Proxy-Helfer)"
+  },
+  "profile_tls_min": {
+    "message": "Minimale TLS-Version"
+  },
+  "profile_tls_default": {
+    "message": "Browser-Standard"
+  },
+  "profile_tls_hint": {
+    "message": "Wird mit dem Profil gespeichert. Wirkt nur mit einem lokalen Proxy-Helfer; die Erweiterung allein ändert das Browserverhalten nicht."
+  },
+  "profile_tls_warn": {
+    "message": "Chrome / Edge validiert das Zertifikat des Upstream-HTTPS-Proxys immer. Ein selbstsigniertes Zertifikat führt zu <code>ERR_PROXY_CERTIFICATE_INVALID</code>; verwenden Sie HTTP oder vertrauen Sie dem Zertifikat im Systemzertifikatsspeicher."
+  },
+  "profile_save": {
+    "message": "Profil speichern"
+  },
+  "profile_badge_auth": {
+    "message": "Auth"
+  },
+  "profile_badge_tls": {
+    "message": "TLS {version}"
+  },
+  "profile_badge_default": {
+    "message": "Standard"
+  },
+  "profile_badge_default_title": {
+    "message": "Wird verwendet, wenn keine Regel passt"
+  },
+  "profile_meta_bypass": {
+    "message": "{count} Bypass-Regel(n)"
+  },
+  "profile_meta_no_bypass": {
+    "message": "Keine Bypass-Regeln"
+  },
+  "profile_meta_auth": {
+    "message": "Proxy-Authentifizierung"
+  },
+  "profile_meta_no_auth": {
+    "message": "Keine Authentifizierung"
+  },
+  "profile_created": {
+    "message": "Profil erstellt"
+  },
+  "profile_updated": {
+    "message": "Profil aktualisiert"
+  },
+  "profile_enabled_toast": {
+    "message": "„{name}“ aktiviert"
+  },
+  "profile_default_toast": {
+    "message": "„{name}“ als Ziel für nicht zugeordnete Regeln festgelegt"
+  },
+  "profile_confirm_delete": {
+    "message": "Profil „{name}“ löschen? Dies kann nicht rückgängig gemacht werden."
+  },
+  "profile_confirm_delete_with_notes": {
+    "message": "Profil „{name}“ löschen?\n\n{notes}"
+  },
+  "profile_delete_note_sets": {
+    "message": "{count} Regelsatz/Regelsätze verwenden dieses Profil und werden auf Direkt geändert."
+  },
+  "profile_delete_note_fallback": {
+    "message": "Das Ziel für nicht zugeordnete Regeln verwendet dieses Profil und wird automatisch geändert."
+  },
+  "profile_deleted": {
+    "message": "„{name}“ gelöscht"
+  },
+  "profile_deleted_with_extras": {
+    "message": "„{name}“ gelöscht — {extras}"
+  },
+  "profile_delete_extra_sets": {
+    "message": "{count} Regelsatz/Regelsätze auf Direkt geändert"
+  },
+  "profile_delete_extra_fallback": {
+    "message": "Ziel für nicht zugeordnete Regeln aktualisiert"
+  },
+  "profile_export_confirm_credentials": {
+    "message": "Der Export enthält Proxy-Benutzernamen und -Passwörter im Klartext. Bewahren Sie ihn sicher auf.\n\nFortfahren?"
+  },
+  "profile_export_empty": {
+    "message": "Keine Profile zum Exportieren"
+  },
+  "profile_exported": {
+    "message": "{count} Profil(e) exportiert"
+  },
+  "profile_import_too_large": {
+    "message": "Datei ist zu groß. Maximale Größe ist 2 MB."
+  },
+  "profile_import_bad_json": {
+    "message": "JSON konnte nicht verarbeitet werden. Prüfen Sie den Dateiinhalt."
+  },
+  "profile_import_bad_format": {
+    "message": "Ungültiges Dateiformat: profiles-Array fehlt"
+  },
+  "profile_import_too_many": {
+    "message": "Es können höchstens {count} Profile auf einmal importiert werden"
+  },
+  "profile_import_none": {
+    "message": "Keine Profile konnten importiert werden ({count} übersprungen)"
+  },
+  "profile_import_empty": {
+    "message": "Die Datei enthält keine Profile"
+  },
+  "profile_import_found": {
+    "message": "{count} importierbare(s) Profil(e) gefunden."
+  },
+  "profile_import_skipped": {
+    "message": "{count} ungültige oder doppelte Einträge übersprungen."
+  },
+  "profile_import_confirm": {
+    "message": "{summary}\n\nImportierte Profile werden an die vorhandene Liste angehängt. Fortfahren?"
+  },
+  "profile_imported": {
+    "message": "{count} Profil(e) importiert"
+  },
+  "profile_name_required": {
+    "message": "Geben Sie einen Profilnamen ein"
+  },
+  "profile_host_required": {
+    "message": "Geben Sie die Proxy-Serveradresse ein"
+  },
+  "profile_host_format": {
+    "message": "Geben Sie nur einen Hostnamen oder eine IP ein; kein Protokoll, Port oder Pfad"
+  },
+  "profile_host_ascii": {
+    "message": "Die Serveradresse unterstützt nur ASCII-Hostnamen, IPv4 oder IPv6 (verwenden Sie Punycode für IDN-Domains)"
+  },
+  "profile_port_range": {
+    "message": "Der Port muss eine ganze Zahl von 1 bis 65535 sein"
+  },
+  "profile_password_needs_username": {
+    "message": "Bei gesetztem Passwort ist ein Benutzername erforderlich"
+  },
+  "rules_title": {
+    "message": "Domain-Regeln"
+  },
+  "rules_desc": {
+    "message": "Leiten Sie den Verkehr im Regelmodus über Regelsätze. Jeder Regelsatz kann unabhängig aktiviert, deaktiviert und gepflegt werden."
+  },
+  "rules_import_sets": {
+    "message": "Regelsätze importieren"
+  },
+  "rules_export_sets": {
+    "message": "Regelsätze exportieren"
+  },
+  "rules_new_set": {
+    "message": "+ Neuer Regelsatz"
+  },
+  "rules_empty": {
+    "message": "Noch keine Regelsätze."
+  },
+  "rules_empty_action": {
+    "message": "Ersten Regelsatz erstellen"
+  },
+  "rules_default_label": {
+    "message": "Wenn keine Regel passt"
+  },
+  "rules_default_hint_direct": {
+    "message": "Domains, die keinem Regelsatz entsprechen, verbinden direkt."
+  },
+  "rules_default_hint_using": {
+    "message": "Domains, die keinem Regelsatz entsprechen, verwenden „{name}“."
+  },
+  "rules_default_hint_missing": {
+    "message": "Das Profil für das Ziel für nicht zugeordnete Regeln existiert nicht mehr. Wählen Sie ein anderes Ziel."
+  },
+  "rules_default_updated": {
+    "message": "Ziel für nicht zugeordnete Regeln aktualisiert"
+  },
+  "rules_domains_count": {
+    "message": "{count} Domain(s)"
+  },
+  "rules_target_missing": {
+    "message": "⚠ Profil gelöscht"
+  },
+  "rules_enabled": {
+    "message": "Aktiviert"
+  },
+  "rules_disabled": {
+    "message": "Deaktiviert"
+  },
+  "rules_meta_enabled": {
+    "message": "Nimmt am Regelmodus teil"
+  },
+  "rules_meta_disabled": {
+    "message": "Derzeit vom Regelmodus ausgeschlossen"
+  },
+  "rules_toggle": {
+    "message": "Aktivieren"
+  },
+  "rules_manage": {
+    "message": "Domains verwalten"
+  },
+  "rules_rename": {
+    "message": "Umbenennen"
+  },
+  "rules_toggle_on": {
+    "message": "Regelsatz aktiviert"
+  },
+  "rules_toggle_off": {
+    "message": "Regelsatz deaktiviert"
+  },
+  "rules_confirm_delete": {
+    "message": "Regelsatz „{name}“ und seine {count} Domain(s) löschen? Dies kann nicht rückgängig gemacht werden."
+  },
+  "rules_deleted": {
+    "message": "Regelsatz „{name}“ gelöscht"
+  },
+  "rules_dialog_new": {
+    "message": "Neuer Regelsatz"
+  },
+  "rules_dialog_rename": {
+    "message": "Regelsatz umbenennen"
+  },
+  "rules_dialog_desc": {
+    "message": "Der Regelsatzname bezeichnet diese Domain-Gruppe"
+  },
+  "rules_name": {
+    "message": "Regelsatzname"
+  },
+  "rules_name_placeholder": {
+    "message": "z. B. Google-Dienste"
+  },
+  "rules_name_hint": {
+    "message": "Wählen Sie nach dem Erstellen des Regelsatzes sein Ziel und fügen Sie Domains auf der eigenen Seite hinzu."
+  },
+  "rules_created": {
+    "message": "Regelsatz erstellt"
+  },
+  "rules_renamed": {
+    "message": "Regelsatz umbenannt"
+  },
+  "rules_name_required": {
+    "message": "Geben Sie einen Regelsatznamen ein"
+  },
+  "rules_name_too_long": {
+    "message": "Der Name darf höchstens 40 Zeichen lang sein"
+  },
+  "rules_name_duplicate": {
+    "message": "Ein Regelsatz mit diesem Namen existiert bereits"
+  },
+  "rules_note_manage": {
+    "message": "Klicken Sie auf „Domains verwalten“, um die eigene Seite des Regelsatzes zum Hinzufügen, Bearbeiten, Suchen oder Importieren / Exportieren von Domains zu öffnen. „Regelsätze importieren / Regelsätze exportieren“ sichern alle Regelsätze auf einmal."
+  },
+  "rules_note_matching": {
+    "message": "Regeln werden nach Spezifität abgeglichen, z. B. <code>mail.google.com</code> vor <code>*.google.com</code>; <code>domain.com</code> entspricht sich selbst und Subdomains, <code>*.google.*</code> entspricht <code>www.google.co.uk</code>. Nicht zugeordnete Domains verwenden das oben gewählte Ziel."
+  },
+  "rules_note_system": {
+    "message": "Das PAC von Chrome / Edge kann nicht nach Domain zum Systemproxy wechseln, daher können Regelsätze und das nicht zugeordnete Ziel nur Direkt oder ein Proxy-Profil verwenden. Um den Systemproxy zu verwenden, wechseln Sie den Arbeitsmodus auf Systemproxy."
+  },
+  "rules_export_empty": {
+    "message": "Keine Regelsätze zum Exportieren"
+  },
+  "rules_exported": {
+    "message": "{count} Regelsatz/Regelsätze exportiert"
+  },
+  "rules_import_bad_format": {
+    "message": "Ungültiges Dateiformat: ruleSets-Array fehlt"
+  },
+  "rules_import_domains_array": {
+    "message": "Importieren Sie Domain-Arrays auf der eigenen Seite eines Regelsatzes"
+  },
+  "rules_import_too_many": {
+    "message": "Es können höchstens {count} Regelsätze auf einmal importiert werden"
+  },
+  "rules_import_none": {
+    "message": "Die Datei enthält keine importierbaren Regelsätze"
+  },
+  "rules_import_too_many_domains": {
+    "message": "Es können höchstens {count} Domains auf einmal importiert werden"
+  },
+  "rules_import_confirm": {
+    "message": "{summary}\n\nBei Regelsätzen mit gleichem Namen werden Domains, Ziel und Aktivierungsstatus ersetzt. Fortfahren?"
+  },
+  "rules_imported": {
+    "message": "{count} Regelsatz/Regelsätze importiert"
+  },
+  "rules_target_fallback": {
+    "message": "Profil „{wanted}“ wurde nicht gefunden; mit „{profile}“ verknüpft"
+  },
+  "rules_target_no_profile": {
+    "message": "Kein Proxy-Profil verfügbar; auf Direkt geändert"
+  },
+  "rules_target_system_unsupported": {
+    "message": "PAC kann nicht nach Domain zum Systemproxy wechseln; auf Direkt geändert"
+  },
+  "rule_empty": {
+    "message": "Geben Sie eine Domain ein, z. B. *.google.com"
+  },
+  "rule_too_long": {
+    "message": "Domain ist zu lang (maximal 253 Zeichen)"
+  },
+  "rule_wildcard_all": {
+    "message": "Ein einzelnes * würde jeder Domain entsprechen. Verwenden Sie eine spezifischere Regel."
+  },
+  "rule_leading_wildcard": {
+    "message": "Ein führender Platzhalter muss als *.example.com geschrieben werden"
+  },
+  "rule_chars": {
+    "message": "Nur Buchstaben, Ziffern, Punkte, Bindestriche, Unterstriche und * sind erlaubt"
+  },
+  "rule_dots": {
+    "message": "Ungültige Domain: Prüfen Sie die Punktpositionen"
+  },
+  "rule_labels": {
+    "message": "Ungültige Domain: Entfernen Sie leere Labels"
+  },
+  "rule_set_not_found_title": {
+    "message": "Regelsatz nicht gefunden"
+  },
+  "rule_set_not_found_desc": {
+    "message": "Dieser Regelsatz wurde möglicherweise gelöscht. Kehren Sie zu den Einstellungen zurück, um dies zu prüfen."
+  },
+  "rule_set_sub": {
+    "message": "{count} Domain(s) · {state}"
+  },
+  "rule_set_state_enabled": {
+    "message": "Aktiviert"
+  },
+  "rule_set_state_disabled": {
+    "message": "Deaktiviert"
+  },
+  "rule_set_domains_title": {
+    "message": "Domains"
+  },
+  "rule_set_domains_desc": {
+    "message": "Fügen Sie Domains in diesem Regelsatz hinzu, bearbeiten oder suchen Sie sie. Änderungen werden sofort gespeichert."
+  },
+  "rule_set_target_label": {
+    "message": "Ziel"
+  },
+  "rule_set_target_direct_hint": {
+    "message": "Passende Domains verbinden direkt, ohne Proxy."
+  },
+  "rule_set_target_using_hint": {
+    "message": "Passende Domains verwenden „{name}“; die No Proxy-Liste dieses Profils gilt weiterhin."
+  },
+  "rule_set_target_missing_hint": {
+    "message": "Das zugewiesene Proxy-Profil existiert nicht mehr. Dieser Regelsatz ist inaktiv, bis Sie ein anderes Ziel wählen."
+  },
+  "rule_set_disabled_note": {
+    "message": "Dieser Regelsatz ist deaktiviert. Domains und Einstellungen werden normal gespeichert, sind aber vom Regelmodus ausgeschlossen."
+  },
+  "rule_set_add_placeholder": {
+    "message": "*.google.com"
+  },
+  "rule_set_add_button": {
+    "message": "Domain hinzufügen"
+  },
+  "rule_set_filter_placeholder": {
+    "message": "Domains suchen…"
+  },
+  "rule_set_count": {
+    "message": "{count} Domain(s)"
+  },
+  "rule_set_count_filtered": {
+    "message": "{visible} / {total} Domain(s)"
+  },
+  "rule_set_empty": {
+    "message": "Dieser Regelsatz hat noch keine Domains. Geben Sie oben eine Domain ein und klicken Sie auf „Domain hinzufügen“."
+  },
+  "rule_set_empty_filtered": {
+    "message": "Keine passenden Domains."
+  },
+  "rule_set_note_matching": {
+    "message": "Eine Domain kann nur zu einem Regelsatz gehören. Regeln werden nach Spezifität abgeglichen, z. B. <code>mail.google.com</code> vor <code>*.google.com</code>; <code>domain.com</code> entspricht sich selbst und Subdomains, <code>*.google.*</code> entspricht <code>www.google.co.uk</code>."
+  },
+  "rule_set_note_import_export": {
+    "message": "Export erstellt eine JSON-Datei für diesen Regelsatz. Beim Import einer Regelsatzdatei werden Domains, Ziel und Aktivierungsstatus ersetzt; beim Import eines String-Arrays werden Domains angehängt."
+  },
+  "rule_set_import_export_hint": {
+    "message": "Regelsatzdateien werden nach Namen zusammengeführt und stellen das Ziel wieder her; Arrays fügen dem aktuellen Regelsatz Domains hinzu."
+  },
+  "rule_set_exported": {
+    "message": "„{name}“ exportiert"
+  },
+  "rule_set_import_confirm_append": {
+    "message": "{count} importierbare Domain(s) gefunden. An „{name}“ anhängen?"
+  },
+  "rule_set_import_confirm_replace": {
+    "message": "Die {total} Domain(s) in „{name}“ durch {count} importierte Domain(s) ersetzen?"
+  },
+  "rule_set_import_skipped_invalid": {
+    "message": "{count} ungültige Einträge übersprungen."
+  },
+  "rule_set_import_skipped_duplicate": {
+    "message": "{count} doppelte Einträge übersprungen."
+  },
+  "rule_set_import_target_update": {
+    "message": "Das Ziel des Regelsatzes wird ebenfalls aktualisiert."
+  },
+  "rule_set_import_enabled_update": {
+    "message": "Der Aktivierungsstatus des Regelsatzes wird ebenfalls aktualisiert."
+  },
+  "rule_set_import_confirm_suffix": {
+    "message": "Fortfahren?"
+  },
+  "rule_set_imported_append": {
+    "message": "{count} Domain(s) in „{name}“ importiert"
+  },
+  "rule_set_imported_replace": {
+    "message": "„{name}“ durch {count} Domain(s) ersetzt"
+  },
+  "rule_set_import_too_large": {
+    "message": "Datei ist zu groß. Maximale Größe ist 2 MB."
+  },
+  "rule_set_import_bad_json": {
+    "message": "JSON konnte nicht verarbeitet werden. Prüfen Sie den Dateiinhalt."
+  },
+  "rule_set_import_no_domains_array": {
+    "message": "Ungültiges Dateiformat: domains-Array fehlt"
+  },
+  "rule_set_import_no_match": {
+    "message": "In der Datei wurde kein Regelsatz mit diesem Namen gefunden"
+  },
+  "rule_set_import_none": {
+    "message": "Keine importierbaren Domains (ungültig {invalid}, doppelt {duplicate})"
+  },
+  "rule_set_import_empty_file": {
+    "message": "Die Datei enthält keine Domains"
+  },
+  "rule_set_domain_added": {
+    "message": "Domain {domain} hinzugefügt"
+  },
+  "rule_set_domain_updated": {
+    "message": "Domain aktualisiert"
+  },
+  "rule_set_domain_deleted": {
+    "message": "Domain {domain} gelöscht"
+  },
+  "rule_set_target_updated": {
+    "message": "Ziel aktualisiert"
+  },
+  "rule_set_domain_current": {
+    "message": "Diese Domain ist bereits im aktuellen Regelsatz"
+  },
+  "rule_set_domain_other": {
+    "message": "Diese Domain ist bereits in „{name}“"
+  },
+  "rule_set_domain_conflict": {
+    "message": "Diese Domain existiert bereits in einer anderen Regel"
+  },
+  "rule_set_doc_title": {
+    "message": "{name} · SupperProxy"
+  },
+  "popup_manage": {
+    "message": "Verwalten"
+  },
+  "popup_open_options": {
+    "message": "Einstellungen verwalten"
+  },
+  "popup_section_title": {
+    "message": "Proxy-Profile"
+  },
+  "popup_count": {
+    "message": "{count}"
+  },
+  "popup_empty": {
+    "message": "Noch keine Proxy-Profile"
+  },
+  "popup_empty_action": {
+    "message": "Neues Profil"
+  },
+  "popup_brand_manual": {
+    "message": "Proxy-Modus · {name}"
+  },
+  "popup_brand_rules": {
+    "message": "Regelmodus · {count} Regelsätze"
+  },
+  "popup_brand_rules_none": {
+    "message": "Regelmodus · keine aktivierten Regelsätze"
+  },
+  "popup_auth": {
+    "message": "Authentifizierung eingerichtet"
+  },
+  "popup_tls": {
+    "message": "TLS {version}"
+  },
+  "popup_default_badge": {
+    "message": "Standard"
+  },
+  "popup_default_badge_title": {
+    "message": "Wird verwendet, wenn keine Regel passt"
+  },
+  "popup_foot_manual": {
+    "message": "Aktiv · {name}"
+  },
+  "popup_foot_system": {
+    "message": "Aktiv · Systemeinstellungen folgen"
+  },
+  "popup_foot_direct": {
+    "message": "Aktiv · direkt"
+  },
+  "popup_foot_rules": {
+    "message": "Aktiv · Regelmodus ({count} Regelsätze)"
+  },
+  "popup_foot_rules_none": {
+    "message": "Aktiv · Regelmodus"
+  },
+  "popup_failed": {
+    "message": "Proxy-Einstellungen konnten nicht angewendet werden"
+  },
+  "popup_warning_other": {
+    "message": "Proxy-Einstellungen werden von einer anderen Erweiterung gesteuert. Das Umschalten wirkt möglicherweise nicht."
+  },
+  "popup_warning_locked": {
+    "message": "Proxy-Einstellungen sind durch eine Richtlinie gesperrt. Diese Erweiterung kann sie nicht ändern."
+  },
+  "popup_no_profiles": {
+    "message": "Erstellen Sie zuerst ein Proxy-Profil"
+  },
+  "popup_rules_no_sets": {
+    "message": "Zum Regelmodus gewechselt (keine aktivierten Regelsätze)"
+  },
+  "popup_default_set": {
+    "message": "„{name}“ als Ziel für nicht zugeordnete Regeln festgelegt"
+  },
+  "popup_switched": {
+    "message": "Zu „{name}“ gewechselt"
+  },
+  "backup_title": {
+    "message": "Sichern und Wiederherstellen"
+  },
+  "backup_desc": {
+    "message": "Exportieren oder importieren Sie alle Einstellungen: Proxy-Profile, Arbeitsmodus, Regelsätze und das Ziel für nicht zugeordnete Regeln."
+  },
+  "backup_import_all": {
+    "message": "Alle Einstellungen importieren"
+  },
+  "backup_export_all": {
+    "message": "Alle Einstellungen exportieren"
+  },
+  "backup_warning": {
+    "message": "Eine vollständige Sicherung enthält Proxy-Benutzernamen und -Passwörter im Klartext. Speichern und übertragen Sie sie nur auf vertrauenswürdigen Geräten."
+  },
+  "backup_export_confirm": {
+    "message": "Der Export enthält Proxy-Benutzernamen und -Passwörter im Klartext. Bewahren Sie ihn sicher auf.\n\nAlle Einstellungen exportieren?"
+  },
+  "backup_exported": {
+    "message": "Alle Einstellungen exportiert"
+  },
+  "backup_import_confirm": {
+    "message": "Beim Import werden alle aktuellen Einstellungen überschrieben, einschließlich Proxy-Profile, Arbeitsmodus, Regelsätze und Ziel für nicht zugeordnete Regeln.\n\nFortfahren?"
+  },
+  "backup_imported": {
+    "message": "Alle Einstellungen importiert"
+  },
+  "backup_error_too_large": {
+    "message": "Datei ist zu groß. Maximale Größe ist 5 MB."
+  },
+  "backup_error_bad_json": {
+    "message": "JSON konnte nicht verarbeitet werden. Prüfen Sie den Dateiinhalt."
+  },
+  "backup_error_format": {
+    "message": "Ungültige Sicherungsdatei. Wählen Sie eine Datei, die mit „Alle Einstellungen exportieren“ erstellt wurde."
+  },
+  "status_reading": {
+    "message": "Wird geladen…"
+  },
+  "status_section_title": {
+    "message": "Laufzeitstatus"
+  },
+  "status_section_desc": {
+    "message": "Aktueller Proxy-Steuerungsstatus und das zuletzt angewendete Ergebnis."
+  },
+  "status_current_mode": {
+    "message": "Aktueller Modus"
+  },
+  "status_control": {
+    "message": "Steuerungsstatus"
+  },
+  "status_last_apply": {
+    "message": "Letztes Ergebnis"
+  },
+  "status_time": {
+    "message": "Zeit"
+  },
+  "status_controlled_by_this": {
+    "message": "Von dieser Erweiterung gesteuert"
+  },
+  "status_controllable": {
+    "message": "Nicht gesteuert"
+  },
+  "status_controlled_by_other": {
+    "message": "Von einer anderen Erweiterung gesteuert"
+  },
+  "status_not_controllable": {
+    "message": "Durch Richtlinie gesperrt"
+  },
+  "status_warning_other": {
+    "message": "Proxy-Einstellungen werden von einer anderen Erweiterung gesteuert. Das Umschalten wirkt möglicherweise nicht."
+  },
+  "status_warning_locked": {
+    "message": "Proxy-Einstellungen sind durch eine Richtlinie gesperrt. Diese Erweiterung kann sie nicht ändern."
+  },
+  "status_apply_failed": {
+    "message": "Proxy-Einstellungen konnten nicht angewendet werden"
+  },
+  "status_mode_manual": {
+    "message": "Proxy-Modus · {name}"
+  },
+  "status_mode_rules": {
+    "message": "Regelmodus · {count} Regelsätze"
+  },
+  "status_mode_rules_none": {
+    "message": "Regelmodus"
+  },
+  "state_direct": {
+    "message": "Direkt · gesamter Verkehr umgeht Proxys"
+  },
+  "state_system": {
+    "message": "Systemproxy · Betriebssystemeinstellungen folgen"
+  },
+  "state_manual": {
+    "message": "Proxy-Modus · {name} ({protocol} {endpoint})"
+  },
+  "state_manual_no_profile": {
+    "message": "Proxy-Modus · kein Profil ausgewählt"
+  },
+  "state_rules": {
+    "message": "Regelmodus · {count} Regelsätze (nicht zugeordnet: {fallback})"
+  },
+  "state_rules_none": {
+    "message": "Regelmodus · keine aktivierten Regelsätze ({fallback})"
+  },
+  "state_target_deleted": {
+    "message": "Direkt (zugewiesenes Profil gelöscht)"
+  },
+  "state_target_direct": {
+    "message": "Direkt"
+  },
+  "bg_no_profile": {
+    "message": "Kein Proxy-Profil verfügbar"
+  },
+  "bg_missing_host": {
+    "message": "Dem aktuellen Profil fehlt eine Proxy-Serveradresse"
+  },
+  "bg_invalid_port": {
+    "message": "Das aktuelle Profil hat einen ungültigen Port"
+  },
+  "bg_invalid_endpoint": {
+    "message": "Dem aktuellen Profil fehlt eine gültige Adresse oder ein gültiger Port"
+  },
+  "bg_rules_fallback_deleted": {
+    "message": "Das dem Ziel für nicht zugeordnete Regeln zugewiesene Profil wurde gelöscht. Wählen Sie ein anderes Ziel."
+  },
+  "bg_rules_fallback_invalid": {
+    "message": "Das dem Ziel für nicht zugeordnete Regeln zugewiesene Profil hat keine gültige Adresse oder keinen gültigen Port"
+  },
+  "bg_controlled_by_other": {
+    "message": "Proxy-Einstellungen werden von einer anderen Erweiterung gesteuert. Deaktivieren Sie zuerst andere Proxy-Erweiterungen."
+  },
+  "bg_not_controllable": {
+    "message": "Proxy-Einstellungen sind durch die Systemrichtlinie gesperrt und können nicht geändert werden"
+  },
+  "bg_proxy_error_generic": {
+    "message": "Proxy-Verbindungsfehler: {error}"
+  },
+  "bg_proxy_error_cert": {
+    "message": "Das Zertifikat des Upstream-HTTPS-Proxys wird nicht vertraut (ERR_PROXY_CERTIFICATE_INVALID). Verwenden Sie stattdessen HTTP oder vertrauen Sie dem Proxy-Zertifikat im System. Erweiterungen können die Validierung von Proxy-Zertifikaten nicht deaktivieren."
+  },
+  "bg_proxy_error_connection": {
+    "message": "Keine Verbindung zum Proxy-Server möglich (ERR_PROXY_CONNECTION_FAILED). Prüfen Sie Adresse, Port und Protokoll."
+  },
+  "bg_proxy_error_tunnel": {
+    "message": "Der Proxy-Tunnel konnte nicht aufgebaut werden (ERR_TUNNEL_CONNECTION_FAILED). Stellen Sie sicher, dass der Proxy CONNECT erlaubt und die Anmeldedaten korrekt sind."
+  },
+  "bg_proxy_error_auth": {
+    "message": "Der Proxy erfordert eine Authentifizierung. Prüfen Sie Benutzername und Passwort."
+  },
+  "bg_apply_failed_badge": {
+    "message": "SupperProxy · Proxy-Einstellungen konnten nicht angewendet werden"
+  },
+  "proxy_number": {
+    "message": "Proxy {number}"
+  },
+  "imported_profile_name": {
+    "message": "Importiertes Profil {number}"
+  },
+  "imported_set_name": {
+    "message": "Importiertes Set {number}"
+  },
+  "rules_import_found": {
+    "message": "{total} Set(s) gefunden (neu: {added}, aktualisiert: {updated})."
+  },
+  "rules_import_domains": {
+    "message": "{count} Domain(s) können importiert werden."
+  },
+  "rules_import_skipped_invalid": {
+    "message": "{count} ungültige Domain(s) übersprungen."
+  },
+  "rules_import_skipped_duplicate": {
+    "message": "{count} doppelte Domain(s) in der Datei übersprungen."
+  },
+  "rules_import_skipped_other": {
+    "message": "{count} bereits von anderen Sets verwendete Domain(s) übersprungen."
+  },
+  "popup_not_controlled": {
+    "message": "Proxy nicht vollständig gesteuert"
+  },
+  "popup_load_failed": {
+    "message": "Laden fehlgeschlagen"
+  },
+  "rule_set_generic_title": {
+    "message": "Regelsatz"
+  },
+  "rule_set_page_sub": {
+    "message": "Domains und Ziel dieses Sets verwalten"
+  },
+  "rule_set_default_name": {
+    "message": "Regelsatz {number}"
+  },
+  "rule_set_migrated_name": {
+    "message": "{name} Regeln"
+  },
+  "profile_endpoint_unknown": {
+    "message": "Adresse nicht gesetzt"
+  },
+  "bg_pac_default_invalid": {
+    "message": "Das Zielprofil für nicht zugeordnete Regeln ist ungültig"
+  },
+  "popup_mode_system": {
+    "message": "System"
+  }
+}

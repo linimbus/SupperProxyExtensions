@@ -12,6 +12,9 @@ import {
   normalizeHost,
 } from './lib/store.js';
 import { buildPacScript } from './lib/pac.js';
+import { LANGUAGE_KEY, initI18n, t } from './lib/i18n.js';
+
+const i18nReady = initI18n();
 
 /* ------------------------------------------------------------------ */
 /* chrome.proxy 回调封装（兼容不支持 Promise 的浏览器版本）            */
@@ -53,15 +56,15 @@ async function updateBadge(state, failed = false) {
     if (failed) {
       await chrome.action.setBadgeText({ text: '!' });
       await chrome.action.setBadgeBackgroundColor({ color: '#dc2626' });
-      await chrome.action.setTitle({ title: 'SupperProxy · 代理配置应用失败' });
+      await chrome.action.setTitle({ title: t('bg_apply_failed_badge') });
       return;
     }
     const profile = activeProfile(state);
     const map = {
-      direct: { text: '直', color: '#64748b' },
-      system: { text: '系', color: '#0284c7' },
-      manual: { text: '代', color: '#16a34a' },
-      rules: { text: '规', color: '#7c3aed' },
+      direct: { text: 'D', color: '#64748b' },
+      system: { text: 'S', color: '#0284c7' },
+      manual: { text: 'P', color: '#16a34a' },
+      rules: { text: 'R', color: '#7c3aed' },
     };
     const badge = map[state.mode] || map.system;
     await chrome.action.setBadgeText({ text: badge.text });
@@ -85,9 +88,9 @@ function isValidProfile(profile) {
 }
 
 function fixedProxyConfig(profile) {
-  if (!profile) throw new Error('没有可用的代理配置');
+  if (!profile) throw new Error(t('bg_no_profile'));
   if (!isValidProfile(profile)) {
-    throw new Error('当前配置缺少有效的代理地址或端口');
+    throw new Error(t('bg_invalid_endpoint'));
   }
 
   const bypassList = parseBypass(profile.bypass);
@@ -114,10 +117,10 @@ function resolveRulesFallback(state) {
 
   const profile = state.profiles.find((item) => item.id === target.profileId);
   if (!profile) {
-    throw new Error('规则未匹配去向绑定的配置已删除，请重新选择');
+    throw new Error(t('bg_rules_fallback_deleted'));
   }
   if (!isValidProfile(profile)) {
-    throw new Error('规则未匹配去向绑定的配置缺少有效地址或端口');
+    throw new Error(t('bg_rules_fallback_invalid'));
   }
   return { mode: 'manual', profile };
 }
@@ -158,10 +161,10 @@ async function applyState(state) {
   try {
     const current = await proxyGet();
     if (current.levelOfControl === 'controlled_by_other_extensions') {
-      throw new Error('代理设置已被其他扩展接管，请先停用其他代理扩展');
+      throw new Error(t('bg_controlled_by_other'));
     }
     if (current.levelOfControl === 'not_controllable') {
-      throw new Error('代理设置被系统策略锁定，无法修改');
+      throw new Error(t('bg_not_controllable'));
     }
 
     const config = buildProxyConfig(state);
@@ -197,6 +200,7 @@ function queueApply(state) {
 /* ------------------------------------------------------------------ */
 
 chrome.runtime.onInstalled.addListener(async () => {
+  await i18nReady;
   const state = await getState();
   // 首次安装时把默认状态落盘，便于设置页读取。
   await chrome.storage.local.set({ [STORAGE_KEY]: state });
@@ -204,14 +208,25 @@ chrome.runtime.onInstalled.addListener(async () => {
 });
 
 chrome.runtime.onStartup.addListener(async () => {
+  await i18nReady;
   const state = await getState();
   await queueApply(state);
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !changes[STORAGE_KEY]) return;
+  if (area !== 'local') return;
+
+  if (changes[LANGUAGE_KEY]) {
+    initI18n().then(async () => {
+      const state = await getState();
+      queueApply(state);
+    });
+  }
+
+  if (!changes[STORAGE_KEY]) return;
   const next = changes[STORAGE_KEY].newValue;
-  getState().then((state) => {
+  getState().then(async (state) => {
+    await i18nReady;
     if (next) queueApply(state);
   });
 });
@@ -219,23 +234,24 @@ chrome.storage.onChanged.addListener((changes, area) => {
 function describeProxyError(error) {
   const raw = String(error || '');
   if (raw.includes('ERR_PROXY_CERTIFICATE_INVALID')) {
-    return '上游 HTTPS 代理证书不受信任（ERR_PROXY_CERTIFICATE_INVALID）。请改用 HTTP 协议，或在系统中信任该代理证书；扩展 API 无法忽略代理证书校验。';
+    return t('bg_proxy_error_cert');
   }
   if (raw.includes('ERR_PROXY_CONNECTION_FAILED')) {
-    return '无法连接代理服务器（ERR_PROXY_CONNECTION_FAILED），请检查地址、端口与协议是否正确。';
+    return t('bg_proxy_error_connection');
   }
   if (raw.includes('ERR_TUNNEL_CONNECTION_FAILED')) {
-    return '代理隧道建立失败（ERR_TUNNEL_CONNECTION_FAILED），请确认代理允许 CONNECT 且认证信息正确。';
+    return t('bg_proxy_error_tunnel');
   }
   if (raw.includes('ERR_PROXY_AUTH')) {
-    return '代理要求认证，请检查用户名和密码。';
+    return t('bg_proxy_error_auth');
   }
-  return `代理连接错误：${raw || '未知错误'}`;
+  return t('bg_proxy_error_generic', { error: raw || t('common_unknown') });
 }
 
 let lastProxyError = { message: '', at: 0 };
 
-chrome.proxy.onProxyError.addListener((details) => {
+chrome.proxy.onProxyError.addListener(async (details) => {
+  await i18nReady;
   const message = describeProxyError(details.error);
   const now = Date.now();
   // 同一个错误短时间内可能触发多次，做一下节流。
@@ -330,6 +346,7 @@ chrome.webRequest.onAuthRequired.addListener(
 
 (async function boot() {
   try {
+    await i18nReady;
     const state = await getState();
     const current = await proxyGet();
     if (current.levelOfControl !== 'controlled_by_this_extension') {

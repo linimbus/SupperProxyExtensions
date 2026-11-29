@@ -1,0 +1,986 @@
+{
+  "ext_name": {
+    "message": "SupperProxy"
+  },
+  "ext_desc": {
+    "message": "Переключение между режимами «Прямой», «Системный прокси», «Прокси» и «Правила» в Chrome / Edge. Поддерживает несколько профилей прокси, HTTP / HTTPS / SOCKS5, аутентификацию прокси и наборы доменных правил."
+  },
+  "app_tagline": {
+    "message": "Настройка прокси · Chrome / Edge"
+  },
+  "page_options_title": {
+    "message": "SupperProxy · Настройка прокси"
+  },
+  "page_rule_set_title": {
+    "message": "Набор правил · SupperProxy"
+  },
+  "page_popup_title": {
+    "message": "SupperProxy"
+  },
+  "footer_local_only": {
+    "message": "Настройки прокси хранятся только в этом браузере"
+  },
+  "footer_rule_set_page": {
+    "message": "Страница набора правил"
+  },
+  "common_cancel": {
+    "message": "Отмена"
+  },
+  "common_save": {
+    "message": "Сохранить"
+  },
+  "common_delete": {
+    "message": "Удалить"
+  },
+  "common_edit": {
+    "message": "Изменить"
+  },
+  "common_close": {
+    "message": "Закрыть"
+  },
+  "common_import": {
+    "message": "Импорт"
+  },
+  "common_export": {
+    "message": "Экспорт"
+  },
+  "common_add": {
+    "message": "Добавить"
+  },
+  "common_back": {
+    "message": "Назад к настройкам"
+  },
+  "common_loading": {
+    "message": "Загрузка…"
+  },
+  "common_unknown": {
+    "message": "Неизвестно"
+  },
+  "common_optional": {
+    "message": "необязательно"
+  },
+  "common_direct": {
+    "message": "Прямой"
+  },
+  "common_system": {
+    "message": "Системный прокси"
+  },
+  "common_system_unsupported": {
+    "message": "Системный прокси (не поддерживается PAC)"
+  },
+  "common_yes": {
+    "message": "Да"
+  },
+  "common_no": {
+    "message": "Нет"
+  },
+  "language_title": {
+    "message": "Язык"
+  },
+  "language_desc": {
+    "message": "Следовать языку браузера или выбрать язык для этого расширения."
+  },
+  "language_auto": {
+    "message": "Как в браузере"
+  },
+  "language_en": {
+    "message": "English"
+  },
+  "language_de": {
+    "message": "Deutsch"
+  },
+  "language_fr": {
+    "message": "Français"
+  },
+  "language_ja": {
+    "message": "日本語"
+  },
+  "language_ko": {
+    "message": "한국어"
+  },
+  "language_zh_cn": {
+    "message": "简体中文"
+  },
+  "language_zh_tw": {
+    "message": "繁體中文"
+  },
+  "language_ru": {
+    "message": "Русский"
+  },
+  "language_saved": {
+    "message": "Язык обновлён"
+  },
+  "modes_title": {
+    "message": "Режим работы"
+  },
+  "modes_desc": {
+    "message": "Выберите, как маршрутизируется трафик браузера. Изменения вступают в силу сразу."
+  },
+  "mode_direct": {
+    "message": "Прямой"
+  },
+  "mode_direct_desc": {
+    "message": "Весь трафик идёт в обход прокси"
+  },
+  "mode_system": {
+    "message": "Системный прокси"
+  },
+  "mode_system_desc": {
+    "message": "Использовать настройки прокси операционной системы"
+  },
+  "mode_manual": {
+    "message": "Режим прокси"
+  },
+  "mode_manual_desc": {
+    "message": "Использовать выбранный профиль прокси"
+  },
+  "mode_rules": {
+    "message": "Режим правил"
+  },
+  "mode_rules_desc": {
+    "message": "Маршрутизировать трафик по наборам доменных правил"
+  },
+  "mode_note_direct": {
+    "message": "В прямом режиме браузер не использует прокси."
+  },
+  "mode_note_system": {
+    "message": "В режиме системного прокси браузер использует настройки прокси операционной системы."
+  },
+  "mode_note_manual_missing": {
+    "message": "В режиме прокси нет доступных профилей. Сначала создайте профиль."
+  },
+  "mode_note_manual_using": {
+    "message": "Используется: {name} ({protocol} {endpoint})"
+  },
+  "mode_note_rules_missing_target": {
+    "message": "Профиль, привязанный к цели для неподходящих правил, больше не существует. Выберите другую цель."
+  },
+  "mode_note_rules_no_enabled": {
+    "message": "В режиме правил нет включённых наборов. Весь трафик использует {fallback}."
+  },
+  "mode_note_rules_using": {
+    "message": "Режим правил: наборов — {count}; трафик без совпадений использует {fallback}."
+  },
+  "mode_switched": {
+    "message": "Переключено на {mode}"
+  },
+  "mode_rules_switched_no_sets": {
+    "message": "Включён режим правил (нет активных наборов)"
+  },
+  "profiles_title": {
+    "message": "Профили прокси"
+  },
+  "profiles_desc": {
+    "message": "Сохраняйте несколько вышестоящих прокси. Нажмите на профиль, чтобы использовать его, или назначьте его целью для неподходящих правил."
+  },
+  "profiles_import": {
+    "message": "Импорт"
+  },
+  "profiles_export": {
+    "message": "Экспорт"
+  },
+  "profiles_new": {
+    "message": "+ Новый профиль"
+  },
+  "profiles_empty": {
+    "message": "Профилей прокси пока нет"
+  },
+  "profiles_empty_action": {
+    "message": "Создать первый профиль"
+  },
+  "profiles_note_cache": {
+    "message": "Совет: Chrome кэширует учётные данные прокси. Если после смены учётной записи используется старый пароль, перезапустите браузер."
+  },
+  "profiles_note_import_export": {
+    "message": "Импорт и экспорт используют файлы JSON. Экспортированные файлы содержат имена пользователей и пароли прокси в открытом виде. Храните их в безопасности."
+  },
+  "profile_new_title": {
+    "message": "Новый профиль"
+  },
+  "profile_edit_title": {
+    "message": "Редактировать профиль"
+  },
+  "profile_dialog_desc": {
+    "message": "Введите данные вышестоящего прокси-сервера"
+  },
+  "profile_name": {
+    "message": "Название профиля"
+  },
+  "profile_name_placeholder": {
+    "message": "напр. Офисный прокси"
+  },
+  "profile_protocol": {
+    "message": "Протокол вышестоящего прокси"
+  },
+  "profile_protocol_http": {
+    "message": "HTTP"
+  },
+  "profile_protocol_https": {
+    "message": "HTTPS (TLS до прокси)"
+  },
+  "profile_protocol_socks5": {
+    "message": "SOCKS5"
+  },
+  "profile_protocol_hint": {
+    "message": "Для обычного HTTP-прокси выберите <code>HTTP</code>. Выбирайте <code>HTTPS</code>, только если сам прокси использует TLS. Неверный выбор приводит к <code>ERR_PROXY_CERTIFICATE_INVALID</code> или сбоям подключения."
+  },
+  "profile_host": {
+    "message": "Адрес сервера"
+  },
+  "profile_host_placeholder": {
+    "message": "proxy.example.com или 10.0.0.1"
+  },
+  "profile_port": {
+    "message": "Порт"
+  },
+  "profile_username": {
+    "message": "Имя пользователя"
+  },
+  "profile_password": {
+    "message": "Пароль"
+  },
+  "profile_username_placeholder": {
+    "message": "Оставьте пустым, если аутентификация не нужна"
+  },
+  "profile_password_placeholder": {
+    "message": "Оставьте пустым, если аутентификация не нужна"
+  },
+  "profile_show": {
+    "message": "Показать"
+  },
+  "profile_hide": {
+    "message": "Скрыть"
+  },
+  "profile_bypass": {
+    "message": "Адреса без прокси (No Proxy)"
+  },
+  "profile_bypass_hint": {
+    "message": "По одному в строке или через запятую / точку с запятой. Поддерживаются <code>&lt;local&gt;</code>, шаблоны вроде <code>*.example.com</code> и CIDR вроде <code>192.168.0.0/16</code>."
+  },
+  "profile_tls_legend": {
+    "message": "TLS до вышестоящего прокси (требуется локальный помощник прокси)"
+  },
+  "profile_tls_min": {
+    "message": "Минимальная версия TLS"
+  },
+  "profile_tls_default": {
+    "message": "По умолчанию в браузере"
+  },
+  "profile_tls_hint": {
+    "message": "Сохраняется вместе с профилем. Действует только с локальным помощником прокси; само расширение не меняет поведение браузера."
+  },
+  "profile_tls_warn": {
+    "message": "Chrome / Edge всегда проверяет сертификат вышестоящего HTTPS-прокси. Самоподписанный сертификат вызывает <code>ERR_PROXY_CERTIFICATE_INVALID</code>; используйте HTTP или добавьте сертификат в системное хранилище доверенных."
+  },
+  "profile_save": {
+    "message": "Сохранить профиль"
+  },
+  "profile_badge_auth": {
+    "message": "Аутентификация"
+  },
+  "profile_badge_tls": {
+    "message": "TLS {version}"
+  },
+  "profile_badge_default": {
+    "message": "По умолчанию"
+  },
+  "profile_badge_default_title": {
+    "message": "Используется, когда ни одно правило не совпало"
+  },
+  "profile_meta_bypass": {
+    "message": "Правил обхода: {count}"
+  },
+  "profile_meta_no_bypass": {
+    "message": "Нет правил обхода"
+  },
+  "profile_meta_auth": {
+    "message": "Аутентификация на прокси"
+  },
+  "profile_meta_no_auth": {
+    "message": "Без аутентификации"
+  },
+  "profile_created": {
+    "message": "Профиль создан"
+  },
+  "profile_updated": {
+    "message": "Профиль обновлён"
+  },
+  "profile_enabled_toast": {
+    "message": "Включён «{name}»"
+  },
+  "profile_default_toast": {
+    "message": "«{name}» назначен целью для неподходящих правил"
+  },
+  "profile_confirm_delete": {
+    "message": "Удалить профиль «{name}»? Это действие нельзя отменить."
+  },
+  "profile_confirm_delete_with_notes": {
+    "message": "Удалить профиль «{name}»?\n\n{notes}"
+  },
+  "profile_delete_note_sets": {
+    "message": "Наборов правил, использующих этот профиль: {count}. Они будут переключены на «Прямой»."
+  },
+  "profile_delete_note_fallback": {
+    "message": "Цель для неподходящих правил использует этот профиль и будет изменена автоматически."
+  },
+  "profile_deleted": {
+    "message": "Удалён «{name}»"
+  },
+  "profile_deleted_with_extras": {
+    "message": "Удалён «{name}» — {extras}"
+  },
+  "profile_delete_extra_sets": {
+    "message": "Наборов переключено на «Прямой»: {count}"
+  },
+  "profile_delete_extra_fallback": {
+    "message": "Цель для неподходящих правил обновлена"
+  },
+  "profile_export_confirm_credentials": {
+    "message": "Экспорт будет содержать имена пользователей и пароли прокси в открытом виде. Храните файл в безопасности.\n\nПродолжить?"
+  },
+  "profile_export_empty": {
+    "message": "Нет профилей для экспорта"
+  },
+  "profile_exported": {
+    "message": "Экспортировано профилей: {count}"
+  },
+  "profile_import_too_large": {
+    "message": "Файл слишком большой. Максимальный размер — 2 МБ."
+  },
+  "profile_import_bad_json": {
+    "message": "Не удалось разобрать JSON. Проверьте содержимое файла."
+  },
+  "profile_import_bad_format": {
+    "message": "Неверный формат файла: отсутствует массив profiles"
+  },
+  "profile_import_too_many": {
+    "message": "За один раз можно импортировать не более {count} профилей"
+  },
+  "profile_import_none": {
+    "message": "Не удалось импортировать ни одного профиля (пропущено {count})"
+  },
+  "profile_import_empty": {
+    "message": "Файл не содержит профилей"
+  },
+  "profile_import_found": {
+    "message": "Найдено профилей для импорта: {count}."
+  },
+  "profile_import_skipped": {
+    "message": "Пропущено неверных или повторяющихся элементов: {count}."
+  },
+  "profile_import_confirm": {
+    "message": "{summary}\n\nИмпортированные профили будут добавлены к существующему списку. Продолжить?"
+  },
+  "profile_imported": {
+    "message": "Импортировано профилей: {count}"
+  },
+  "profile_name_required": {
+    "message": "Введите название профиля"
+  },
+  "profile_host_required": {
+    "message": "Введите адрес прокси-сервера"
+  },
+  "profile_host_format": {
+    "message": "Введите только имя хоста или IP; без протокола, порта и пути"
+  },
+  "profile_host_ascii": {
+    "message": "Адрес сервера поддерживает только ASCII-имена хостов, IPv4 или IPv6 (для IDN-домены используйте Punycode)"
+  },
+  "profile_port_range": {
+    "message": "Порт должен быть целым числом от 1 до 65535"
+  },
+  "profile_password_needs_username": {
+    "message": "Если задан пароль, необходимо указать имя пользователя"
+  },
+  "rules_title": {
+    "message": "Доменные правила"
+  },
+  "rules_desc": {
+    "message": "Маршрутизировать трафик по наборам правил в режиме правил. Каждый набор можно включать, отключать и вести независимо."
+  },
+  "rules_import_sets": {
+    "message": "Импорт наборов"
+  },
+  "rules_export_sets": {
+    "message": "Экспорт наборов"
+  },
+  "rules_new_set": {
+    "message": "+ Новый набор"
+  },
+  "rules_empty": {
+    "message": "Наборов правил пока нет."
+  },
+  "rules_empty_action": {
+    "message": "Создать первый набор"
+  },
+  "rules_default_label": {
+    "message": "Когда ни одно правило не совпало"
+  },
+  "rules_default_hint_direct": {
+    "message": "Домены, не попавшие ни в один набор, подключаются напрямую."
+  },
+  "rules_default_hint_using": {
+    "message": "Домены, не попавшие ни в один набор, используют «{name}»."
+  },
+  "rules_default_hint_missing": {
+    "message": "Профиль для цели неподходящих правил больше не существует. Выберите другую цель."
+  },
+  "rules_default_updated": {
+    "message": "Цель для неподходящих правил обновлена"
+  },
+  "rules_domains_count": {
+    "message": "Доменов: {count}"
+  },
+  "rules_target_missing": {
+    "message": "⚠ Профиль удалён"
+  },
+  "rules_enabled": {
+    "message": "Включён"
+  },
+  "rules_disabled": {
+    "message": "Отключён"
+  },
+  "rules_meta_enabled": {
+    "message": "Участвует в режиме правил"
+  },
+  "rules_meta_disabled": {
+    "message": "Сейчас исключён из режима правил"
+  },
+  "rules_toggle": {
+    "message": "Включить"
+  },
+  "rules_manage": {
+    "message": "Управление доменами"
+  },
+  "rules_rename": {
+    "message": "Переименовать"
+  },
+  "rules_toggle_on": {
+    "message": "Набор правил включён"
+  },
+  "rules_toggle_off": {
+    "message": "Набор правил отключён"
+  },
+  "rules_confirm_delete": {
+    "message": "Удалить набор правил «{name}» и его домены ({count})? Это действие нельзя отменить."
+  },
+  "rules_deleted": {
+    "message": "Удалён набор «{name}»"
+  },
+  "rules_dialog_new": {
+    "message": "Новый набор правил"
+  },
+  "rules_dialog_rename": {
+    "message": "Переименовать набор правил"
+  },
+  "rules_dialog_desc": {
+    "message": "Название набора обозначает эту группу доменов"
+  },
+  "rules_name": {
+    "message": "Название набора"
+  },
+  "rules_name_placeholder": {
+    "message": "напр. Сервисы Google"
+  },
+  "rules_name_hint": {
+    "message": "После создания набора выберите его цель и добавьте домены на отдельной странице."
+  },
+  "rules_created": {
+    "message": "Набор правил создан"
+  },
+  "rules_renamed": {
+    "message": "Набор правил переименован"
+  },
+  "rules_name_required": {
+    "message": "Введите название набора"
+  },
+  "rules_name_too_long": {
+    "message": "Название должно содержать не более 40 символов"
+  },
+  "rules_name_duplicate": {
+    "message": "Набор правил с таким названием уже существует"
+  },
+  "rules_note_manage": {
+    "message": "Нажмите «Управление доменами», чтобы открыть отдельную страницу набора для добавления, редактирования, поиска и импорта / экспорта доменов. «Импорт наборов / Экспорт наборов» создаёт резервную копию всех наборов сразу."
+  },
+  "rules_note_matching": {
+    "message": "Правила сопоставляются по степени конкретности, напр. <code>mail.google.com</code> раньше <code>*.google.com</code>; <code>domain.com</code> соответствует себе и поддоменам, <code>*.google.*</code> соответствует <code>www.google.co.uk</code>. Для доменов без совпадений используется цель, выбранная выше."
+  },
+  "rules_note_system": {
+    "message": "PAC в Chrome / Edge не может переключаться на системный прокси по домену, поэтому наборы и цель для неподходящих правил могут использовать только «Прямой» или профиль прокси. Чтобы использовать системный прокси, переключите режим работы на «Системный прокси»."
+  },
+  "rules_export_empty": {
+    "message": "Нет наборов правил для экспорта"
+  },
+  "rules_exported": {
+    "message": "Экспортировано наборов правил: {count}"
+  },
+  "rules_import_bad_format": {
+    "message": "Неверный формат файла: отсутствует массив ruleSets"
+  },
+  "rules_import_domains_array": {
+    "message": "Импортируйте массивы доменов на отдельной странице набора"
+  },
+  "rules_import_too_many": {
+    "message": "За один раз можно импортировать не более {count} наборов правил"
+  },
+  "rules_import_none": {
+    "message": "Файл не содержит наборов правил для импорта"
+  },
+  "rules_import_too_many_domains": {
+    "message": "За один раз можно импортировать не более {count} доменов"
+  },
+  "rules_import_confirm": {
+    "message": "{summary}\n\nУ наборов с тем же названием будут заменены домены, цель и состояние включения. Продолжить?"
+  },
+  "rules_imported": {
+    "message": "Импортировано наборов правил: {count}"
+  },
+  "rules_target_fallback": {
+    "message": "Профиль «{wanted}» не найден; привязан к «{profile}»"
+  },
+  "rules_target_no_profile": {
+    "message": "Нет доступных профилей прокси; выбрано «Прямой»"
+  },
+  "rules_target_system_unsupported": {
+    "message": "PAC не может переключаться на системный прокси по домену; выбрано «Прямой»"
+  },
+  "rule_empty": {
+    "message": "Введите домен, напр. *.google.com"
+  },
+  "rule_too_long": {
+    "message": "Домен слишком длинный (максимум 253 символа)"
+  },
+  "rule_wildcard_all": {
+    "message": "Одиночный * совпадёт с любым доменом. Используйте более конкретное правило."
+  },
+  "rule_leading_wildcard": {
+    "message": "Ведущий шаблон должен быть записан как *.example.com"
+  },
+  "rule_chars": {
+    "message": "Допускаются только буквы, цифры, точки, дефисы, подчёркивания и *"
+  },
+  "rule_dots": {
+    "message": "Неверный домен: проверьте расположение точек"
+  },
+  "rule_labels": {
+    "message": "Неверный домен: удалите пустые метки"
+  },
+  "rule_set_not_found_title": {
+    "message": "Набор правил не найден"
+  },
+  "rule_set_not_found_desc": {
+    "message": "Возможно, этот набор правил был удалён. Вернитесь в настройки, чтобы проверить."
+  },
+  "rule_set_sub": {
+    "message": "Доменов: {count} · {state}"
+  },
+  "rule_set_state_enabled": {
+    "message": "Включён"
+  },
+  "rule_set_state_disabled": {
+    "message": "Отключён"
+  },
+  "rule_set_domains_title": {
+    "message": "Домены"
+  },
+  "rule_set_domains_desc": {
+    "message": "Добавляйте, изменяйте и ищите домены в этом наборе. Изменения сохраняются сразу."
+  },
+  "rule_set_target_label": {
+    "message": "Цель"
+  },
+  "rule_set_target_direct_hint": {
+    "message": "Совпадающие домены подключаются напрямую, без прокси."
+  },
+  "rule_set_target_using_hint": {
+    "message": "Совпадающие домены используют «{name}»; список No Proxy этого профиля при этом действует."
+  },
+  "rule_set_target_missing_hint": {
+    "message": "Привязанный профиль прокси больше не существует. Набор неактивен, пока вы не выберете другую цель."
+  },
+  "rule_set_disabled_note": {
+    "message": "Этот набор отключён. Домены и настройки сохраняются как обычно, но исключены из режима правил."
+  },
+  "rule_set_add_placeholder": {
+    "message": "*.google.com"
+  },
+  "rule_set_add_button": {
+    "message": "Добавить домен"
+  },
+  "rule_set_filter_placeholder": {
+    "message": "Поиск доменов…"
+  },
+  "rule_set_count": {
+    "message": "Доменов: {count}"
+  },
+  "rule_set_count_filtered": {
+    "message": "Доменов: {visible} / {total}"
+  },
+  "rule_set_empty": {
+    "message": "В этом наборе пока нет доменов. Введите домен выше и нажмите «Добавить домен»."
+  },
+  "rule_set_empty_filtered": {
+    "message": "Подходящих доменов нет."
+  },
+  "rule_set_note_matching": {
+    "message": "Домен может принадлежать только одному набору. Правила сопоставляются по степени конкретности, напр. <code>mail.google.com</code> раньше <code>*.google.com</code>; <code>domain.com</code> соответствует себе и поддоменам, <code>*.google.*</code> соответствует <code>www.google.co.uk</code>."
+  },
+  "rule_set_note_import_export": {
+    "message": "Экспорт создаёт файл JSON для этого набора. Импорт файла набора заменяет его домены, цель и состояние включения; импорт массива строк добавляет домены."
+  },
+  "rule_set_import_export_hint": {
+    "message": "Файлы наборов объединяются по названию и восстанавливают цель; массивы добавляют домены в текущий набор."
+  },
+  "rule_set_exported": {
+    "message": "Экспортирован «{name}»"
+  },
+  "rule_set_import_confirm_append": {
+    "message": "Найдено доменов для импорта: {count}. Добавить их в «{name}»?"
+  },
+  "rule_set_import_confirm_replace": {
+    "message": "Заменить домены ({total}) в «{name}» на импортированные домены ({count})?"
+  },
+  "rule_set_import_skipped_invalid": {
+    "message": "Пропущено неверных элементов: {count}."
+  },
+  "rule_set_import_skipped_duplicate": {
+    "message": "Пропущено повторяющихся элементов: {count}."
+  },
+  "rule_set_import_target_update": {
+    "message": "Цель набора также будет обновлена."
+  },
+  "rule_set_import_enabled_update": {
+    "message": "Состояние включения набора также будет обновлено."
+  },
+  "rule_set_import_confirm_suffix": {
+    "message": "Продолжить?"
+  },
+  "rule_set_imported_append": {
+    "message": "Импортировано доменов в «{name}»: {count}"
+  },
+  "rule_set_imported_replace": {
+    "message": "«{name}» заменён на домены ({count})"
+  },
+  "rule_set_import_too_large": {
+    "message": "Файл слишком большой. Максимальный размер — 2 МБ."
+  },
+  "rule_set_import_bad_json": {
+    "message": "Не удалось разобрать JSON. Проверьте содержимое файла."
+  },
+  "rule_set_import_no_domains_array": {
+    "message": "Неверный формат файла: отсутствует массив domains"
+  },
+  "rule_set_import_no_match": {
+    "message": "В файле не найден набор правил с таким названием"
+  },
+  "rule_set_import_none": {
+    "message": "Нет доменов для импорта (неверных — {invalid}, повторяющихся — {duplicate})"
+  },
+  "rule_set_import_empty_file": {
+    "message": "Файл не содержит доменов"
+  },
+  "rule_set_domain_added": {
+    "message": "Добавлен домен {domain}"
+  },
+  "rule_set_domain_updated": {
+    "message": "Домен обновлён"
+  },
+  "rule_set_domain_deleted": {
+    "message": "Удалён домен {domain}"
+  },
+  "rule_set_target_updated": {
+    "message": "Цель обновлена"
+  },
+  "rule_set_domain_current": {
+    "message": "Этот домен уже есть в текущем наборе"
+  },
+  "rule_set_domain_other": {
+    "message": "Этот домен уже есть в «{name}»"
+  },
+  "rule_set_domain_conflict": {
+    "message": "Этот домен уже существует в другом правиле"
+  },
+  "rule_set_doc_title": {
+    "message": "{name} · SupperProxy"
+  },
+  "popup_manage": {
+    "message": "Управление"
+  },
+  "popup_open_options": {
+    "message": "Настройки"
+  },
+  "popup_section_title": {
+    "message": "Профили прокси"
+  },
+  "popup_count": {
+    "message": "{count}"
+  },
+  "popup_empty": {
+    "message": "Профилей прокси пока нет"
+  },
+  "popup_empty_action": {
+    "message": "Новый профиль"
+  },
+  "popup_brand_manual": {
+    "message": "Режим прокси · {name}"
+  },
+  "popup_brand_rules": {
+    "message": "Режим правил · наборов: {count}"
+  },
+  "popup_brand_rules_none": {
+    "message": "Режим правил · нет включённых наборов"
+  },
+  "popup_auth": {
+    "message": "Настроена аутентификация"
+  },
+  "popup_tls": {
+    "message": "TLS {version}"
+  },
+  "popup_default_badge": {
+    "message": "По умолчанию"
+  },
+  "popup_default_badge_title": {
+    "message": "Используется, когда ни одно правило не совпало"
+  },
+  "popup_foot_manual": {
+    "message": "Активно · {name}"
+  },
+  "popup_foot_system": {
+    "message": "Активно · по системным настройкам"
+  },
+  "popup_foot_direct": {
+    "message": "Активно · напрямую"
+  },
+  "popup_foot_rules": {
+    "message": "Активно · режим правил (наборов: {count})"
+  },
+  "popup_foot_rules_none": {
+    "message": "Активно · режим правил"
+  },
+  "popup_failed": {
+    "message": "Не удалось применить настройки прокси"
+  },
+  "popup_warning_other": {
+    "message": "Настройками прокси управляет другое расширение. Переключение может не сработать."
+  },
+  "popup_warning_locked": {
+    "message": "Настройки прокси заблокированы политикой. Это расширение не может их изменить."
+  },
+  "popup_no_profiles": {
+    "message": "Сначала создайте профиль прокси"
+  },
+  "popup_rules_no_sets": {
+    "message": "Включён режим правил (нет активных наборов)"
+  },
+  "popup_default_set": {
+    "message": "«{name}» назначен целью для неподходящих правил"
+  },
+  "popup_switched": {
+    "message": "Переключено на «{name}»"
+  },
+  "backup_title": {
+    "message": "Резервное копирование и восстановление"
+  },
+  "backup_desc": {
+    "message": "Экспорт или импорт всех настроек: профилей прокси, режима работы, наборов правил и цели для неподходящих правил."
+  },
+  "backup_import_all": {
+    "message": "Импорт всех настроек"
+  },
+  "backup_export_all": {
+    "message": "Экспорт всех настроек"
+  },
+  "backup_warning": {
+    "message": "Полная резервная копия содержит имена пользователей и пароли прокси в открытом виде. Храните и передавайте её только на доверенных устройствах."
+  },
+  "backup_export_confirm": {
+    "message": "Экспорт будет содержать имена пользователей и пароли прокси в открытом виде. Храните файл в безопасности.\n\nЭкспортировать все настройки?"
+  },
+  "backup_exported": {
+    "message": "Все настройки экспортированы"
+  },
+  "backup_import_confirm": {
+    "message": "Импорт перезапишет все текущие настройки, включая профили прокси, режим работы, наборы правил и цель для неподходящих правил.\n\nПродолжить?"
+  },
+  "backup_imported": {
+    "message": "Все настройки импортированы"
+  },
+  "backup_error_too_large": {
+    "message": "Файл слишком большой. Максимальный размер — 5 МБ."
+  },
+  "backup_error_bad_json": {
+    "message": "Не удалось разобрать JSON. Проверьте содержимое файла."
+  },
+  "backup_error_format": {
+    "message": "Неверный файл резервной копии. Выберите файл, созданный через «Экспорт всех настроек»."
+  },
+  "status_reading": {
+    "message": "Загрузка…"
+  },
+  "status_section_title": {
+    "message": "Состояние среды выполнения"
+  },
+  "status_section_desc": {
+    "message": "Текущее состояние управления прокси и последний применённый результат."
+  },
+  "status_current_mode": {
+    "message": "Текущий режим"
+  },
+  "status_control": {
+    "message": "Состояние управления"
+  },
+  "status_last_apply": {
+    "message": "Последний результат"
+  },
+  "status_time": {
+    "message": "Время"
+  },
+  "status_controlled_by_this": {
+    "message": "Управляется этим расширением"
+  },
+  "status_controllable": {
+    "message": "Не управляется"
+  },
+  "status_controlled_by_other": {
+    "message": "Управляется другим расширением"
+  },
+  "status_not_controllable": {
+    "message": "Заблокировано политикой"
+  },
+  "status_warning_other": {
+    "message": "Настройками прокси управляет другое расширение. Переключение может не сработать."
+  },
+  "status_warning_locked": {
+    "message": "Настройки прокси заблокированы политикой. Это расширение не может их изменить."
+  },
+  "status_apply_failed": {
+    "message": "Не удалось применить настройки прокси"
+  },
+  "status_mode_manual": {
+    "message": "Режим прокси · {name}"
+  },
+  "status_mode_rules": {
+    "message": "Режим правил · наборов: {count}"
+  },
+  "status_mode_rules_none": {
+    "message": "Режим правил"
+  },
+  "state_direct": {
+    "message": "Прямой · весь трафик идёт в обход прокси"
+  },
+  "state_system": {
+    "message": "Системный прокси · по настройкам операционной системы"
+  },
+  "state_manual": {
+    "message": "Режим прокси · {name} ({protocol} {endpoint})"
+  },
+  "state_manual_no_profile": {
+    "message": "Режим прокси · профиль не выбран"
+  },
+  "state_rules": {
+    "message": "Режим правил · наборов: {count} (без совпадений: {fallback})"
+  },
+  "state_rules_none": {
+    "message": "Режим правил · нет включённых наборов ({fallback})"
+  },
+  "state_target_deleted": {
+    "message": "Прямой (привязанный профиль удалён)"
+  },
+  "state_target_direct": {
+    "message": "Прямой"
+  },
+  "bg_no_profile": {
+    "message": "Нет доступных профилей прокси"
+  },
+  "bg_missing_host": {
+    "message": "В текущем профиле не указан адрес прокси-сервера"
+  },
+  "bg_invalid_port": {
+    "message": "В текущем профиле неверный порт"
+  },
+  "bg_invalid_endpoint": {
+    "message": "В текущем профиле отсутствует корректный адрес или порт"
+  },
+  "bg_rules_fallback_deleted": {
+    "message": "Профиль, привязанный к цели для неподходящих правил, был удалён. Выберите другую цель."
+  },
+  "bg_rules_fallback_invalid": {
+    "message": "У профиля, привязанного к цели для неподходящих правил, нет корректного адреса или порта"
+  },
+  "bg_controlled_by_other": {
+    "message": "Настройками прокси управляет другое расширение. Сначала отключите другие расширения прокси."
+  },
+  "bg_not_controllable": {
+    "message": "Настройки прокси заблокированы системной политикой и не могут быть изменены"
+  },
+  "bg_proxy_error_generic": {
+    "message": "Ошибка подключения к прокси: {error}"
+  },
+  "bg_proxy_error_cert": {
+    "message": "Сертификат вышестоящего HTTPS-прокси не является доверенным (ERR_PROXY_CERTIFICATE_INVALID). Используйте HTTP или добавьте сертификат прокси в системное хранилище доверенных. Расширения не могут отключить проверку сертификата прокси."
+  },
+  "bg_proxy_error_connection": {
+    "message": "Не удаётся подключиться к прокси-серверу (ERR_PROXY_CONNECTION_FAILED). Проверьте адрес, порт и протокол."
+  },
+  "bg_proxy_error_tunnel": {
+    "message": "Не удалось установить туннель через прокси (ERR_TUNNEL_CONNECTION_FAILED). Убедитесь, что прокси разрешает CONNECT и учётные данные верны."
+  },
+  "bg_proxy_error_auth": {
+    "message": "Прокси требует аутентификации. Проверьте имя пользователя и пароль."
+  },
+  "bg_apply_failed_badge": {
+    "message": "SupperProxy · не удалось применить настройки прокси"
+  },
+  "proxy_number": {
+    "message": "Прокси {number}"
+  },
+  "imported_profile_name": {
+    "message": "Импортированный профиль {number}"
+  },
+  "imported_set_name": {
+    "message": "Импортированный набор {number}"
+  },
+  "rules_import_found": {
+    "message": "Найдено наборов: {total} (новых: {added}, обновлено: {updated})."
+  },
+  "rules_import_domains": {
+    "message": "Можно импортировать доменов: {count}."
+  },
+  "rules_import_skipped_invalid": {
+    "message": "Пропущено недопустимых доменов: {count}."
+  },
+  "rules_import_skipped_duplicate": {
+    "message": "Пропущено повторяющихся доменов в файле: {count}."
+  },
+  "rules_import_skipped_other": {
+    "message": "Пропущено доменов, уже используемых другими наборами: {count}."
+  },
+  "popup_not_controlled": {
+    "message": "Прокси не полностью контролируется"
+  },
+  "popup_load_failed": {
+    "message": "Ошибка загрузки"
+  },
+  "rule_set_generic_title": {
+    "message": "Набор правил"
+  },
+  "rule_set_page_sub": {
+    "message": "Управление доменами и назначением набора"
+  },
+  "rule_set_default_name": {
+    "message": "Набор правил {number}"
+  },
+  "rule_set_migrated_name": {
+    "message": "Правила {name}"
+  },
+  "profile_endpoint_unknown": {
+    "message": "Адрес не указан"
+  },
+  "bg_pac_default_invalid": {
+    "message": "Профиль назначения для несопоставленных правил недействителен"
+  },
+  "popup_mode_system": {
+    "message": "Системный"
+  }
+}
