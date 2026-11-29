@@ -1,0 +1,35 @@
+{
+  "app": "SupperProxy",
+  "type": "rule-sets",
+  "schema": 1,
+  "enabled": true,
+  "defaultTarget": {
+    "mode": "manual",
+    "profileName": "公司代理"
+  },
+  "ruleSets": [
+    {
+      "name": "Google 服务",
+      "enabled": true,
+      "target": {
+        "mode": "manual",
+        "profileName": "公司代理"
+      },
+      "domains": [
+        "*.google.com",
+        "*.google.*"
+      ]
+    },
+    {
+      "name": "直连站点",
+      "enabled": true,
+      "target": {
+        "mode": "direct"
+      },
+      "domains": [
+        "direct.example.com",
+        "*.internal.example.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SupperProxy · 代理配置</title>
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-head">
+        <div class="brand">
+          <img src="icons/icon128.png" alt="" width="46" height="46" />
+          <div>
+            <h1>SupperProxy</h1>
+            <p>代理配置管理 · 兼容 Chrome / Edge</p>
+          </div>
+        </div>
+        <div class="head-status">
+          <span class="status-dot" id="headDot"></span>
+          <span id="headStatus">正在读取…</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="card">
+          <div class="card-head">
+            <h2>工作模式</h2>
+            <p>选择浏览器流量的代理方式，修改后立即生效。</p>
+          </div>
+          <div class="mode-grid" role="radiogroup" aria-label="工作模式">
+            <button class="mode-card" data-mode="direct" role="radio" aria-checked="false">
+              <span class="mode-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12h16" />
+                  <path d="m14 6 6 6-6 6" />
+                </svg>
+              </span>
+              <span class="mode-text">
+                <strong>直连</strong>
+                <small>所有流量不经过代理</small>
+              </span>
+              <span class="mode-check" aria-hidden="true"></span>
+            </button>
+            <button class="mode-card" data-mode="system" role="radio" aria-checked="false">
+              <span class="mode-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="13" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </span>
+              <span class="mode-text">
+                <strong>系统代理</strong>
+                <small>跟随操作系统代理设置</small>
+              </span>
+              <span class="mode-check" aria-hidden="true"></span>
+            </button>
+            <button class="mode-card" data-mode="manual" role="radio" aria-checked="false">
+              <span class="mode-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 7h16M4 12h10M4 17h7" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </span>
+              <span class="mode-text">
+                <strong>代理模式</strong>
+                <small>使用选中的代理配置</small>
+              </span>
+              <span class="mode-check" aria-hidden="true"></span>
+            </button>
+            <button class="mode-card" data-mode="rules" role="radio" aria-checked="false">
+              <span class="mode-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 5v3a4 4 0 0 0 4 4h10" />
+                  <path d="M5 19v-3a4 4 0 0 1 4-4h10" />
+                  <path d="m15 8 4 4-4 4" />
+                </svg>
+              </span>
+              <span class="mode-text">
+                <strong>规则模式</strong>
+                <small>按规则集合自动分流</small>
+              </span>
+              <span class="mode-check" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="inline-note" id="modeNote"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-head row">
+            <div>
+              <h2>代理配置</h2>
+              <p>可保存多个上游配置；点击配置即可使用，也可作为规则模式未匹配时的去向。</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost" id="importProfiles" type="button">导入</button>
+              <button class="btn ghost" id="exportProfiles" type="button">导出</button>
+              <button class="btn primary" id="addProfile" type="button">＋ 新建配置</button>
+            </div>
+          </div>
+
+          <div class="profile-list" id="profileList"></div>
+          <div class="empty" id="emptyProfiles" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18M3 12h18" />
+              </svg>
+            </div>
+            <p>还没有代理配置</p>
+            <button class="btn primary small" id="addProfileEmpty" type="button">新建第一个配置</button>
+          </div>
+
+          <p class="inline-note">
+            提示：切换不同账号的配置后，如果浏览器仍使用旧凭据，请重启浏览器（Chrome 会缓存代理认证信息）。
+          </p>
+          <p class="inline-note">
+            导入 / 导出使用 JSON 文件。导出内容包含代理用户名和密码（明文），请妥善保管。
+          </p>
+        </section>
+
+        <section class="card">
+          <div class="card-head row">
+            <div>
+              <h2>域名规则</h2>
+              <p>规则模式下按集合分流；每个集合可以单独启用、停用和维护域名。</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost" id="importRuleSets" type="button" title="导入集合文件">导入集合</button>
+              <button class="btn ghost" id="exportRuleSets" type="button" title="导出全部集合">导出集合</button>
+              <button class="btn primary" id="newRuleSet" type="button">＋ 新建集合</button>
+            </div>
+          </div>
+
+          <div class="ruleset-target rules-default">
+            <label for="rulesDefaultTarget">规则未匹配时</label>
+            <select id="rulesDefaultTarget" aria-label="规则未匹配时的去向"></select>
+            <span class="hint" id="rulesDefaultHint"></span>
+          </div>
+
+          <div class="ruleset-list" id="ruleSetList"></div>
+          <div class="empty" id="emptyRuleSets" hidden>
+            <p>还没有规则集合。</p>
+            <button class="btn primary small" id="newRuleSetEmpty" type="button">新建第一个集合</button>
+          </div>
+
+          <p class="inline-note">
+            点击「管理域名」会打开该集合的独立页面，可添加、修改、查询域名，或单独导入 / 导出该集合。
+            主界面的「导入集合 / 导出集合」用于批量备份全部集合。
+          </p>
+          <p class="inline-note">
+            规则按精确度从高到低匹配，例如 <code>mail.google.com</code> 优先于
+            <code>*.google.com</code>；<code>domain.com</code> 同时匹配自身和子域名，
+            <code>*.google.*</code> 可匹配 <code>www.google.co.uk</code>。未命中的域名使用上方选择的去向。
+          </p>
+          <p class="inline-note">
+            受 Chrome / Edge 扩展 API 限制，PAC 无法按域名切换到「系统代理」，
+            因此集合只能绑定直连或某个代理配置；需要系统代理时请直接切换到系统代理模式。
+          </p>
+        </section>
+
+        <section class="card">
+          <div class="card-head row">
+            <div>
+              <h2>备份与恢复</h2>
+              <p>导出或导入全部配置：代理配置、工作模式、规则集合和未匹配去向。</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost" id="importAllConfig" type="button">导入全部配置</button>
+              <button class="btn primary" id="exportAllConfig" type="button">导出全部配置</button>
+            </div>
+          </div>
+          <p class="inline-note warn">
+            完整备份包含代理用户名和密码（明文），请仅在可信设备上保存和传输。
+          </p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>运行状态</h2>
+            <p>代理设置的当前接管情况与最近一次应用结果。</p>
+          </div>
+          <dl class="status-grid">
+            <div>
+              <dt>当前模式</dt>
+              <dd id="statusMode">—</dd>
+            </div>
+            <div>
+              <dt>控制状态</dt>
+              <dd id="statusControl">—</dd>
+            </div>
+            <div>
+              <dt>最近应用</dt>
+              <dd id="statusMessage">—</dd>
+            </div>
+            <div>
+              <dt>时间</dt>
+              <dd id="statusTime">—</dd>
+            </div>
+          </dl>
+          <p class="inline-note warn" id="statusHint" hidden></p>
+        </section>
+      </main>
+
+      <footer class="page-foot">
+        <span>SupperProxy v1.6.0</span>
+        <span class="sep">·</span>
+        <span>代理配置仅保存在本机浏览器中</span>
+      </footer>
+    </div>
+
+    <dialog id="profileDialog" class="dialog">
+      <form id="profileForm" novalidate>
+        <header class="dialog-head">
+          <div>
+            <h2 id="dialogTitle">新建配置</h2>
+            <p>填写上游代理服务器信息</p>
+          </div>
+          <button class="icon-btn" id="closeDialog" type="button" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="dialog-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="profileName">配置名称</label>
+              <input id="profileName" name="name" type="text" maxlength="40" placeholder="例如：公司代理" autocomplete="off" />
+              <span class="error" data-error-for="name"></span>
+            </div>
+            <div class="field">
+              <label for="protocol">上游协议</label>
+              <select id="protocol" name="protocol">
+                <option value="http">HTTP</option>
+                <option value="https">HTTPS（TLS 连接代理）</option>
+                <option value="socks5">SOCKS5</option>
+              </select>
+              <span class="hint">普通 HTTP 代理请选择 HTTP；只有代理本身启用了 TLS 才选择 HTTPS。选错会出现 ERR_PROXY_CERTIFICATE_INVALID 或连接失败。</span>
+            </div>
+          </div>
+
+          <div class="grid-host">
+            <div class="field">
+              <label for="host">服务器地址</label>
+              <input id="host" name="host" type="text" placeholder="proxy.example.com 或 10.0.0.1" autocomplete="off" spellcheck="false" />
+              <span class="error" data-error-for="host"></span>
+            </div>
+            <div class="field">
+              <label for="port">端口</label>
+              <input id="port" name="port" type="number" min="1" max="65535" inputmode="numeric" placeholder="8080" />
+              <span class="error" data-error-for="port"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="username">用户名 <span class="optional">可选</span></label>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="留空表示无需认证" />
+              <span class="error" data-error-for="username"></span>
+            </div>
+            <div class="field">
+              <label for="password">密码 <span class="optional">可选</span></label>
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="留空表示无需认证" />
+                <button class="reveal" id="togglePassword" type="button">显示</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bypass">不使用代理的地址（No Proxy）</label>
+            <textarea id="bypass" name="bypass" rows="6" spellcheck="false"></textarea>
+            <span class="hint">
+              每行一个，也可用逗号或分号分隔。支持 <code>&lt;local&gt;</code>、通配符
+              <code>*.example.com</code>、CIDR <code>192.168.0.0/16</code>。
+            </span>
+          </div>
+
+          <fieldset class="tls-box" id="tlsBox">
+            <legend>上游 TLS（需本地代理助手）</legend>
+            <div class="field">
+              <label for="tlsMin">最低 TLS 版本</label>
+              <select id="tlsMin" name="tlsMin">
+                <option value="">浏览器默认</option>
+                <option value="1.2">TLS 1.2</option>
+                <option value="1.3">TLS 1.3</option>
+              </select>
+              <span class="hint">
+                该选项会随配置保存，仅在配合本地代理助手时生效；单独使用本扩展时不会改变浏览器行为。
+              </span>
+            </div>
+            <p class="hint warn">
+              Chrome / Edge 始终会校验上游 HTTPS 代理的证书。若代理使用自签名证书，会报
+              <code>ERR_PROXY_CERTIFICATE_INVALID</code>，请改用 HTTP 协议或在系统中信任该证书。
+            </p>
+          </fieldset>
+        </div>
+
+        <footer class="dialog-foot">
+          <button class="btn ghost" id="cancelDialog" type="button">取消</button>
+          <button class="btn primary" type="submit">保存配置</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="ruleSetDialog" class="dialog">
+      <form id="ruleSetForm" novalidate>
+        <header class="dialog-head">
+          <div>
+            <h2 id="ruleSetDialogTitle">新建规则集合</h2>
+            <p>集合名称用于区分不同用途的域名</p>
+          </div>
+          <button class="icon-btn" id="closeRuleSetDialog" type="button" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="dialog-body">
+          <div class="field">
+            <label for="ruleSetName">集合名称</label>
+            <input id="ruleSetName" type="text" maxlength="40" placeholder="例如：Google 服务" autocomplete="off" />
+            <span class="error" id="ruleSetNameError"></span>
+          </div>
+          <p class="hint">创建后可在「绑定去向」中选择直连或某个代理配置，再添加域名。</p>
+        </div>
+
+        <footer class="dialog-foot">
+          <button class="btn ghost" id="cancelRuleSetDialog" type="button">取消</button>
+          <button class="btn primary" type="submit">保存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <input id="importFile" type="file" accept=".json,application/json" hidden />
+    <input id="importRuleSetsFile" type="file" accept=".json,application/json" hidden />
+    <input id="importAllFile" type="file" accept=".json,application/json" hidden />
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

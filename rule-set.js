@@ -1,0 +1,652 @@
+import {
+  STORAGE_KEY,
+  getState,
+  setState,
+  normalizePattern,
+  domainRuleKey,
+  validateRulePattern,
+  profileEndpoint,
+} from './lib/store.js';
+
+const ruleSetName = document.getElementById('ruleSetName');
+const ruleSetSub = document.getElementById('ruleSetSub');
+const notFoundCard = document.getElementById('notFoundCard');
+const ruleSetCard = document.getElementById('ruleSetCard');
+const setTarget = document.getElementById('setTarget');
+const setTargetHint = document.getElementById('setTargetHint');
+const disabledNote = document.getElementById('disabledNote');
+const domainInput = document.getElementById('domainInput');
+const addDomainButton = document.getElementById('addDomain');
+const domainError = document.getElementById('domainError');
+const domainFilter = document.getElementById('domainFilter');
+const domainCount = document.getElementById('domainCount');
+const domainList = document.getElementById('domainList');
+const emptyDomains = document.getElementById('emptyDomains');
+const emptyDomainsText = document.getElementById('emptyDomainsText');
+const importButton = document.getElementById('importDomains');
+const exportButton = document.getElementById('exportDomains');
+const importFile = document.getElementById('importFile');
+const toastEl = document.getElementById('toast');
+
+let state = null;
+let currentSetId = null;
+let toastTimer = null;
+
+/* ------------------------------------------------------------------ */
+
+function showToast(message, isError = false) {
+  toastEl.textContent = message;
+  toastEl.classList.toggle('error', isError);
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+function currentSet() {
+  if (!state) return null;
+  return state.ruleSets.find((set) => set.id === currentSetId) || null;
+}
+
+function targetValue(target) {
+  return target && target.mode === 'manual'
+    ? `manual:${target.profileId}`
+    : 'direct';
+}
+
+function manualTargetLabel(profile, index) {
+  return `代理 ${index + 1} · ${profile.name || profileEndpoint(profile) || '未命名配置'}`;
+}
+
+function showError(message) {
+  domainError.textContent = message || '';
+  domainInput.classList.toggle('invalid', Boolean(message));
+}
+
+/* ------------------------------------------------------------------ */
+/* 渲染                                                                */
+/* ------------------------------------------------------------------ */
+
+function render() {
+  if (!state) return;
+  const set = currentSet();
+
+  if (!set) {
+    ruleSetCard.hidden = true;
+    notFoundCard.hidden = false;
+    ruleSetName.textContent = '规则集合不存在';
+    ruleSetSub.textContent = '该集合可能已被删除';
+    document.title = '规则集合不存在 · SupperProxy';
+    return;
+  }
+
+  notFoundCard.hidden = true;
+  ruleSetCard.hidden = false;
+  ruleSetName.textContent = set.name;
+  ruleSetSub.textContent = `${set.domains.length} 个域名 · ${set.enabled ? '已启用' : '已停用'}`;
+  disabledNote.hidden = set.enabled;
+  document.title = `${set.name} · SupperProxy`;
+
+  renderTarget(set);
+  renderDomains(set);
+}
+
+function renderTarget(set) {
+  setTarget.textContent = '';
+  setTargetHint.classList.remove('warn');
+
+  const addOption = (value, text, disabled = false) => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = text;
+    option.disabled = disabled;
+    setTarget.appendChild(option);
+  };
+
+  addOption('direct', '直连');
+  addOption('system', '系统代理（PAC 不支持按域名切换）', true);
+
+  const currentProfile =
+    set.target.mode === 'manual'
+      ? state.profiles.find((profile) => profile.id === set.target.profileId)
+      : null;
+
+  if (set.target.mode === 'manual' && !currentProfile) {
+    addOption(
+      `manual:${set.target.profileId}`,
+      '⚠ 原绑定的配置已删除，请重新选择'
+    );
+  }
+
+  state.profiles.forEach((profile, index) => {
+    addOption(`manual:${profile.id}`, manualTargetLabel(profile, index));
+  });
+
+  setTarget.value = targetValue(set.target);
+
+  if (set.target.mode === 'manual' && !currentProfile) {
+    setTargetHint.textContent =
+      '绑定的代理配置已不存在，该集合暂不生效，请重新选择。';
+    setTargetHint.classList.add('warn');
+  } else if (currentProfile) {
+    setTargetHint.textContent = `命中后使用「${currentProfile.name || '未命名配置'}」，该配置的 No Proxy 仍然生效。`;
+  } else {
+    setTargetHint.textContent = '命中后直接连接，不使用代理。';
+  }
+}
+
+function createDomainRow(set, domain) {
+  const row = document.createElement('div');
+  row.className = 'rule-row';
+  row.dataset.domain = domain;
+
+  const pattern = document.createElement('code');
+  pattern.className = 'rule-pattern';
+  pattern.textContent = domain;
+  pattern.title = domain;
+
+  const actions = document.createElement('div');
+  actions.className = 'rule-actions';
+
+  const edit = document.createElement('button');
+  edit.type = 'button';
+  edit.className = 'icon-btn rule-edit';
+  edit.title = '编辑域名';
+  edit.setAttribute('aria-label', `编辑域名 ${domain}`);
+  edit.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>';
+  edit.addEventListener('click', () => beginDomainEdit(row, set, domain));
+
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'icon-btn rule-delete';
+  remove.title = '删除域名';
+  remove.setAttribute('aria-label', `删除域名 ${domain}`);
+  remove.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>';
+  remove.addEventListener('click', () => deleteDomain(set.id, domain));
+
+  actions.appendChild(edit);
+  actions.appendChild(remove);
+  row.appendChild(pattern);
+  row.appendChild(actions);
+  return row;
+}
+
+function beginDomainEdit(row, set, domain) {
+  row.textContent = '';
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'rule-edit-input';
+  input.value = domain;
+  input.maxLength = 253;
+  input.spellcheck = false;
+  input.setAttribute('aria-label', `修改域名 ${domain}`);
+
+  const actions = document.createElement('div');
+  actions.className = 'rule-actions';
+
+  const save = document.createElement('button');
+  save.type = 'button';
+  save.className = 'btn small primary';
+  save.textContent = '保存';
+
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'btn small ghost';
+  cancel.textContent = '取消';
+
+  const commit = () => saveDomainEdit(set.id, domain, input.value, input);
+  const abort = () => {
+    showError('');
+    renderDomains(currentSet());
+  };
+
+  save.addEventListener('click', commit);
+  cancel.addEventListener('click', abort);
+  input.addEventListener('input', () => {
+    input.classList.remove('invalid');
+    if (domainError.textContent) showError('');
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      commit();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      abort();
+    }
+  });
+
+  actions.appendChild(save);
+  actions.appendChild(cancel);
+  row.appendChild(input);
+  row.appendChild(actions);
+  input.focus();
+  input.select();
+}
+
+function renderDomains(set) {
+  if (!set) return;
+
+  const filter = domainFilter.value.trim().toLowerCase();
+  const visible = filter
+    ? set.domains.filter((domain) => domain.includes(filter))
+    : set.domains;
+
+  domainList.textContent = '';
+  visible.forEach((domain) =>
+    domainList.appendChild(createDomainRow(set, domain))
+  );
+
+  domainCount.textContent = filter
+    ? `${visible.length} / ${set.domains.length} 个域名`
+    : `${set.domains.length} 个域名`;
+
+  if (visible.length) {
+    emptyDomains.hidden = true;
+  } else {
+    emptyDomains.hidden = false;
+    emptyDomainsText.textContent =
+      filter && set.domains.length
+        ? '没有匹配的域名。'
+        : '这个集合还没有域名。在上方输入域名后点击「添加域名」。';
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 操作                                                                */
+/* ------------------------------------------------------------------ */
+
+async function addDomain() {
+  const set = currentSet();
+  if (!state || !set) return;
+
+  const pattern = normalizePattern(domainInput.value);
+  const error = validateRulePattern(pattern);
+  if (error) {
+    showError(error);
+    domainInput.focus();
+    return;
+  }
+
+  const key = domainRuleKey(pattern);
+  const owner = state.ruleSets.find((item) =>
+    item.domains.some((domain) => domainRuleKey(domain) === key)
+  );
+  if (owner) {
+    showError(
+      owner.id === set.id
+        ? '该域名已在当前集合中'
+        : `该域名已在「${owner.name}」中`
+    );
+    domainInput.focus();
+    return;
+  }
+
+  const ruleSets = state.ruleSets.map((item) =>
+    item.id === set.id
+      ? { ...item, domains: [...item.domains, pattern] }
+      : item
+  );
+  state = await setState({ ...state, ruleSets });
+  domainInput.value = '';
+  showError('');
+  render();
+  domainInput.focus();
+  showToast(`已添加域名 ${pattern}`);
+}
+
+async function saveDomainEdit(setId, oldDomain, value, input) {
+  if (!state) return;
+
+  const pattern = normalizePattern(value);
+  const error = validateRulePattern(pattern);
+  if (error) {
+    input.classList.add('invalid');
+    domainError.textContent = error;
+    input.focus();
+    return;
+  }
+
+  const key = domainRuleKey(pattern);
+  const conflict = state.ruleSets.some((set) =>
+    set.domains.some((domain) => {
+      if (set.id === setId && domain === oldDomain) return false;
+      return domainRuleKey(domain) === key;
+    })
+  );
+  if (conflict) {
+    input.classList.add('invalid');
+    domainError.textContent = '该域名已在其他规则中';
+    input.focus();
+    return;
+  }
+
+  if (pattern === oldDomain) {
+    showError('');
+    renderDomains(currentSet());
+    return;
+  }
+
+  const ruleSets = state.ruleSets.map((set) =>
+    set.id === setId
+      ? {
+          ...set,
+          domains: set.domains.map((domain) =>
+            domain === oldDomain ? pattern : domain
+          ),
+        }
+      : set
+  );
+  state = await setState({ ...state, ruleSets });
+  showError('');
+  render();
+  showToast('域名已更新');
+}
+
+async function deleteDomain(setId, domain) {
+  if (!state) return;
+  const ruleSets = state.ruleSets.map((set) =>
+    set.id === setId
+      ? { ...set, domains: set.domains.filter((item) => item !== domain) }
+      : set
+  );
+  state = await setState({ ...state, ruleSets });
+  render();
+  showToast(`已删除域名 ${domain}`);
+}
+
+async function changeTarget(value) {
+  const set = currentSet();
+  if (!state || !set) return;
+
+  let target;
+  if (value === 'direct') target = { mode: 'direct' };
+  else if (value.startsWith('manual:')) {
+    target = { mode: 'manual', profileId: value.slice('manual:'.length) };
+  } else {
+    return;
+  }
+
+  if (targetValue(set.target) === value) return;
+
+  const ruleSets = state.ruleSets.map((item) =>
+    item.id === set.id ? { ...item, target } : item
+  );
+  state = await setState({ ...state, ruleSets });
+  render();
+  showToast('已更新绑定去向');
+}
+
+/* ------------------------------------------------------------------ */
+/* 导入 / 导出                                                         */
+/* ------------------------------------------------------------------ */
+
+function exportTarget(target) {
+  if (!target || target.mode !== 'manual') return { mode: 'direct' };
+  const index = state.profiles.findIndex(
+    (profile) => profile.id === target.profileId
+  );
+  const profile = index >= 0 ? state.profiles[index] : null;
+  return {
+    mode: 'manual',
+    profileId: target.profileId,
+    profileName: profile ? profile.name : '',
+    profileIndex: index >= 0 ? index + 1 : null,
+  };
+}
+
+function fileStamp() {
+  return new Date()
+    .toISOString()
+    .replace(/[-:]/g, '')
+    .replace(/\.\d+Z$/, '')
+    .replace('T', '-');
+}
+
+function safeFileName(name) {
+  return String(name || 'rule-set')
+    .replace(/[\\/:*?"<>|\s]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40) || 'rule-set';
+}
+
+function exportCurrentSet() {
+  const set = currentSet();
+  if (!state || !set) return;
+
+  const payload = {
+    app: 'SupperProxy',
+    type: 'rule-set',
+    schema: 1,
+    exportedAt: new Date().toISOString(),
+    name: set.name,
+    enabled: set.enabled,
+    target: exportTarget(set.target),
+    domains: set.domains,
+  };
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `supperproxy-ruleset-${safeFileName(set.name)}-${fileStamp()}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+  showToast(`已导出「${set.name}」`);
+}
+
+function resolveImportedTarget(rawTarget) {
+  if (!rawTarget || typeof rawTarget !== 'object') return null;
+  if (rawTarget.mode === 'direct') return { mode: 'direct' };
+  if (rawTarget.mode !== 'manual') return null;
+
+  let profile = null;
+  if (typeof rawTarget.profileId === 'string' && rawTarget.profileId) {
+    profile =
+      state.profiles.find((item) => item.id === rawTarget.profileId) || null;
+  }
+  const name =
+    typeof rawTarget.profileName === 'string'
+      ? rawTarget.profileName.trim()
+      : '';
+  if (!profile && name) {
+    const lower = name.toLowerCase();
+    profile =
+      state.profiles.find((item) => item.name === name) ||
+      state.profiles.find((item) => item.name.toLowerCase() === lower) ||
+      null;
+  }
+  if (!profile && Number.isInteger(rawTarget.profileIndex)) {
+    profile = state.profiles[rawTarget.profileIndex - 1] || null;
+  }
+  if (!profile) return null;
+  return { mode: 'manual', profileId: profile.id };
+}
+
+async function importDomainsFromFile(file) {
+  const set = currentSet();
+  if (!state || !set || !file) return;
+
+  if (file.size > 2 * 1024 * 1024) {
+    showToast('文件过大，最大支持 2 MB', true);
+    return;
+  }
+
+  let data;
+  try {
+    data = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
+  } catch {
+    showToast('JSON 解析失败，请检查文件内容', true);
+    return;
+  }
+
+  let append = Array.isArray(data);
+  let rawDomains = null;
+  let rawTarget = null;
+  let rawEnabled = null;
+
+  if (append) {
+    rawDomains = data;
+  } else if (data && typeof data === 'object') {
+    if (Array.isArray(data.ruleSets)) {
+      const byName =
+        data.ruleSets.find(
+          (item) =>
+            item &&
+            typeof item.name === 'string' &&
+            item.name.toLowerCase() === set.name.toLowerCase()
+        ) || (data.ruleSets.length === 1 ? data.ruleSets[0] : null);
+      if (!byName) {
+        showToast('文件中没有找到同名集合', true);
+        return;
+      }
+      rawDomains = byName.domains;
+      rawTarget = byName.target;
+      rawEnabled = byName.enabled;
+    } else if (Array.isArray(data.domains)) {
+      rawDomains = data.domains;
+      rawTarget = data.target;
+      rawEnabled = data.enabled;
+    }
+  }
+
+  if (!Array.isArray(rawDomains)) {
+    showToast('文件格式不正确：缺少 domains 数组', true);
+    return;
+  }
+
+  const used = new Set();
+  state.ruleSets.forEach((item) => {
+    if (item.id === set.id) return;
+    item.domains.forEach((domain) => used.add(domainRuleKey(domain)));
+  });
+
+  const existing = new Set(
+    append ? set.domains.map((domain) => domainRuleKey(domain)) : []
+  );
+  const patterns = [];
+  let invalid = 0;
+  let duplicate = 0;
+
+  rawDomains.forEach((candidate) => {
+    if (typeof candidate !== 'string') {
+      invalid += 1;
+      return;
+    }
+    const pattern = normalizePattern(candidate);
+    if (!pattern || validateRulePattern(pattern)) {
+      invalid += 1;
+      return;
+    }
+    const key = domainRuleKey(pattern);
+    if (used.has(key) || existing.has(key)) {
+      duplicate += 1;
+      return;
+    }
+    used.add(key);
+    existing.add(key);
+    patterns.push(pattern);
+  });
+
+  if (!patterns.length) {
+    showToast(
+      duplicate || invalid
+        ? `没有可导入的域名（无效 ${invalid}，重复 ${duplicate}）`
+        : '文件中没有域名',
+      true
+    );
+    return;
+  }
+
+  const target = resolveImportedTarget(rawTarget);
+  const targetChanged =
+    target && targetValue(target) !== targetValue(set.target);
+  const parts = [
+    append
+      ? `找到 ${patterns.length} 个可导入域名，将追加到「${set.name}」。`
+      : `将用 ${patterns.length} 个域名替换「${set.name}」当前的 ${set.domains.length} 个域名。`,
+  ];
+  if (invalid) parts.push(`跳过 ${invalid} 个格式无效项。`);
+  if (duplicate) parts.push(`跳过 ${duplicate} 个重复项。`);
+  const enabledChanged =
+    typeof rawEnabled === 'boolean' && rawEnabled !== set.enabled;
+  if (targetChanged) parts.push('同时会更新该集合的绑定去向。');
+  if (enabledChanged) parts.push('同时会更新该集合的启用状态。');
+  parts.push('确定继续吗？');
+
+  if (!window.confirm(parts.join('\n'))) return;
+
+  const ruleSets = state.ruleSets.map((item) =>
+    item.id === set.id
+      ? {
+          ...item,
+          domains: append ? [...item.domains, ...patterns] : patterns,
+          ...(target ? { target } : {}),
+          ...(typeof rawEnabled === 'boolean' ? { enabled: rawEnabled } : {}),
+        }
+      : item
+  );
+  state = await setState({ ...state, ruleSets });
+  render();
+  showToast(
+    append
+      ? `已向「${set.name}」导入 ${patterns.length} 个域名`
+      : `已替换「${set.name}」的 ${patterns.length} 个域名`
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 事件与启动                                                          */
+/* ------------------------------------------------------------------ */
+
+setTarget.addEventListener('change', () => changeTarget(setTarget.value));
+addDomainButton.addEventListener('click', addDomain);
+domainInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    addDomain();
+  }
+});
+domainInput.addEventListener('input', () => {
+  if (domainError.textContent) showError('');
+});
+domainFilter.addEventListener('input', () => {
+  const set = currentSet();
+  if (set) renderDomains(set);
+});
+exportButton.addEventListener('click', exportCurrentSet);
+importButton.addEventListener('click', () => importFile.click());
+importFile.addEventListener('change', (event) => {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = '';
+  importDomainsFromFile(file).catch((error) => {
+    showToast(error && error.message ? error.message : String(error), true);
+  });
+});
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes[STORAGE_KEY]) return;
+  getState().then((next) => {
+    state = next;
+    render();
+  });
+});
+
+async function init() {
+  currentSetId = new URLSearchParams(location.search).get('id');
+  state = await getState();
+  const version = chrome.runtime.getManifest().version;
+  document.getElementById('appVersion').textContent = `SupperProxy v${version}`;
+  render();
+}
+
+init().catch((error) => {
+  showToast(error && error.message ? error.message : String(error), true);
+});

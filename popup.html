@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SupperProxy</title>
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/popup.css" />
+  </head>
+  <body>
+    <header class="pop-head">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="30" height="30" />
+        <div class="brand-text">
+          <div class="brand-name">SupperProxy</div>
+          <div class="brand-sub" id="brandSub">正在读取代理状态…</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="openOptions" title="管理配置" aria-label="管理配置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09A1.7 1.7 0 0 0 20.96 10H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="mode-switch" role="radiogroup" aria-label="工作模式">
+      <button class="mode-btn" data-mode="direct" role="radio" aria-checked="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12h16" />
+          <path d="m14 6 6 6-6 6" />
+        </svg>
+        <span>直连</span>
+      </button>
+      <button class="mode-btn" data-mode="system" role="radio" aria-checked="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+        <span>系统代理</span>
+      </button>
+      <button class="mode-btn" data-mode="manual" role="radio" aria-checked="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h10M4 17h7" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <span>代理模式</span>
+      </button>
+      <button class="mode-btn" data-mode="rules" role="radio" aria-checked="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 5v3a4 4 0 0 0 4 4h10" />
+          <path d="M5 19v-3a4 4 0 0 1 4-4h10" />
+          <path d="m15 8 4 4-4 4" />
+        </svg>
+        <span>规则模式</span>
+      </button>
+    </div>
+
+    <section class="profiles">
+      <div class="section-title">
+        <span>代理配置</span>
+        <span class="count" id="profileCount"></span>
+      </div>
+      <div class="profile-list" id="profileList"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p>还没有代理配置</p>
+        <button class="btn primary small" id="addProfile">新建配置</button>
+      </div>
+    </section>
+
+    <div class="warning" id="controlWarning" hidden></div>
+
+    <footer class="pop-foot">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="foot-status" id="footStatus">—</span>
+      <button class="link-btn" id="manage">管理配置</button>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

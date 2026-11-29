@@ -1,0 +1,15 @@
+{
+  "app": "SupperProxy",
+  "type": "rule-set",
+  "schema": 1,
+  "name": "Google 服务",
+  "enabled": true,
+  "target": {
+    "mode": "manual",
+    "profileName": "公司代理"
+  },
+  "domains": [
+    "*.google.com",
+    "*.google.*"
+  ]
+}

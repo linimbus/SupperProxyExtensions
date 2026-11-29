@@ -1,0 +1,8 @@
+[
+  "domain.com",
+  "*.xxx.com",
+  "*.google.com",
+  "*.google.*",
+  "github.com",
+  "*.githubusercontent.com"
+]
