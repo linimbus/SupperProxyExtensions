@@ -6,7 +6,7 @@
     "message": "Modes Direct, Système, Proxy et Règles. Profils proxy, HTTP/HTTPS/SOCKS5, authentification et règles de domaine."
   },
   "app_tagline": {
-    "message": "Configuration du proxy · Chrome / Edge"
+    "message": "Configuration du proxy"
   },
   "page_options_title": {
     "message": "SupperProxy · Configuration du proxy"
@@ -189,7 +189,7 @@
     "message": "Créer le premier profil"
   },
   "profiles_note_cache": {
-    "message": "Astuce : Chrome met en cache les identifiants de proxy. Si un ancien identifiant est encore utilisé après un changement de compte, redémarrez le navigateur."
+    "message": "Astuce : le navigateur met en cache les identifiants de proxy. Si un ancien identifiant est encore utilisé après un changement de compte, redémarrez le navigateur."
   },
   "profiles_note_import_export": {
     "message": "L'import / l'export utilise des fichiers JSON. Les fichiers exportés contiennent les noms d'utilisateur et mots de passe proxy en clair. Conservez-les en lieu sûr."
@@ -270,7 +270,7 @@
     "message": "Enregistré avec le profil. Ne prend effet qu'avec un assistant proxy local ; l'extension seule ne modifie pas le comportement du navigateur."
   },
   "profile_tls_warn": {
-    "message": "Chrome / Edge valide toujours le certificat du proxy HTTPS en amont. Un certificat auto-signé provoque <code>ERR_PROXY_CERTIFICATE_INVALID</code> ; utilisez HTTP ou faites confiance au certificat dans le magasin système."
+    "message": "Le navigateur valide toujours le certificat du proxy HTTPS en amont. Un certificat auto-signé provoque <code>ERR_PROXY_CERTIFICATE_INVALID</code> ; utilisez HTTP ou faites confiance au certificat dans le magasin système."
   },
   "profile_save": {
     "message": "Enregistrer le profil"
@@ -507,7 +507,7 @@
     "message": "Les règles sont comparées par spécificité, par ex. <code>mail.google.com</code> avant <code>*.google.com</code> ; <code>domain.com</code> correspond à lui-même et à ses sous-domaines, <code>*.google.*</code> correspond à <code>www.google.co.uk</code>. Les domaines non correspondants utilisent la cible sélectionnée ci-dessus."
   },
   "rules_note_system": {
-    "message": "Le PAC de Chrome / Edge ne peut pas basculer vers le proxy système par domaine, donc les ensembles et la cible non correspondante ne peuvent utiliser que Direct ou un profil de proxy. Pour utiliser le proxy système, passez le mode de fonctionnement à Proxy système."
+    "message": "PAC ne peut pas basculer vers le proxy système par domaine, donc les ensembles et la cible non correspondante ne peuvent utiliser que Direct ou un profil de proxy. Pour utiliser le proxy système, passez le mode de fonctionnement à Proxy système."
   },
   "rules_export_empty": {
     "message": "Aucun ensemble de règles à exporter"

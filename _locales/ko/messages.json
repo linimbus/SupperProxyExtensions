@@ -3,10 +3,10 @@
     "message": "SupperProxy"
   },
   "ext_desc": {
-    "message": "Chrome / Edge에서 직접 연결, 시스템, 프록시, 규칙 모드를 전환합니다. 여러 프록시 프로필, HTTP / HTTPS / SOCKS5, 프록시 인증, 도메인 규칙 세트를 지원합니다."
+    "message": "직접 연결, 시스템, 프록시, 규칙 모드를 전환합니다. 여러 프록시 프로필, HTTP / HTTPS / SOCKS5, 프록시 인증, 도메인 규칙 세트를 지원합니다."
   },
   "app_tagline": {
-    "message": "프록시 설정 · Chrome / Edge"
+    "message": "프록시 설정"
   },
   "page_options_title": {
     "message": "SupperProxy · 프록시 설정"
@@ -189,7 +189,7 @@
     "message": "첫 프로필 만들기"
   },
   "profiles_note_cache": {
-    "message": "팁: Chrome은 프록시 자격 증명을 캐시합니다. 계정을 전환한 뒤 이전 자격 증명이 계속 사용되면 브라우저를 다시 시작하세요."
+    "message": "팁: 브라우저는 프록시 자격 증명을 캐시합니다. 계정을 전환한 뒤 이전 자격 증명이 계속 사용되면 브라우저를 다시 시작하세요."
   },
   "profiles_note_import_export": {
     "message": "가져오기 / 내보내기는 JSON 파일을 사용합니다. 내보낸 파일에는 프록시 사용자 이름과 비밀번호가 평문으로 포함됩니다. 안전하게 보관하세요."
@@ -270,7 +270,7 @@
     "message": "프로필과 함께 저장됩니다. 로컬 프록시 도우미가 있을 때만 적용되며, 확장 프로그램만으로는 브라우저 동작이 바뀌지 않습니다."
   },
   "profile_tls_warn": {
-    "message": "Chrome / Edge는 업스트림 HTTPS 프록시 인증서를 항상 검증합니다. 자체 서명 인증서는 <code>ERR_PROXY_CERTIFICATE_INVALID</code> 오류를 일으킵니다. HTTP를 사용하거나 시스템 저장소에서 인증서를 신뢰시키세요."
+    "message": "브라우저는 업스트림 HTTPS 프록시 인증서를 항상 검증합니다. 자체 서명 인증서는 <code>ERR_PROXY_CERTIFICATE_INVALID</code> 오류를 일으킵니다. HTTP를 사용하거나 시스템 저장소에서 인증서를 신뢰시키세요."
   },
   "profile_save": {
     "message": "프로필 저장"
@@ -507,7 +507,7 @@
     "message": "규칙은 구체성 순으로 일치합니다. 예를 들어 <code>mail.google.com</code>이 <code>*.google.com</code>보다 먼저 일치하며, <code>domain.com</code>은 자신과 하위 도메인에, <code>*.google.*</code>는 <code>www.google.co.uk</code>에 일치합니다. 일치하지 않는 도메인은 위에서 선택한 대상을 사용합니다."
   },
   "rules_note_system": {
-    "message": "Chrome / Edge의 PAC는 도메인별로 시스템 프록시로 전환할 수 없으므로, 세트와 일치하지 않는 대상에는 직접 연결 또는 프록시 프로필만 사용할 수 있습니다. 시스템 프록시를 사용하려면 작동 모드를 시스템 프록시로 전환하세요."
+    "message": "PAC는 도메인별로 시스템 프록시로 전환할 수 없으므로, 세트와 일치하지 않는 대상에는 직접 연결 또는 프록시 프로필만 사용할 수 있습니다. 시스템 프록시를 사용하려면 작동 모드를 시스템 프록시로 전환하세요."
   },
   "rules_export_empty": {
     "message": "내보낼 규칙 세트가 없습니다"

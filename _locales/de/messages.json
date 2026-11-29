@@ -6,7 +6,7 @@
     "message": "Modi Direkt, System, Proxy und Regeln. Proxy-Profile, HTTP/HTTPS/SOCKS5, Authentifizierung und Domain-Regeln."
   },
   "app_tagline": {
-    "message": "Proxy-Konfiguration · Chrome / Edge"
+    "message": "Proxy-Konfiguration"
   },
   "page_options_title": {
     "message": "SupperProxy · Proxy-Konfiguration"
@@ -189,7 +189,7 @@
     "message": "Erstes Profil erstellen"
   },
   "profiles_note_cache": {
-    "message": "Tipp: Chrome speichert Proxy-Anmeldedaten zwischen. Wenn nach einem Kontowechsel noch alte Anmeldedaten verwendet werden, starten Sie den Browser neu."
+    "message": "Tipp: Der Browser speichert Proxy-Anmeldedaten zwischen. Wenn nach einem Kontowechsel noch alte Anmeldedaten verwendet werden, starten Sie den Browser neu."
   },
   "profiles_note_import_export": {
     "message": "Import / Export verwendet JSON-Dateien. Exportierte Dateien enthalten Proxy-Benutzernamen und -Passwörter im Klartext. Bewahren Sie sie sicher auf."
@@ -270,7 +270,7 @@
     "message": "Wird mit dem Profil gespeichert. Wirkt nur mit einem lokalen Proxy-Helfer; die Erweiterung allein ändert das Browserverhalten nicht."
   },
   "profile_tls_warn": {
-    "message": "Chrome / Edge validiert das Zertifikat des Upstream-HTTPS-Proxys immer. Ein selbstsigniertes Zertifikat führt zu <code>ERR_PROXY_CERTIFICATE_INVALID</code>; verwenden Sie HTTP oder vertrauen Sie dem Zertifikat im Systemzertifikatsspeicher."
+    "message": "Der Browser validiert das Zertifikat des Upstream-HTTPS-Proxys immer. Ein selbstsigniertes Zertifikat führt zu <code>ERR_PROXY_CERTIFICATE_INVALID</code>; verwenden Sie HTTP oder vertrauen Sie dem Zertifikat im Systemzertifikatsspeicher."
   },
   "profile_save": {
     "message": "Profil speichern"
@@ -507,7 +507,7 @@
     "message": "Regeln werden nach Spezifität abgeglichen, z. B. <code>mail.google.com</code> vor <code>*.google.com</code>; <code>domain.com</code> entspricht sich selbst und Subdomains, <code>*.google.*</code> entspricht <code>www.google.co.uk</code>. Nicht zugeordnete Domains verwenden das oben gewählte Ziel."
   },
   "rules_note_system": {
-    "message": "Das PAC von Chrome / Edge kann nicht nach Domain zum Systemproxy wechseln, daher können Regelsätze und das nicht zugeordnete Ziel nur Direkt oder ein Proxy-Profil verwenden. Um den Systemproxy zu verwenden, wechseln Sie den Arbeitsmodus auf Systemproxy."
+    "message": "PAC kann nicht nach Domain zum Systemproxy wechseln, daher können Regelsätze und das nicht zugeordnete Ziel nur Direkt oder ein Proxy-Profil verwenden. Um den Systemproxy zu verwenden, wechseln Sie den Arbeitsmodus auf Systemproxy."
   },
   "rules_export_empty": {
     "message": "Keine Regelsätze zum Exportieren"

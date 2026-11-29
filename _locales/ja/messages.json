@@ -3,10 +3,10 @@
     "message": "SupperProxy"
   },
   "ext_desc": {
-    "message": "Chrome / Edge で 直接接続、システム、プロキシ、ルールの各モードを切り替えます。複数のプロキシプロファイル、HTTP / HTTPS / SOCKS5、プロキシ認証、ドメインルールセットに対応しています。"
+    "message": "直接接続、システム、プロキシ、ルールの各モードを切り替えます。複数のプロキシプロファイル、HTTP / HTTPS / SOCKS5、プロキシ認証、ドメインルールセットに対応しています。"
   },
   "app_tagline": {
-    "message": "プロキシ設定 · Chrome / Edge"
+    "message": "プロキシ設定"
   },
   "page_options_title": {
     "message": "SupperProxy · プロキシ設定"
@@ -189,7 +189,7 @@
     "message": "最初のプロファイルを作成"
   },
   "profiles_note_cache": {
-    "message": "ヒント: Chrome はプロキシの認証情報をキャッシュします。アカウント切り替え後に古い認証情報が使われる場合は、ブラウザを再起動してください。"
+    "message": "ヒント: ブラウザはプロキシの認証情報をキャッシュします。アカウント切り替え後に古い認証情報が使われる場合は、ブラウザを再起動してください。"
   },
   "profiles_note_import_export": {
     "message": "インポート / エクスポートは JSON ファイルを使用します。エクスポートしたファイルにはプロキシのユーザー名とパスワードが平文で含まれます。安全に保管してください。"
@@ -270,7 +270,7 @@
     "message": "プロファイルと一緒に保存されます。ローカルプロキシヘルパーがある場合のみ有効になり、拡張機能だけではブラウザの動作は変わりません。"
   },
   "profile_tls_warn": {
-    "message": "Chrome / Edge は上流 HTTPS プロキシの証明書を常に検証します。自己署名証明書は <code>ERR_PROXY_CERTIFICATE_INVALID</code> の原因になります。HTTP を使用するか、システムの証明書ストアに証明書を信頼させてください。"
+    "message": "ブラウザは上流 HTTPS プロキシの証明書を常に検証します。自己署名証明書は <code>ERR_PROXY_CERTIFICATE_INVALID</code> の原因になります。HTTP を使用するか、システムの証明書ストアに証明書を信頼させてください。"
   },
   "profile_save": {
     "message": "プロファイルを保存"
@@ -507,7 +507,7 @@
     "message": "ルールは具体性の高い順に照合されます。たとえば <code>mail.google.com</code> は <code>*.google.com</code> より先に照合されます。<code>domain.com</code> は自身とサブドメインに一致し、<code>*.google.*</code> は <code>www.google.co.uk</code> に一致します。一致しないドメインには上で選択したターゲットが使用されます。"
   },
   "rules_note_system": {
-    "message": "Chrome / Edge の PAC はドメイン単位でシステムプロキシに切り替えられないため、セットと一致しない場合のターゲットには直接接続またはプロキシプロファイルのみ指定できます。システムプロキシを使用するには、動作モードをシステムプロキシに切り替えてください。"
+    "message": "PAC はドメイン単位でシステムプロキシに切り替えられないため、セットと一致しない場合のターゲットには直接接続またはプロキシプロファイルのみ指定できます。システムプロキシを使用するには、動作モードをシステムプロキシに切り替えてください。"
   },
   "rules_export_empty": {
     "message": "エクスポートするルールセットがありません"

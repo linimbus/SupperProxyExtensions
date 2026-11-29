@@ -6,7 +6,7 @@
     "message": "Switch between Direct, System, Proxy and Rules modes. Supports proxy profiles, HTTP/HTTPS/SOCKS5, proxy auth and domain rule sets."
   },
   "app_tagline": {
-    "message": "Proxy configuration · Chrome / Edge"
+    "message": "Proxy configuration"
   },
   "page_options_title": {
     "message": "SupperProxy · Proxy configuration"
@@ -189,7 +189,7 @@
     "message": "Create the first profile"
   },
   "profiles_note_cache": {
-    "message": "Tip: Chrome caches proxy credentials. If an old credential is still used after switching accounts, restart the browser."
+    "message": "Tip: The browser caches proxy credentials. If an old credential is still used after switching accounts, restart the browser."
   },
   "profiles_note_import_export": {
     "message": "Import / export uses JSON files. Exported files contain proxy usernames and passwords in plain text. Keep them safe."
@@ -270,7 +270,7 @@
     "message": "Saved with the profile. It only takes effect with a local proxy helper; the extension alone does not change browser behavior."
   },
   "profile_tls_warn": {
-    "message": "Chrome / Edge always validates the upstream HTTPS proxy certificate. A self-signed certificate causes <code>ERR_PROXY_CERTIFICATE_INVALID</code>; use HTTP or trust the certificate in the system store."
+    "message": "The browser always validates the upstream HTTPS proxy certificate. A self-signed certificate causes <code>ERR_PROXY_CERTIFICATE_INVALID</code>; use HTTP or trust the certificate in the system store."
   },
   "profile_save": {
     "message": "Save profile"
@@ -507,7 +507,7 @@
     "message": "Rules are matched by specificity, e.g. <code>mail.google.com</code> before <code>*.google.com</code>; <code>domain.com</code> matches itself and subdomains, <code>*.google.*</code> matches <code>www.google.co.uk</code>. Unmatched domains use the target selected above."
   },
   "rules_note_system": {
-    "message": "Chrome / Edge PAC cannot switch to the system proxy by domain, so sets and the unmatched target can only use Direct or a proxy profile. To use the system proxy, switch the working mode to System proxy."
+    "message": "PAC cannot switch to the system proxy by domain, so sets and the unmatched target can only use Direct or a proxy profile. To use the system proxy, switch the working mode to System proxy."
   },
   "rules_export_empty": {
     "message": "No rule sets to export"

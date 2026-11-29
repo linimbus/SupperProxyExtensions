@@ -3,10 +3,10 @@
     "message": "SupperProxy"
   },
   "ext_desc": {
-    "message": "在 Chrome / Edge 中切換直連、系統代理、代理與規則模式。支援多組代理設定檔、HTTP / HTTPS / SOCKS5、代理驗證與網域規則集。"
+    "message": "切換直連、系統代理、代理與規則模式。支援多組代理設定檔、HTTP / HTTPS / SOCKS5、代理驗證與網域規則集。"
   },
   "app_tagline": {
-    "message": "代理設定 · Chrome / Edge"
+    "message": "代理設定"
   },
   "page_options_title": {
     "message": "SupperProxy · 代理設定"
@@ -189,7 +189,7 @@
     "message": "建立第一個設定檔"
   },
   "profiles_note_cache": {
-    "message": "提示：Chrome 會快取代理憑證。切換帳號後若仍使用舊憑證，請重新啟動瀏覽器。"
+    "message": "提示：瀏覽器會快取代理憑證。切換帳號後若仍使用舊憑證，請重新啟動瀏覽器。"
   },
   "profiles_note_import_export": {
     "message": "匯入／匯出使用 JSON 檔案。匯出的檔案會以明文包含代理使用者名稱與密碼，請妥善保管。"
@@ -270,7 +270,7 @@
     "message": "此設定會隨設定檔一併儲存。僅在搭配本機代理輔助程式時生效，單獨使用此外掛不會改變瀏覽器行為。"
   },
   "profile_tls_warn": {
-    "message": "Chrome / Edge 一律會驗證上游 HTTPS 代理的憑證。自簽憑證會導致 <code>ERR_PROXY_CERTIFICATE_INVALID</code>；請改用 HTTP，或將憑證加入系統信任存放區。"
+    "message": "瀏覽器一律會驗證上游 HTTPS 代理的憑證。自簽憑證會導致 <code>ERR_PROXY_CERTIFICATE_INVALID</code>；請改用 HTTP，或將憑證加入系統信任存放區。"
   },
   "profile_save": {
     "message": "儲存設定檔"
@@ -507,7 +507,7 @@
     "message": "規則依具體程度比對，例如 <code>mail.google.com</code> 優先於 <code>*.google.com</code>；<code>domain.com</code> 會比對本身及子網域，<code>*.google.*</code> 可比對 <code>www.google.co.uk</code>。未命中的網域將使用上方選擇的目標。"
   },
   "rules_note_system": {
-    "message": "Chrome / Edge 的 PAC 無法依網域切換至系統代理，因此規則集與未命中目標只能使用直連或代理設定檔。若要使用系統代理，請將運作模式切換為系統代理。"
+    "message": "PAC 無法依網域切換至系統代理，因此規則集與未命中目標只能使用直連或代理設定檔。若要使用系統代理，請將運作模式切換為系統代理。"
   },
   "rules_export_empty": {
     "message": "沒有可匯出的規則集"

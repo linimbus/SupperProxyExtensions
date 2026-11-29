@@ -3,10 +3,10 @@
     "message": "SupperProxy"
   },
   "ext_desc": {
-    "message": "在 Chrome / Edge 中切换直连、系统代理、代理和规则模式。支持多个代理配置、HTTP / HTTPS / SOCKS5、代理认证和域名规则集。"
+    "message": "切换直连、系统代理、代理和规则模式。支持多个代理配置、HTTP / HTTPS / SOCKS5、代理认证和域名规则集。"
   },
   "app_tagline": {
-    "message": "代理配置 · Chrome / Edge"
+    "message": "代理配置"
   },
   "page_options_title": {
     "message": "SupperProxy · 代理配置"
@@ -189,7 +189,7 @@
     "message": "创建第一个配置"
   },
   "profiles_note_cache": {
-    "message": "提示：Chrome 会缓存代理凭据。如果切换账户后仍在使用旧凭据，请重启浏览器。"
+    "message": "提示：浏览器会缓存代理凭据。如果切换账户后仍在使用旧凭据，请重启浏览器。"
   },
   "profiles_note_import_export": {
     "message": "导入 / 导出使用 JSON 文件。导出的文件包含明文代理用户名和密码。请妥善保管。"
@@ -270,7 +270,7 @@
     "message": "随配置一起保存。仅在配合本地代理助手时生效；扩展本身不会改变浏览器行为。"
   },
   "profile_tls_warn": {
-    "message": "Chrome / Edge 始终校验上游 HTTPS 代理证书。自签名证书会导致 <code>ERR_PROXY_CERTIFICATE_INVALID</code>；请改用 HTTP，或在系统证书库中信任该证书。"
+    "message": "浏览器始终校验上游 HTTPS 代理证书。自签名证书会导致 <code>ERR_PROXY_CERTIFICATE_INVALID</code>；请改用 HTTP，或在系统证书库中信任该证书。"
   },
   "profile_save": {
     "message": "保存配置"
@@ -507,7 +507,7 @@
     "message": "规则按具体程度匹配，例如 <code>mail.google.com</code> 优先于 <code>*.google.com</code>；<code>domain.com</code> 匹配自身及子域名，<code>*.google.*</code> 匹配 <code>www.google.co.uk</code>。未匹配的域名使用上方选择的目标。"
   },
   "rules_note_system": {
-    "message": "Chrome / Edge 的 PAC 无法按域名切换到系统代理，因此规则集和未匹配目标只能使用直连或某个代理配置。如需使用系统代理，请将工作模式切换为系统代理。"
+    "message": "PAC 无法按域名切换到系统代理，因此规则集和未匹配目标只能使用直连或某个代理配置。如需使用系统代理，请将工作模式切换为系统代理。"
   },
   "rules_export_empty": {
     "message": "没有可导出的规则集"
