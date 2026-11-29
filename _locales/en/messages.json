@@ -3,7 +3,7 @@
     "message": "SupperProxy"
   },
   "ext_desc": {
-    "message": "Switch between Direct, System, Proxy and Rules modes in Chrome / Edge. Supports multiple proxy profiles, HTTP / HTTPS / SOCKS5, proxy authentication and domain rule sets."
+    "message": "Switch between Direct, System, Proxy and Rules modes. Supports proxy profiles, HTTP/HTTPS/SOCKS5, proxy auth and domain rule sets."
   },
   "app_tagline": {
     "message": "Proxy configuration · Chrome / Edge"

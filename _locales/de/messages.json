@@ -3,7 +3,7 @@
     "message": "SupperProxy"
   },
   "ext_desc": {
-    "message": "Wechseln Sie in Chrome / Edge zwischen den Modi Direkt, System, Proxy und Regeln. Unterstützt mehrere Proxy-Profile, HTTP / HTTPS / SOCKS5, Proxy-Authentifizierung und Domain-Regelsätze."
+    "message": "Modi Direkt, System, Proxy und Regeln. Proxy-Profile, HTTP/HTTPS/SOCKS5, Authentifizierung und Domain-Regeln."
   },
   "app_tagline": {
     "message": "Proxy-Konfiguration · Chrome / Edge"
